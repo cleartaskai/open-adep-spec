@@ -291,7 +291,7 @@ Carried from v0.1 C-INT-1. The assertion adds structural validation, which P-1 r
 | Property | P-1 Integrity |
 | Assertion | If protected bytes are changed and only one of the signatures that covered the previous bytes is replaced, each signature that was not replaced fails verification over the new bytes. |
 | Preconditions | More than one signature covered the previous bytes, and at least one of those signatures is still present unchanged. Before M2, where a single signature is all the milestone requires, this claim is `NOT_EVALUATED`. |
-| Test method | Apply TV-INT-02: modify the event and re-sign with only one of the keys. Verify the signature that was not replaced. The expected property result for this claim is P-1 `FAIL`. The catalog row currently says `AUTHENTICITY FAIL`, which is the v0.1 dimension name for that vector. Under REC-022 the unchanged signature's coverage failure is a P-1 result. Aligning the catalog label is a follow-on edit to the vector catalog, not a second claim. |
+| Test method | Apply TV-INT-02: modify the event and re-sign with only one of the keys. Verify the signature that was not replaced. The expected property result for this claim is P-1 `FAIL`. The catalog row currently says `AUTHENTICITY FAIL`, which is the v0.1 dimension name for that vector. Under REC-022 the unchanged signature's coverage failure is a P-1 result. Aligning the catalog label is a follow-on edit to the vector catalog, not a second claim. Done in `vectors/CATALOG.md` (v0.3). |
 | Failure semantics | `FAIL` means a signature that this claim treats as still covering the bytes does not verify. It does not mean the replaced signature is unauthorized, and it does not mean the two signers are or are not independent parties. Whether the stated trust policy required both signatures is C-TRS-2. |
 | Milestone | M2 |
 
@@ -337,7 +337,7 @@ P-3 results are `PASS`, `FAIL`, or `NOT_EVALUATED`. Trust model v0.2 §4, row C-
 | Property | P-3 Signer trust |
 | Assertion | The key named by the signature is accepted under the stated trust policy: it is in the stated trust anchors, it is valid at the time the policy uses, and it is authorized for the signature type's role. |
 | Preconditions | The trust policy is stated, including its anchors and the role the signature type requires. The signature names a key identifier. If the policy is not stated, this claim is `NOT_EVALUATED`. |
-| Test method | Evaluate the stated policy against that key identifier. A signature that binds under C-AUT-1 and whose key is outside the stated anchors is P-3 `FAIL`. The vector catalog has no row whose construction is that case. Adding one is a catalog follow-on, not a second claim. |
+| Test method | Evaluate the stated policy against that key identifier. A signature that binds under C-AUT-1 and whose key is outside the stated anchors is P-3 `FAIL`. The vector catalog has no row whose construction is that case. Adding one is a catalog follow-on, not a second claim. Added in v0.3 as TV-TRS-01. |
 | Failure semantics | `FAIL` means the stated policy does not accept this key. It does not mean the payload fails to bind (P-2). It does not mean the signer and the trust-anchor publisher are different parties. That separation is trust model v0.2 §4, row C-TRS-1. v0.1 C-AUT-1 put registration inside authenticity. Registration is this claim. |
 | Milestone | M1 |
 
@@ -349,7 +349,7 @@ P-3 results are `PASS`, `FAIL`, or `NOT_EVALUATED`. Trust model v0.2 §4, row C-
 | Property | P-3 Signer trust |
 | Assertion | A signature made after the recorded revocation of its key is rejected. |
 | Preconditions | A revocation record for that key is available to the verifier, and the record states the revocation time. If no revocation record is in scope, this claim is `NOT_EVALUATED`. Before M3 this claim is `NOT_EVALUATED`. |
-| Test method | TV-SIG-02 signs an event after a logged revocation and expects rejection. The property result is P-3 `FAIL`. The catalog row says `AUTHENTICITY FAIL`. That label is the v0.1 dimension name. Aligning it is a catalog follow-on. |
+| Test method | TV-SIG-02 signs an event after a logged revocation and expects rejection. The property result is P-3 `FAIL`. The catalog row says `AUTHENTICITY FAIL`. That label is the v0.1 dimension name. Aligning it is a catalog follow-on. Done in `vectors/CATALOG.md` (v0.3). |
 | Failure semantics | `FAIL` means the signature's time is after the recorded revocation. It does not mean the payload was altered (P-1). It does not state the effect on evidence signed before revocation. That effect is SEC-CRYPTO-2 in the security baseline. |
 | Milestone | M3 |
 
@@ -367,7 +367,7 @@ P-4 results are `RESOLVED`, `UNRESOLVED`, `MISMATCH`, or `NOT_EVALUATED`. Trust 
 | Property | P-4 Provenance |
 | Assertion | Each event in scope identifies its source type and the declared actor or component. |
 | Preconditions | The event is available to the verifier. A missing source type or a missing declared actor is not a missing precondition. It is an `UNRESOLVED` result. |
-| Test method | Read the source-type field and the declared actor or component. TV-REC-01 carries an AI-rationale event that names the recording component. A declaration that names both is `RESOLVED`. The catalog has no vector whose only defect is a blank source type. |
+| Test method | Read the source-type field and the declared actor or component. TV-REC-01 carries an AI-rationale event that names the recording component. A declaration that names both is `RESOLVED`. The catalog has no vector whose only defect is a blank source type. Added in v0.3 as TV-REC-03. |
 | Failure semantics | `UNRESOLVED` means the source type or the declared actor is absent. `RESOLVED` does not mean the named actor is the party that holds a signing key (P-2, P-3), and it does not mean the declaration was checked by a party other than the producer. That independence is trust model v0.2 §4, row C-PRV-1. |
 | Milestone | M1 |
 
@@ -596,7 +596,7 @@ Rows OI-1 through OI-6 point at text that is already in this draft. OI-7 and OI-
 - Annex B, conformance claims and assessment policy, in this document. Drafting source: `conformance-claims-policy-annex.md`
 - Assurance contract v0.1 §2, §3, §4, §6, §7, and §8
 - Verification specification §53
-- Threat model v0.1.2 §10 (vector catalog)
+- Vector catalog: `vectors/CATALOG.md` in this repository, from v0.3. It replaces threat model v0.1.2 §10 as the catalog's home (REC-003; decided 2026-12-15)
 - W1-T09 annotation, dispositions for v0.1 §3.1–§3.8 and §6
 - Reconciliation register REC-001, REC-003, REC-005, REC-020, REC-022, REC-023, REC-024, REC-025, REC-027
 - Trust model v0.2 draft §2 (roles), §4 (rows C-AUT-2, C-INT-4, C-PRV-1, C-TRS-1), and §5 (signature scopes)

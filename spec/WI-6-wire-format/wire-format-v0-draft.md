@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0-draft.2 |
+| Document | ADEP-WI6-WIRE-v0-draft.3 |
 | Status | Outline draft for review. Not normative until v0.3.0 is tagged |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
@@ -16,6 +16,7 @@
 |---|---|---|
 | v0-draft.1 | 2026-12-14 | First outline. Object model, encodings and field tables for S-1 to S-9; S-10 and S-11 stubbed |
 | v0-draft.2 | 2026-12-14 | R-1, R-2 and R-3 approved by the independent reviewer; recorded in the decision table and §9 |
+| v0-draft.3 | 2026-12-15 | `emergencyException` made required, closing WI-5 OI-7 |
 
 ### Decisions this document applies
 
@@ -236,7 +237,7 @@ Rules:
 | `artifacts` | array | No | File entries in `evidence/`, as Schema 0.2 | Schema 0.2 |
 | `signatures` | array of S-4 | Yes | | WI-3 §5 |
 | `keyRegistrations` | array of S-7 | Yes | Keys used by `signatures` | WI-3 |
-| `emergencyException` | boolean | No | Default `false` | WI-5 OI-7 (work item §5.2) |
+| `emergencyException` | boolean | Yes | WI-5 §6.2 makes the flag mandatory | WI-5 OI-7 (closed 2026-12-15) |
 | `completenessReport` | object | No | Existing schema; producer's report, re-derived by verifiers | WI-2 |
 | `disclosure` | object | Yes | `class` (`private`, `public`, `redacted`), `disclosureProfile` (S-9 `profileId`), `linkedPackageHash` | Schema 0.2, §40 |
 | `integrity` | object | Yes | `hashAlgorithm` `SHA-256`, `canonicalization` `RFC8785`, `packageHash` | Schema 0.2 |
