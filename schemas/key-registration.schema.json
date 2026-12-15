@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:key-registration",
+  "title": "Key registration (S-7)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.7. States a key; does not make it trusted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "keyId",
+    "publicKey",
+    "algorithm",
+    "holderRole",
+    "holder",
+    "permittedSignatureTypes",
+    "validFrom"
+  ],
+  "properties": {
+    "keyId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/keyId"
+    },
+    "publicKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kty",
+        "crv",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "kty": {
+          "const": "EC"
+        },
+        "crv": {
+          "const": "P-256"
+        },
+        "x": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "y": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      }
+    },
+    "algorithm": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/signatureAlgorithm"
+    },
+    "holderRole": {
+      "enum": [
+        "R-2",
+        "R-4",
+        "R-5"
+      ]
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permittedSignatureTypes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/signatureType"
+      }
+    },
+    "validFrom": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "validUntil": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "revokedAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    }
+  }
+}

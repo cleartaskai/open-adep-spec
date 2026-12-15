@@ -1,0 +1,34 @@
+{
+  "vector": "TV-PKG-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1",
+    "C-INT-2",
+    "C-AUT-1",
+    "C-AUT-2",
+    "C-TRS-2",
+    "C-PRV-1",
+    "C-PRV-2",
+    "C-CMP-1",
+    "C-CMP-2"
+  ],
+  "minimum": "MC-1, MC-4, MC-5, MC-6, MC-9",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS",
+    "P-4": "RESOLVED",
+    "P-5": "COMPLETE",
+    "P-6": {
+      "time": "NOT_EVALUATED",
+      "log": "NOT_EVALUATED"
+    }
+  },
+  "completenessVerdict": "complete",
+  "failureCodes": [],
+  "note": "Positive case. P-6 is NOT_EVALUATED at M2."
+}

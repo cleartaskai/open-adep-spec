@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:evidence-package",
+  "title": "Open ADEP Decision Evidence Package 0.3 (S-5)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.5. Evolves Evidence Package Schema 0.2 (decision N-1). Semantic rules (references, hashes, signatures) are checked by verifiers, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packageVersion",
+    "packageId",
+    "createdAt",
+    "createdAtSource",
+    "issuer",
+    "profile",
+    "evidenceTier",
+    "decision",
+    "scopeDeclaration",
+    "events",
+    "evidenceManifest",
+    "signatures",
+    "keyRegistrations",
+    "emergencyException",
+    "disclosure",
+    "integrity"
+  ],
+  "properties": {
+    "packageVersion": {
+      "const": "0.3"
+    },
+    "packageId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+    },
+    "createdAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "createdAtSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profileId",
+        "coreVersion"
+      ],
+      "properties": {
+        "profileId": {
+          "type": "string",
+          "pattern": "^ADEP-[A-Za-z0-9-]+$"
+        },
+        "coreVersion": {
+          "const": "0.3"
+        },
+        "sectorProfile": {
+          "type": "string"
+        }
+      }
+    },
+    "evidenceTier": {
+      "enum": [
+        "operational",
+        "audit-grade",
+        "litigation-grade"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "decisionType",
+        "decisionTimestamp",
+        "outcome"
+      ],
+      "properties": {
+        "decisionId": {
+          "type": "string"
+        },
+        "decisionType": {
+          "type": "string"
+        },
+        "decisionTimestamp": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "fhirReference": {
+          "type": "string"
+        },
+        "rationaleReference": {
+          "type": "string"
+        },
+        "contestabilityReference": {
+          "type": "string"
+        }
+      }
+    },
+    "scopeDeclaration": {
+      "$ref": "urn:open-adep:wi2:scope-declaration"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:open-adep:wi6:event-header"
+      }
+    },
+    "evidenceManifest": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-adep:wi6:evidence-element"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifactId",
+          "contentHash"
+        ],
+        "properties": {
+          "artifactId": {
+            "type": "string"
+          },
+          "contentHash": {
+            "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:open-adep:wi6:signature"
+      }
+    },
+    "keyRegistrations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:open-adep:wi6:key-registration"
+      }
+    },
+    "emergencyException": {
+      "type": "boolean"
+    },
+    "completenessReport": {
+      "$ref": "urn:open-adep:wi2:completeness-report"
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "private",
+            "public",
+            "redacted"
+          ]
+        },
+        "disclosureProfile": {
+          "type": "string"
+        },
+        "linkedPackageHash": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        }
+      },
+      "if": {
+        "properties": {
+          "class": {
+            "enum": [
+              "public",
+              "redacted"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "disclosureProfile",
+          "linkedPackageHash"
+        ]
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hashAlgorithm",
+        "canonicalization",
+        "packageHash"
+      ],
+      "properties": {
+        "hashAlgorithm": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hashAlgorithm"
+        },
+        "canonicalization": {
+          "const": "RFC8785"
+        },
+        "packageHash": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        }
+      }
+    },
+    "seal": {
+      "$ref": "urn:open-adep:wi6:package-seal"
+    },
+    "compatibility": {
+      "type": "object",
+      "description": "As Schema 0.2 §9.4; identifiers and references only."
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "extensionId",
+          "version",
+          "compatibleWithCore"
+        ],
+        "properties": {
+          "extensionId": {
+            "type": "string",
+            "pattern": "^adep\\.ext\\.[a-z0-9-]+\\.[a-z0-9-]+$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "compatibleWithCore": {
+            "type": "string"
+          },
+          "registryUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "fhirContext": {
+      "type": "object",
+      "description": "As Schema 0.2; not evaluated by v0.3 claims."
+    },
+    "otelContext": {
+      "type": "object",
+      "description": "As Schema 0.2; not evaluated by v0.3 claims."
+    },
+    "provenanceContext": {
+      "type": "object",
+      "description": "As Schema 0.2; not evaluated by v0.3 claims."
+    },
+    "replay": {
+      "type": "object",
+      "description": "As Schema 0.2; not evaluated by v0.3 claims."
+    },
+    "dbom": {
+      "type": "object",
+      "description": "Not evaluated in v0.3 (decision N-4)."
+    }
+  }
+}

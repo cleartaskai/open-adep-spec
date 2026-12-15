@@ -259,7 +259,7 @@ Every claim has these seven fields.
 | Property | Exactly one of P-1 through P-6. |
 | Assertion | The testable statement. It names what passes. It does not name a vendor or a product. |
 | Preconditions | What must be true before the claim can be evaluated. If a precondition is absent, the result is `NOT_EVALUATED`, not `FAIL`. |
-| Test method | The procedure and the published vector identifiers that demonstrate it. Vector definitions live in the threat-model catalog (REC-003). |
+| Test method | The procedure and the published vector identifiers that demonstrate it. Vector definitions live in `vectors/CATALOG.md` (REC-003; moved from the threat model in v0.3). |
 | Failure semantics | What a `FAIL` means, and what it does not mean. |
 | Milestone | The first milestone (M1, M2, M3, …) that requires the claim. |
 

@@ -1,0 +1,16 @@
+{
+  "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "Qs-EHiZlbmx92hgTZzCEmTGATlWXbbRT9jEmCXakFVk",
+    "y": "rt1GyOR_08VJcg3kBTlRu5BMzNQqwxw3sseMxSSrEh0"
+  },
+  "algorithm": "ES256",
+  "holderRole": "R-4",
+  "holder": "Open ADEP test continuity service",
+  "permittedSignatureTypes": [
+    "continuity-counter-signature"
+  ],
+  "validFrom": "2026-10-01T00:00:00Z"
+}

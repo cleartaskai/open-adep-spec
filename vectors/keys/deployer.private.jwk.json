@@ -1,0 +1,11 @@
+{
+  "kty": "EC",
+  "crv": "P-256",
+  "x": "5Wsk1n8ocBL9J_p9BhwxMAv6m_F3Zow0Wrai3gaicNY",
+  "y": "tJ8yTca9ZTVLfBwPzCf86c69ZONi8N1BWX2y65-xiN0",
+  "d": "w7Fsn3lIcV656CEc9O4dA78V1eL9q2fY-UmbGYjgzh8",
+  "kid": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+  "use": "sig",
+  "alg": "ES256",
+  "note": "TEST KEY ONLY. Never trust outside the Open ADEP vector suite."
+}

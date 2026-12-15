@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:signature",
+  "title": "Signature (S-4)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.4. Signing input is the RFC 8785 bytes of this object without value (§4.9).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signatureId",
+    "signatureType",
+    "target",
+    "keyId"
+  ],
+  "properties": {
+    "signatureId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+    },
+    "signatureType": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/signatureType"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "hash"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "event",
+            "package"
+          ]
+        },
+        "id": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+        },
+        "hash": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        }
+      }
+    },
+    "keyId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/keyId"
+    },
+    "algorithm": {
+      "type": "string",
+      "description": "ES256 only; any other value fails P-2 at verification (TV-SIG-03), so the schema does not reject it."
+    },
+    "signedAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "signedAtSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+    },
+    "value": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/signatureValue"
+    },
+    "receipt": {
+      "type": "object",
+      "description": "log-receipt only. Format is M3 and not defined in v0.3."
+    }
+  },
+  "dependentRequired": {
+    "signedAt": [
+      "signedAtSource"
+    ],
+    "signedAtSource": [
+      "signedAt"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "signatureType": {
+            "const": "log-receipt"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "receipt"
+        ]
+      },
+      "else": {
+        "required": [
+          "algorithm",
+          "value"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "receipt"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signatureType": {
+            "const": "package-seal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "kind": {
+                "const": "package"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "target": {
+            "properties": {
+              "kind": {
+                "const": "event"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

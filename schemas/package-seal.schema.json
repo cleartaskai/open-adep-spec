@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:package-seal",
+  "title": "Package seal (S-6)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.6, §4.10. A signature of type package-seal whose target is the packageHash.",
+  "allOf": [
+    {
+      "$ref": "urn:open-adep:wi6:signature"
+    },
+    {
+      "properties": {
+        "signatureType": {
+          "const": "package-seal"
+        }
+      },
+      "required": [
+        "signatureType"
+      ]
+    }
+  ]
+}

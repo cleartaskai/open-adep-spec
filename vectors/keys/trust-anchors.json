@@ -1,0 +1,8 @@
+{
+  "trustAnchors": [
+    "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+    "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+    "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34"
+  ],
+  "note": "TEST KEYS ONLY. outsider is deliberately not an anchor (TV-TRS-01)."
+}

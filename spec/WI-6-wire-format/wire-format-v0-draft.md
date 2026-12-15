@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0-draft.3 |
+| Document | ADEP-WI6-WIRE-v0-draft.4 |
 | Status | Outline draft for review. Not normative until v0.3.0 is tagged |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
@@ -17,6 +17,7 @@
 | v0-draft.1 | 2026-12-14 | First outline. Object model, encodings and field tables for S-1 to S-9; S-10 and S-11 stubbed |
 | v0-draft.2 | 2026-12-14 | R-1, R-2 and R-3 approved by the independent reviewer; recorded in the decision table and §9 |
 | v0-draft.3 | 2026-12-15 | `emergencyException` made required, closing WI-5 OI-7 |
+| v0-draft.4 | 2026-12-15 | Schemas S-1 to S-8 published in `schemas/`; §5.8 aligned with WI-1 §7 verification context; Annex A failure codes added; §5.3 points to `common.schema.json` |
 
 ### Decisions this document applies
 
@@ -148,7 +149,7 @@ The package seal signature (§5.6) targets `packageHash`. It therefore covers ev
 
 ## 5. Objects
 
-Each object below becomes a JSON Schema file in `schemas/` (draft 2020-12, `$id` under `urn:open-adep:`), as listed in the v0.3 work item §3. Field tables give the name, type, whether it is required, and its source.
+Each object below has a JSON Schema file in `schemas/` (draft 2020-12, `$id` under `urn:open-adep:wi6:`). S-1 to S-8 are published: `common`, `event-header`, `evidence-element`, `signature`, `package-seal`, `key-registration`, `evidence-package` and `verification-result`. Schemas check structure only; hashes, signatures and references are checked by verifiers. Field tables give the name, type, whether it is required, and its source.
 
 ### 5.1 Event header (S-1, `event-header.schema.json`)
 
@@ -199,7 +200,7 @@ State rules:
 
 ### 5.3 Commitment (S-3)
 
-**Informative.** v0.3 does not need a separate commitment object: the commitment is a field of the element (§5.2) and the root is a field of the header (§5.1). S-3 is kept as a `$defs` entry (`commitment`, `commitmentRoot`) shared by S-1 and S-2, so the hash pattern is defined once.
+**Informative.** v0.3 does not need a separate commitment object: the commitment is a field of the element (§5.2) and the root is a field of the header (§5.1). S-3 is kept as `$defs` entries (`commitment`, `commitmentRoot`) in `schemas/common.schema.json`, shared by S-1 and S-2, so the hash pattern is defined once.
 
 ### 5.4 Signature (S-4, `signature.schema.json`; replaces Schema 0.2 `signature`)
 
@@ -276,25 +277,26 @@ A registration states a key; it does not make the key trusted. Trust comes from 
 
 ### 5.8 Verification result (S-8, `verification-result.schema.json`)
 
-The result reports WI-1 property results first and the Verification Spec v0.2 §53 summary second, as REC-022 and REC-023 require.
+The result reports WI-1 property results first and the Verification Spec v0.2 §53 summary second, as REC-022 and REC-023 require. The six verification-context fields are WI-1 §7.
 
 | Field | Type | Req. | Notes |
 |---|---|---|---|
 | `resultVersion` | `0.3` | Yes | Verification Spec's `verificationVersion` |
-| `packageId`, `packageHash` | | Yes | |
-| `profile` | object | Yes | |
-| `verifier` | object | Yes | Name, version, `toolManifestHash` (S-10), independence level |
-| `trustAnchors` | array of `keyId` | Yes | As supplied to the run |
-| `verifiedAt` | RFC 3339 | Yes | |
-| `properties` | object | Yes | `P-1` to `P-6`, each with the WI-1 result tokens; P-6 has `time` and `log` aspects |
-| `claims` | array | Yes | Each: claim ID, result, failure codes, explanation |
+| `packageId`, `packageHash` | string or `null` | Yes | `null` only when the package could not be parsed |
+| `verifierIdentity` | object | Yes | WI-1 §7: `name`, `version`, optional `toolManifestHash` (S-10) |
+| `verificationScope` | object | Yes | WI-1 §7: `specificationVersion`, `workflowProfile`, `disclosureProfile`, `milestone`, `claimsChecked`, `claimsOutOfScope` |
+| `trustPolicy` | object | Yes | WI-1 §7: `trustAnchors` (key IDs supplied to the run), `keyRegistries`, `acceptanceCriteria` |
+| `independenceLevel` | enum | Yes | WI-1 §7.3: `self-verified`, `cross-verified`, `independently-verified`, `independently-reviewed` |
+| `limitations` | array of string | Yes | WI-1 §7 |
+| `verifiedAt`, `verifiedAtSource` | RFC 3339, time source | Yes | WI-1 §7 timestamp and clock source |
+| `properties` | object | Yes | `P-1` to `P-6`, each with the WI-1 §6.1 result tokens; P-6 has `time` and `log` aspects |
+| `claims` | array | Yes | Each: `claimId`, `result`, `failureCodes`, `explanation` |
 | `elementStates` | array | Yes | `evidenceId`, `evidenceClass`, `state` |
-| `completenessVerdict` | enum | Yes | The four WI-2 verdicts |
-| `findings` | array | Yes | `code`, `severity`, `object`, `message`; every failure has a code and a human-readable message (MC-11) |
+| `completenessVerdict` | enum | No | The four WI-2 verdicts; omitted for the unassigned case (WI-2 OI-7) |
+| `findings` | array | Yes | `code` (Annex A), `severity`, `object`, `message`; every failure has a code and a human-readable message (MC-11) |
 | `status` | enum | Yes | Verification Spec §57 summary, derived from `properties`, never the other way round |
-| `limitations` | array of string | Yes | |
 
-The failure-code list is an annex of this document, to be drafted with the vectors (work item §7, January 4 to 8).
+Failure codes are in Annex A (`annex-a-failure-codes.md`).
 
 ### 5.9 Disclosure profile (S-9, `disclosure-profile.schema.json`)
 

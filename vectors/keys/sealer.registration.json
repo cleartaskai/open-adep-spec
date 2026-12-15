@@ -1,0 +1,16 @@
+{
+  "keyId": "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "7GWKEfyHD4tjlB_0MZhyWcP0bq-Nh31ultsgysJjrq0",
+    "y": "0k3mjrKMYwck4YHvZCKnoqIhlKPWdbt4aE0xLbEuxAo"
+  },
+  "algorithm": "ES256",
+  "holderRole": "R-2",
+  "holder": "Northwind Test Health Plan records office (synthetic)",
+  "permittedSignatureTypes": [
+    "package-seal"
+  ],
+  "validFrom": "2026-10-01T00:00:00Z"
+}

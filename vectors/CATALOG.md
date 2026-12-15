@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | Draft for v0.3.0 (not yet normative) |
-| Draft date | 2026-12-14 |
+| Draft date | 2026-12-14; vectors generated 2026-12-15 |
 | Source | Threat Model v0.1.2 §10 (34 vectors, unpublished) plus 23 vectors added by the v0.3 work item |
 | Vector author | Gang Zhang |
 | Independent review | Lining Gao |
@@ -64,7 +64,7 @@ IDs are never reused or renumbered. A withdrawn vector keeps its row with status
 | TV-LOG-01 | Checkpoint inconsistent with a witness-cosigned checkpoint | LOG `INCONSISTENT` | P-6 log `INCONSISTENT` | C-LOG-1 | M3 |
 | TV-LOG-02 | Checkpoint lacks an independent cosignature | LOG `UNWITNESSED` | P-6 log `UNWITNESSED` | C-LOG-1 | M3 |
 | TV-CAN-01 | Duplicate JSON keys | Reject (parse failure) | Package rejected before evaluation; P-1 `FAIL` | C-INT-1 | M2 |
-| TV-CAN-02 | Signed bytes not in RFC 8785 canonical form | Reject | P-1 `FAIL` | C-INT-1 | M2 |
+| TV-CAN-02 | Committed bytes that RFC 8785 cannot produce: an element value holds an integer outside ±2^53, and the producer committed to its own serialization | Reject | P-1 `FAIL`, ADEP-STR-003 | C-INT-1 | M2 |
 | TV-CAN-03 | The same string in NFC and in NFD | Distinct hashes; both verifiers match published hashes | Two inputs; each hash equals the published expected hash; the hashes differ (no Unicode normalization, WI-4 SEC-CRYPTO-6) | C-INT-1 | M2 |
 | TV-REC-01 | AI rationale event | Labelled "as recorded by component" | P-4 `RESOLVED`; reconstruction labels the content as recorded by the named component | C-PRV-1 | M2 |
 | TV-REC-02 | A redacted element and an absent profile-required event | Both labelled `GAP` | P-5 `INCOMPLETE`; the absent class is a gap; the redacted element stays `redacted`; nothing inferred fills either | C-CMP-2 | M2 |
@@ -140,3 +140,9 @@ Keys used to sign vectors are in `vectors/keys/`. They are test keys only and mu
 2. TV-PRV-01 as P-1 `FAIL` versus a separate nonconformance flag. This draft treats a duplicate salt as an integrity failure because A-7 makes unique salts a precondition of the commitment's hiding property; the reviewer may prefer a warning.
 3. TV-CAN-01 reports P-1 `FAIL`, which assumes the verifier still emits a result for an unparseable package. WI-1 does not say whether a parse failure yields a result object or only an error.
 4. Field names in this catalog (`claimedTime`, `notBeforeCheckpoint`, `prevEventHash`, `chainId`) follow WD-01 camelCase. They change if decision N-1 keeps Schema 0.2 names.
+
+## 8. Generated so far
+
+`tools/generate-vectors/generate.py` (deterministic, independent of adep-core) has generated 14 vectors: TV-PKG-01 and the 13 cited M1 and M2 vectors (TV-INT-01, TV-INT-02, TV-INT-03, TV-SIG-01, TV-SIG-03, TV-OMI-02, TV-POL-01, TV-POL-02, TV-CAN-01, TV-CAN-02, TV-CAN-03, TV-REC-01, TV-REC-02). `tools/check-vectors/check_vectors.py` checks their layout and schemas. The remaining 26 M2 vectors are scheduled for January 11 to 14.
+
+TV-CAN-02's construction is refined from the threat model's wording. A verifier canonicalizes before it verifies, so "a signature over non-canonical bytes" only fails P-2. The structural case that C-INT-1 names is a value the producer could not canonicalize at all, which is what this vector carries.

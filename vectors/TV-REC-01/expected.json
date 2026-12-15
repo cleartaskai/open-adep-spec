@@ -1,0 +1,21 @@
+{
+  "vector": "TV-REC-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.1",
+  "milestone": "M2",
+  "claims": {
+    "C-PRV-1": "RESOLVED"
+  },
+  "minimum": "MC-4",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-4": "RESOLVED"
+  },
+  "failureCodes": [],
+  "reconstruction": {
+    "evidenceId": "be856bdd-816a-4650-b554-d134818b9bab",
+    "label": "as recorded by component um-recommender 3.2.0 (synthetic)",
+    "rule": "A reconstruction presents the rationale as recorded by the named component, never as a finding of fact."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "vector": "TV-REC-02",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.1",
+  "milestone": "M2",
+  "claims": {
+    "C-CMP-2": "INCOMPLETE"
+  },
+  "minimum": "MC-6, MC-8",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-5": "INCOMPLETE"
+  },
+  "elementStates": {
+    "PA-EC-02": "redacted",
+    "PA-EC-07": "expected_not_captured",
+    "PA-EC-08": "expected_not_captured"
+  },
+  "failureCodes": [
+    "ADEP-CMP-001"
+  ],
+  "reconstruction": {
+    "rule": "PA-EC-02, PA-EC-07 and PA-EC-08 are shown as gaps; nothing inferred fills them."
+  }
+}

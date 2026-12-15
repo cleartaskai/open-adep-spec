@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:evidence-element",
+  "title": "Evidence element (S-2)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.2. Evolves Schema 0.2 evidenceItem.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidenceId",
+    "evidenceClass",
+    "evidenceType",
+    "state",
+    "materialToDecision"
+  ],
+  "properties": {
+    "evidenceId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+    },
+    "evidenceClass": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/evidenceClass"
+    },
+    "evidenceType": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Clear type tag; sensitive for D5 elements (PR-23)."
+    },
+    "state": {
+      "$ref": "urn:open-adep:wi2:evidence-element-state"
+    },
+    "commitment": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/commitment"
+    },
+    "salt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/salt"
+    },
+    "value": {
+      "description": "Disclosed JSON value."
+    },
+    "contentHash": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+    },
+    "mediaType": {
+      "type": "string"
+    },
+    "artifactReference": {
+      "type": "string",
+      "pattern": "^evidence/[0-9a-f]{64}$"
+    },
+    "materialToDecision": {
+      "type": "boolean"
+    },
+    "role": {
+      "type": "string"
+    },
+    "sourceReference": {
+      "type": "string"
+    },
+    "fhirReference": {
+      "type": "string"
+    },
+    "retrievedAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "retrievedAtSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+    }
+  },
+  "dependentRequired": {
+    "retrievedAt": [
+      "retrievedAtSource"
+    ],
+    "retrievedAtSource": [
+      "retrievedAt"
+    ],
+    "artifactReference": [
+      "contentHash",
+      "mediaType"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "present",
+              "arrived_late"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "commitment",
+          "salt"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "value"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "contentHash"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
+              "contentHash"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "redacted",
+              "disposed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "commitment"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "salt"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "artifactReference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "expected_not_captured",
+              "unavailable",
+              "excluded"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "commitment"
+              ]
+            },
+            {
+              "required": [
+                "salt"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "contentHash"
+              ]
+            },
+            {
+              "required": [
+                "artifactReference"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
