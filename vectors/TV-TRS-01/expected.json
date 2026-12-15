@@ -1,0 +1,21 @@
+{
+  "vector": "TV-TRS-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": {
+    "C-AUT-1": "PASS",
+    "C-TRS-2": "FAIL"
+  },
+  "minimum": "MC-5",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-2": "PASS",
+    "P-3": "FAIL"
+  },
+  "failureCodes": [
+    "ADEP-TRS-001"
+  ],
+  "failingObject": "74a49392-080c-4f1c-9969-b14695f04920"
+}

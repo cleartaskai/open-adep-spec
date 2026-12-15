@@ -1,0 +1,19 @@
+{
+  "vector": "TV-REF-03",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": [
+    "C-AUT-1"
+  ],
+  "minimum": "MC-3",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-2": "FAIL"
+  },
+  "failureCodes": [
+    "ADEP-REF-003"
+  ],
+  "failingObject": "484d7dc7-79da-48ee-8858-43d2bc501385"
+}

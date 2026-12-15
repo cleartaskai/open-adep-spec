@@ -1,0 +1,24 @@
+{
+  "vector": "TV-CMP-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": [
+    "C-CMP-1",
+    "C-CMP-2"
+  ],
+  "minimum": "MC-6",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-5": "INCOMPLETE"
+  },
+  "completenessVerdict": "incomplete_documented",
+  "elementStates": {
+    "PA-EC-11": "unavailable"
+  },
+  "failureCodes": [
+    "ADEP-CMP-001"
+  ]
+}

@@ -19,7 +19,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
 SEED = b"open-adep/v0.3/test-vectors/2026-12"
-GEN_VERSION = "0.3.0-draft.1"
+GEN_VERSION = "0.3.0-draft.2"
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 DOMAIN_ELEMENT = b"OpenADEP-v0/element"
 DOMAIN_ROOT = b"OpenADEP-v0/root"
@@ -128,14 +128,15 @@ CLINICAL_NOTE = (b"%PDF-1.4 synthetic clinical note placeholder\n"
                  b"Patient: SYNTHETIC-0001. 8 weeks lumbar pain; 6 weeks physical therapy; no improvement.\n")
 
 
-def normal_flow(policy_hash=None, model_card_hash=None, with_review=True, ai_rationale=None):
+def normal_flow(policy_hash=None, model_card_hash=None, with_review=True, ai_rationale=None, outcome="approve", urgent=False):
     """Basic PA case, normal flow (WI-5 §3, §4). Returns a list of event specs."""
     policy_hash = policy_hash or H(POLICY_DOC)
     model_card_hash = model_card_hash or H(MODEL_CARD)
     ev = [
         ("pa.request.received", "intake_system", "um-intake 5.1 (synthetic)", 0, [
             ("PA-EC-01", "x12_278_request", {"requestId": "PA-SYN-0001", "service": "72148 MRI lumbar spine",
-                                             "requestingProvider": "NPI-SYNTHETIC-1", "member": "SYNTHETIC-0001"}, None),
+                                             "requestingProvider": "NPI-SYNTHETIC-1", "member": "SYNTHETIC-0001",
+                                             **({"urgency": "urgent", "decisionDueWithinHours": 72} if urgent else {})}, None),
             ("PA-EC-02", "clinical_note", None, ("application/pdf", CLINICAL_NOTE))]),
         ("policy.applied", "policy_engine", "criteria-engine 2.4 (synthetic)", 5, [
             ("PA-EC-03", "coverage_policy_reference", {"policyId": "MP-ORTHO-114", "version": "7",
@@ -144,7 +145,7 @@ def normal_flow(policy_hash=None, model_card_hash=None, with_review=True, ai_rat
             ("PA-EC-04", "ai_model_input", {"features": {"painWeeks": 8, "conservativeTherapyWeeks": 6, "redFlags": False}}, None),
             ("PA-EC-05", "ai_model_identification", {"modelId": "um-recommender", "version": "3.2.0",
                                                      "artifactId": "modelcard-um-recommender-3.2.0", "modelCardHash": model_card_hash}, None),
-            ("PA-EC-06", "ai_model_output", {"recommendation": "approve", "confidence": "0.91",
+            ("PA-EC-06", "ai_model_output", {"recommendation": outcome, "confidence": "0.91" if outcome == "approve" else "0.78",
                                              "rationale": ai_rationale or "Criteria 1 met: pain > 6 weeks despite conservative therapy."}, None)]),
     ]
     if with_review:
@@ -152,16 +153,23 @@ def normal_flow(policy_hash=None, model_card_hash=None, with_review=True, ai_rat
             ("review.assigned", "workflow_system", "um-workqueue 4.0 (synthetic)", 15, [
                 ("PA-EC-07", "reviewer_assignment", {"reviewerRole": "nurse_reviewer", "reviewer": "REVIEWER-SYN-7"}, None)]),
             ("review.action", "human_reviewer", "REVIEWER-SYN-7", 32, [
-                ("PA-EC-08", "review_action", {"action": "accept", "note": "Agree with recommendation."}, None)]),
+                ("PA-EC-08", "review_action", {"action": "accept", "note": "Agree with recommendation." if outcome == "approve" else
+                                               "Physician review: criteria not met; denial upheld."}, None)]),
         ]
     ev += [
         ("determination.issued", "um_system", "um-core 9.3 (synthetic)", 40, [
-            ("PA-EC-09", "final_determination", {"determination": "approve", "authorizationNumber": "AUTH-SYN-0001"}, None),
-            ("PA-EC-10", "determination_rationale", {"text": "Approved under MP-ORTHO-114 v7 criterion 1."}, None)]),
+            ("PA-EC-09", "final_determination", {"determination": "approve", "authorizationNumber": "AUTH-SYN-0001"}
+             if outcome == "approve" else {"determination": "deny"}, None),
+            ("PA-EC-10", "determination_rationale", {"text": "Approved under MP-ORTHO-114 v7 criterion 1."} if outcome == "approve"
+             else {"text": "Denied: conservative therapy of 6 weeks not documented (MP-ORTHO-114 v7 criterion 1)."}, None)]),
         ("notification.sent", "correspondence_system", "notify 2.0 (synthetic)", 45, [
             ("PA-EC-11", "requestor_notification", {"channel": "portal", "recipient": "NPI-SYNTHETIC-1"}, None)]),
-        ("chain.seal", "um_system", "um-core 9.3 (synthetic)", 46, []),
     ]
+    if outcome == "deny":
+        ev.append(("adverse.notice.sent", "correspondence_system", "notify 2.0 (synthetic)", 45, [
+            ("PA-EC-13", "adverse_determination_notice", {"noticeId": "ABD-SYN-0003", "appealRightsIncluded": True,
+                                                          "recipient": "SYNTHETIC-0001"}, None)]))
+    ev.append(("chain.seal", "um_system", "um-core 9.3 (synthetic)", 46, []))
     return ev
 
 
@@ -181,6 +189,7 @@ class Case:
         self.files[H(POLICY_DOC)[7:]] = POLICY_DOC
         self.files[H(MODEL_CARD)[7:]] = MODEL_CARD
         self.events = []         # dicts: header, elements, signatures
+        self.extra_elements = [] # manifest entries listed by no event
         for i, (etype, src, rec, minute, elems) in enumerate(flow):
             elements = [self._element(cls, etype_, value, file_) for cls, etype_, value, file_ in elems]
             header = {"eventId": uuid4(f"{label}/event/{i}"), "chainId": self.chain_id, "seq": i,
@@ -214,6 +223,9 @@ class Case:
             for el in ev["elements"]:
                 if el["evidenceClass"] == cls:
                     return ev, el
+        for el in self.extra_elements:
+            if el["evidenceClass"] == cls:
+                return None, el
         raise KeyError(cls)
 
     def reroot(self, ev):
@@ -221,22 +233,23 @@ class Case:
         ev["header"]["evidenceIds"] = [e["evidenceId"] for e in ev["elements"]]
         ev["header"]["commitmentRoot"] = commitment_root([e["commitment"] for e in ev["elements"] if "commitment" in e])
 
-    def relink(self, resign=True):
+    def relink(self, resign=True, reroot=True):
         """Recompute roots, hash links and both event signatures, in chain order."""
         prev = None
         for i, ev in enumerate(self.events):
             ev["header"]["seq"] = i
             ev["header"]["prevEventHash"] = prev
-            self.reroot(ev)
+            if reroot:
+                self.reroot(ev)
             prev = event_hash(ev["header"])
             if resign:
                 self.sign_event(ev)
 
-    def sign_event(self, ev, keys=("deployer", "witness")):
+    def sign_event(self, ev, keys=("deployer", "witness"), record_key=None):
         target = {"kind": "event", "id": ev["header"]["eventId"], "hash": event_hash(ev["header"])}
         sigs = []
         if "deployer" in keys:
-            sigs.append(make_signature(DEPLOYER, "evidence-record", target, f"{self.label}/{target['id']}/deployer"))
+            sigs.append(make_signature(record_key or DEPLOYER, "evidence-record", target, f"{self.label}/{target['id']}/deployer"))
         if "witness" in keys:
             sigs.append(make_signature(WITNESS, "continuity-counter-signature", target, f"{self.label}/{target['id']}/witness"))
         ev["signatures"] = sigs
@@ -265,7 +278,7 @@ def pct(a, b):
     return int(x) if x == int(x) else x
 
 
-def build_package(case, label, seal=True, disclosure=None, completeness=True, extra=None):
+def build_package(case, label, seal=True, disclosure=None, completeness=True, extra=None, keys=None, report=None):
     pkg = {
         "packageVersion": "0.3",
         "packageId": uuid4(f"package/{label}"),
@@ -277,16 +290,19 @@ def build_package(case, label, seal=True, disclosure=None, completeness=True, ex
                      "decisionTimestamp": "2026-11-02T14:40:00Z", "outcome": "approve"},
         "scopeDeclaration": scope_declaration(case),
         "events": [ev["header"] for ev in case.events],
-        "evidenceManifest": [el for ev in case.events for el in ev["elements"]],
+        "evidenceManifest": [el for ev in case.events for el in ev["elements"]] + case.extra_elements,
         "artifacts": case.artifacts,
         "signatures": [s for ev in case.events for s in ev["signatures"]],
-        "keyRegistrations": [k.registration() for k in (DEPLOYER, WITNESS, SEALER)],
+        "keyRegistrations": [k.registration() for k in (keys or (DEPLOYER, WITNESS, SEALER))],
         "emergencyException": False,
         "disclosure": disclosure or {"class": "private"},
         "integrity": {"hashAlgorithm": "SHA-256", "canonicalization": "RFC8785", "packageHash": None},
     }
-    if completeness:
-        present = sorted({el["evidenceClass"] for el in pkg["evidenceManifest"] if el["state"] == "present"})
+    if report is not None:
+        pkg["completenessReport"] = report
+    elif completeness:
+        present = sorted({el["evidenceClass"] for el in pkg["evidenceManifest"]
+                          if el["state"] == "present" and el["evidenceClass"] in case.expected_classes})
         pkg["completenessReport"] = {
             "profileReference": "adep.profile.pa.basic.v0",
             "scopeCoverage": {"presentClasses": present,
@@ -314,8 +330,9 @@ def package_json_bytes(pkg):
     return (json.dumps(pkg, indent=2, ensure_ascii=False) + "\n").encode()
 
 
-def write_container(path, pkg, files, package_json=None, extra_files=None):
-    """WI-6 §7. Deterministic ZIP: fixed dates, stored entries, sorted names."""
+def write_container(path, pkg, files, package_json=None, extra_files=None, compression=zipfile.ZIP_STORED,
+                    reverse=False, date=(1980, 1, 1, 0, 0, 0)):
+    """WI-6 §7. Deterministic ZIP: fixed dates, sorted names (stored entries unless told otherwise)."""
     entries = {"package.json": package_json if package_json is not None else package_json_bytes(pkg),
                "integrity/canonicalization.txt": b"RFC8785\n",
                "integrity/package-hash.txt": (str(pkg.get("integrity", {}).get("packageHash")) + "\n").encode()}
@@ -328,11 +345,12 @@ def write_container(path, pkg, files, package_json=None, extra_files=None):
             entries["evidence/" + hx] = files[hx]
     entries.update(extra_files or {})
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
-        for name in sorted(entries):
-            zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    with zipfile.ZipFile(buf, "w", compression) as z:
+        for name in sorted(entries, reverse=reverse):
+            zi = zipfile.ZipInfo(name, date_time=date)
             zi.external_attr = 0o644 << 16
             zi.create_system = 3
+            zi.compress_type = compression
             z.writestr(zi, entries[name])
     with open(path, "wb") as f:
         f.write(buf.getvalue())
@@ -604,10 +622,435 @@ def v_rec02():
     return v
 
 
+# ---------------------------------------------------------------- v0.3 M2 vectors, batch 2
+ALL11 = [f"PA-EC-{i:02d}" for i in range(1, 12)]
+PROFILES = {
+    "TEST-INT": {"profileId": "TEST-INT", "version": "1", "recipientRole": "internal compliance (test)",
+                 "mandatory": ALL11, "permitted": ALL11 + ["PA-EC-13"],
+                 "notes": "Test profile for the vector suite. Not a published disclosure profile."},
+    "TEST-APL": {"profileId": "TEST-APL", "version": "1", "recipientRole": "provider in an appeal (test)",
+                 "mandatory": ["PA-EC-01", "PA-EC-03", "PA-EC-09", "PA-EC-10", "PA-EC-11"],
+                 "permitted": ["PA-EC-02", "PA-EC-05", "PA-EC-06", "PA-EC-07", "PA-EC-08", "PA-EC-13"],
+                 "notes": "Test profile modelled on privacy model 7.2 APL; class lists pending counsel review. PA-EC-04 (model input) is not permitted."},
+    "TEST-META": {"profileId": "TEST-META", "version": "1", "recipientRole": "public metadata view (test)",
+                  "mandatory": [], "permitted": [], "notes": "Test profile: every element redacted; metadata only."},
+}
+
+
+def profile_file(pid):
+    return {"disclosure/profile.json": (json.dumps(PROFILES[pid], indent=2) + "\n").encode()}
+
+
+def report(case, present, gaps=(), exclusions=(), redactions=(), disposals=(), verdict="complete"):
+    r = {"profileReference": "adep.profile.pa.basic.v0",
+         "scopeCoverage": {"presentClasses": sorted(c for c in present if c in case.expected_classes),
+                           "percentage": pct(len([c for c in present if c in case.expected_classes]), len(case.expected_classes))},
+         "gapList": [dict(g) for g in gaps], "exclusionList": [dict(e) for e in exclusions],
+         "redactionList": [dict(r_) for r_ in redactions], "disposalList": [dict(d) for d in disposals],
+         "assessmentLimitations": "Cannot detect evidence that never reached a capture point (NG-2). Synthetic test case."}
+    if verdict:
+        r["completenessVerdict"] = verdict
+    return r
+
+
+def flow_without(flow, *event_types):
+    return [e for e in flow if e[0] not in event_types]
+
+
+def redact(el):
+    for k in ("salt", "value", "contentHash", "mediaType", "artifactReference"):
+        el.pop(k, None)
+    el["state"] = "redacted"
+
+
+def simple(vid, title, claims, minimum, construction, case, pkg, expected, **opts):
+    v = Vector(vid, title, claims, minimum, construction)
+    v.inputs["package.adep.zip"] = (pkg, case.files, None, opts) if opts else (pkg, case.files, None)
+    v.expected = expected
+    return v
+
+
+def v_pkg02():
+    c = Case("pkg02", normal_flow(urgent=True))
+    scope = scope_declaration(c)
+    scope["declaredCollectionScope"] = ("Urgent prior-authorization case PA-SYN-0001 (decision required within 72 hours) "
+                                        "from request receipt to requestor notification (synthetic).")
+    pkg = build_package(c, "TV-PKG-02", extra={"scopeDeclaration": scope, "decision": {
+        "decisionId": "PA-SYN-0001", "decisionType": "prior-authorization-urgent",
+        "decisionTimestamp": "2026-11-02T14:40:00Z", "outcome": "approve"}})
+    return simple("TV-PKG-02", "Urgent-flow package (WI-5 §6.1), approved, sealed", ["C-INT-1", "C-AUT-1", "C-AUT-2", "C-CMP-1"],
+                  "MC-1", "As TV-PKG-01, for an urgent request: PA-EC-01 carries urgency 'urgent' with a 72-hour decision bound, "
+                  "the scope declaration notes the urgent path, and the decision type is prior-authorization-urgent. "
+                  "All classes apply (WI-5 §6.1). Every expected class is present.",
+                  c, pkg, {"properties": M2_PASS, "completenessVerdict": "complete", "failureCodes": []})
+
+
+def v_pkg03():
+    c = Case("pkg03", normal_flow(outcome="deny"))
+    pkg = build_package(c, "TV-PKG-03", extra={"decision": {
+        "decisionId": "PA-SYN-0003", "decisionType": "prior-authorization",
+        "decisionTimestamp": "2026-11-02T14:40:00Z", "outcome": "deny"}})
+    return simple("TV-PKG-03", "Denial-flow package with adverse determination notice, sealed",
+                  ["C-INT-1", "C-AUT-1", "C-AUT-2", "C-CMP-1"], "MC-1",
+                  "A denial: the AI recommends deny, a physician reviewer upholds it, the determination is deny, and an "
+                  "adverse.notice.sent event carries PA-EC-13 at the same time as the requestor notification (allowed by the "
+                  "PA-EC-11 / PA-EC-13 pair). The scope expects PA-EC-01 to PA-EC-11 and PA-EC-13; all are present.",
+                  c, pkg, {"properties": M2_PASS, "completenessVerdict": "complete", "failureCodes": []})
+
+
+def v_str(vid):
+    c = base_case()
+    pkg = build_package(c, vid)
+    if vid == "TV-STR-01":
+        del pkg["issuer"]; what = "Remove the required member issuer from package.json."
+        title = "Required field missing"
+    elif vid == "TV-STR-02":
+        pkg["emergencyException"] = "false"; what = "Set emergencyException to the string \"false\" instead of the boolean false."
+        title = "Field with the wrong type"
+    else:
+        pkg["evidenceManifest"] = {e["evidenceId"]: e for e in pkg["evidenceManifest"]}
+        what = "Replace the evidenceManifest array with an object keyed by evidenceId."
+        title = "Malformed structure"
+    pkg = finalize(pkg, vid)
+    return simple(vid, title, ["C-INT-1"], "MC-2",
+                  f"Start from the TV-PKG-01 case. {what} The package hash and seal are recomputed, so the only defect is structural.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-STR-002"],
+                           "note": "Schema validation fails; the verifier still produces a result with a finding."})
+
+
+def v_ref01():
+    c = base_case()
+    ev = c.events[3]
+    bogus = uuid4("ref01/bogus")
+    ev["header"]["evidenceIds"] = sorted(ev["header"]["evidenceIds"] + [bogus])
+    c.relink(reroot=False)
+    pkg = build_package(c, "TV-REF-01")
+    return simple("TV-REF-01", "Event cites an element that is not in the manifest", ["C-INT-1"], "MC-3",
+                  "Start from the TV-PKG-01 case. Add a UUID that matches no manifest element to the evidenceIds of the seq 3 "
+                  "event. The commitment root is not changed (the extra ID has no commitment); hashes, links and signatures from "
+                  "that event on are recomputed, so they are valid.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-REF-001"], "failingObject": bogus})
+
+
+def v_ref02():
+    c = base_case()
+    el = c._element("PA-EC-12", "appeal_receipt", {"appealId": "APL-SYN-0001"}, None)
+    c.extra_elements.append(el)
+    pkg = build_package(c, "TV-REF-02")
+    return simple("TV-REF-02", "Manifest lists a captured element that no event commits", ["C-INT-1"], "MC-3",
+                  "Start from the TV-PKG-01 case. Add a present PA-EC-12 element, with its own salt and commitment, to the manifest "
+                  "only. No event lists it, so no signature covers it.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-REF-002"], "failingObject": el["evidenceId"]})
+
+
+def v_ref03():
+    c = base_case()
+    ev = c.events[1]
+    target = {"kind": "event", "id": ev["header"]["eventId"], "hash": event_hash(ev["header"])}
+    s = make_signature(OUTSIDER, "evidence-record", target, "ref03/extra")
+    ev["signatures"].append(s)
+    pkg = build_package(c, "TV-REF-03")
+    return simple("TV-REF-03", "Signature names a key the package does not register", ["C-AUT-1"], "MC-3",
+                  "Start from the TV-PKG-01 case. Add a valid extra evidence-record signature to the seq 1 event, made with the "
+                  "outsider test key. The package's keyRegistrations do not include that key.",
+                  c, pkg, {"properties": {"P-2": "FAIL"}, "failureCodes": ["ADEP-REF-003"], "failingObject": s["signatureId"]})
+
+
+def v_trs01():
+    c = base_case()
+    ev = c.events[5]
+    c.sign_event(ev, record_key=OUTSIDER)
+    pkg = build_package(c, "TV-TRS-01", keys=(DEPLOYER, WITNESS, SEALER, OUTSIDER))
+    s = [x for x in ev["signatures"] if x["signatureType"] == "evidence-record"][0]
+    return simple("TV-TRS-01", "Valid signature by a key outside the stated trust anchors", ["C-AUT-1", "C-TRS-2"], "MC-5",
+                  "Start from the TV-PKG-01 case. Sign the seq 5 event's evidence record with the outsider test key instead of the "
+                  "deployer key. The outsider key is registered in the package, so the signature verifies, but it is not in "
+                  "input/trust-anchors.json.",
+                  c, pkg, {"properties": {"P-2": "PASS", "P-3": "FAIL"}, "claims": {"C-AUT-1": "PASS", "C-TRS-2": "FAIL"},
+                           "failureCodes": ["ADEP-TRS-001"], "failingObject": s["signatureId"]})
+
+
+def notif_less(label, state=None):
+    c = Case(label, flow_without(normal_flow(), "notification.sent"), expected_classes=ALL11)
+    if state:
+        c.extra_elements.append({"evidenceId": uuid4(f"{label}/element/PA-EC-11"), "evidenceClass": "PA-EC-11",
+                                 "evidenceType": "requestor_notification", "state": state, "materialToDecision": True})
+    return c
+
+
+def v_cmp01():
+    c = notif_less("cmp01", "unavailable")
+    rep_ = report(c, ALL11[:10], gaps=[{"classId": "PA-EC-11", "state": "unavailable",
+                                        "reason": "Correspondence system outage; notification log not retrievable."}],
+                  verdict="incomplete_documented")
+    pkg = build_package(c, "TV-CMP-01", report=rep_)
+    return simple("TV-CMP-01", "Incomplete, and the gap is documented", ["C-CMP-1", "C-CMP-2"], "MC-6",
+                  "A sealed case with no notification event. The manifest records PA-EC-11 in state unavailable (no commitment), "
+                  "and the producer's report lists it on the gap list with a reason.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-5": "INCOMPLETE"}, "completenessVerdict": "incomplete_documented",
+                           "elementStates": {"PA-EC-11": "unavailable"}, "failureCodes": ["ADEP-CMP-001"]})
+
+
+def v_cmp02():
+    c = notif_less("cmp02")
+    pkg = build_package(c, "TV-CMP-02", completeness=False)
+    return simple("TV-CMP-02", "Incomplete, and the gap is not documented", ["C-CMP-1"], "MC-6",
+                  "A sealed case with no notification event. The scope expects PA-EC-11, but the manifest has no PA-EC-11 element "
+                  "in any state and the producer supplies no completeness report.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-5": "INCOMPLETE"}, "completenessVerdict": "incomplete_undocumented",
+                           "elementStates": {"PA-EC-11": "expected_not_captured"}, "failureCodes": ["ADEP-CMP-001"]})
+
+
+def v_cmp03():
+    exp = ["PA-EC-01", "PA-EC-02", "PA-EC-03", "PA-EC-04", "PA-EC-05", "PA-EC-06", "PA-EC-09", "PA-EC-10", "PA-EC-11"]
+    c = Case("cmp03", normal_flow(with_review=False), expected_classes=exp)
+    reason = "No human review: auto-approval within delegated authority (synthetic)."
+    for cls, et in (("PA-EC-07", "reviewer_assignment"), ("PA-EC-08", "review_action")):
+        c.extra_elements.append({"evidenceId": uuid4(f"cmp03/element/{cls}"), "evidenceClass": cls, "evidenceType": et,
+                                 "state": "excluded", "materialToDecision": False})
+    rep_ = report(c, exp, exclusions=[{"classId": "PA-EC-07", "reason": reason}, {"classId": "PA-EC-08", "reason": reason}])
+    pkg = build_package(c, "TV-CMP-03", report=rep_)
+    return simple("TV-CMP-03", "Classes excluded by the scope", ["C-CMP-2"], "MC-6",
+                  "A case with no human review. The scope does not expect PA-EC-07 or PA-EC-08 (WI-5 §3.2: excluded when no review "
+                  "occurred). The manifest records both as excluded with a reason, and the report lists them on the exclusion list.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-5": "COMPLETE"}, "completenessVerdict": "complete",
+                           "elementStates": {"PA-EC-07": "excluded", "PA-EC-08": "excluded"}, "failureCodes": []})
+
+
+def v_ord(vid):
+    flow = normal_flow()
+    if vid == "TV-ORD-01":
+        i = [e[0] for e in flow].index("ai.recommendation")
+        etype, src, rec, minute, elems = flow[i]
+        flow[i:i + 1] = [("ai.input.prepared", src, rec, minute, elems[:2]), ("ai.recommendation", src, rec, minute - 1, elems[2:])]
+        what = ("The AI input (PA-EC-04, PA-EC-05) and output (PA-EC-06) are recorded as two events in that order, but the output "
+                "event's claimedTime (14:08) is one minute earlier than the input event's (14:09).")
+        pair = ["PA-EC-04", "PA-EC-06"]
+    else:
+        i = [e[0] for e in flow].index("notification.sent")
+        etype, src, rec, minute, elems = flow[i]
+        flow[i] = (etype, src, rec, 38, elems)
+        what = "The notification event (PA-EC-11) has claimedTime 14:38, earlier than the determination event (PA-EC-09) at 14:40."
+        pair = ["PA-EC-09", "PA-EC-11"]
+    c = Case(vid.lower(), flow)
+    pkg = build_package(c, vid)
+    return simple(vid, f"{pair[1]} timestamped earlier than {pair[0]}", ["C-TMP-1"], "MC-7",
+                  f"A valid case. {what} Everything is correctly hashed and signed; only the claimed times are out of order.",
+                  c, pkg, {"properties": M2_PASS, "orderingFindings": [pair], "failureCodes": ["ADEP-ORD-001"],
+                           "note": "An ordering finding at M2. Both P-6 aspects stay NOT_EVALUATED; no other property changes."})
+
+
+def v_ord03():
+    c = base_case(label="ord03")
+    del c.events[1]["header"]["timeSource"]
+    c.relink()
+    pkg = build_package(c, "TV-ORD-03")
+    return simple("TV-ORD-03", "Timestamp with no named time source", ["C-TMP-1"], "MC-7",
+                  "A valid case whose seq 1 event (policy.applied) has a claimedTime but no timeSource member. Hashes and "
+                  "signatures are computed over the header as it is.",
+                  c, pkg, {"properties": M2_PASS, "failureCodes": ["ADEP-ORD-002"], "failingObject": c.events[1]["header"]["eventId"],
+                           "note": "A finding at M2 (WI-4 SEC-TEMP-1). Both P-6 aspects stay NOT_EVALUATED."})
+
+
+def dsc_private(label):
+    c = Case(label, normal_flow())
+    return c, build_package(c, label + "-private", disclosure={"class": "private", "disclosureProfile": "TEST-INT"})
+
+
+def v_dsc01():
+    c, pkg = dsc_private("dsc01")
+    pkg = finalize(pkg, "TV-DSC-01")
+    return simple("TV-DSC-01", "Full disclosure", ["C-INT-1", "C-CMP-1"], "MC-8",
+                  "A valid private package disclosed under the TEST-INT profile, which permits every class. Every element is "
+                  "present with its salt and content. The container carries disclosure/profile.json.",
+                  c, pkg, {"properties": M2_PASS, "completenessVerdict": "complete", "failureCodes": []},
+                  extra_files=profile_file("TEST-INT"))
+
+
+def redacted_pkg(label, classes, profile, cls_="redacted", producer_report=None, alter=None):
+    c, private = dsc_private(label)
+    rc = copy.deepcopy(c)
+    for cls in classes:
+        _, el = rc.element(cls)
+        if "artifactReference" in el:
+            rc.files.pop(el["artifactReference"].split("/", 1)[1], None)
+        redact(el)
+    if alter:
+        alter(rc)
+    present = [e["evidenceClass"] for ev in rc.events for e in ev["elements"] if e["state"] == "present"]
+    rep_ = producer_report(rc, present) if producer_report else report(
+        rc, present, redactions=[{"classId": x, "disclosureProfileReference": profile} for x in classes])
+    pkg = build_package(rc, label, report=rep_, disclosure={"class": cls_, "disclosureProfile": profile,
+                                                            "linkedPackageHash": private["integrity"]["packageHash"]})
+    return rc, pkg
+
+
+def v_dsc02():
+    c, pkg = redacted_pkg("TV-DSC-02", ["PA-EC-04"], "TEST-APL")
+    return simple("TV-DSC-02", "Partial redaction", ["C-INT-1", "C-CMP-1", "C-CMP-2"], "MC-8, MC-9",
+                  "A private package is disclosed under TEST-APL, which does not permit PA-EC-04 (AI model input). PA-EC-04 is "
+                  "redacted: its commitment stays, its salt and value are removed. The package links to the private package hash.",
+                  c, pkg, {"properties": M2_PASS, "completenessVerdict": "complete", "elementStates": {"PA-EC-04": "redacted"},
+                           "failureCodes": [], "note": "The redacted commitment still verifies under the signed event root."},
+                  extra_files=profile_file("TEST-APL"))
+
+
+def v_dsc03():
+    c, private = dsc_private("TV-DSC-03")
+    rc = copy.deepcopy(c)
+    for ev in rc.events:
+        for el in ev["elements"]:
+            redact(el)
+    rc.files = {}
+    rc.artifacts = []
+    rep_ = report(rc, [], redactions=[{"classId": x, "disclosureProfileReference": "TEST-META"} for x in ALL11])
+    pkg = build_package(rc, "TV-DSC-03", report=rep_, disclosure={"class": "public", "disclosureProfile": "TEST-META",
+                                                                   "linkedPackageHash": private["integrity"]["packageHash"]})
+    return simple("TV-DSC-03", "Full redaction: metadata only", ["C-INT-1", "C-CMP-1", "C-PRV-2"], "MC-8",
+                  "The same private package disclosed under TEST-META: every element is redacted, and no files or artifacts are "
+                  "included. Headers, commitments, signatures and the seal remain.",
+                  rc, pkg, {"properties": {"P-1": "PASS", "P-2": "PASS", "P-3": "PASS", "P-5": "COMPLETE"},
+                            "claims": {"C-PRV-2": "NOT_EVALUATED"}, "completenessVerdict": "complete",
+                            "elementStates": {x: "redacted" for x in ALL11}, "failureCodes": [],
+                            "note": "No policy or model reference can be read, so C-PRV-2's precondition is absent: NOT_EVALUATED, not MISMATCH."},
+                  extra_files=profile_file("TEST-META"))
+
+
+def v_dsc04():
+    def wrong(rc, present):
+        return report(rc, present, gaps=[{"classId": "PA-EC-04", "state": "expected_not_captured"}], verdict="incomplete_documented")
+    c, pkg = redacted_pkg("TV-DSC-04", ["PA-EC-04"], "TEST-APL", producer_report=wrong)
+    return simple("TV-DSC-04", "Redacted element reported as expected_not_captured", ["C-CMP-2"], "MC-8",
+                  "As TV-DSC-02, but the producer's completeness report puts the redacted PA-EC-04 on the gap list as "
+                  "expected_not_captured and claims incomplete_documented.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-5": "COMPLETE"}, "completenessVerdict": "complete",
+                           "elementStates": {"PA-EC-04": "redacted"}, "failureCodes": ["ADEP-CMP-003"],
+                           "note": "The producer's report breaks C-CMP-2's rule that redacted is not reported as expected_not_captured. "
+                                   "The verifier derives P-5 from the manifest states, which is COMPLETE, and reports the misstatement."},
+                  extra_files=profile_file("TEST-APL"))
+
+
+def reexport_bytes(pkg):
+    """A different but equivalent serialization: keys reversed, 4-space indent, ASCII escapes."""
+    def rev(o):
+        if isinstance(o, dict):
+            return {k: rev(o[k]) for k in sorted(o, reverse=True)}
+        if isinstance(o, list):
+            return [rev(x) for x in o]
+        return o
+    return (json.dumps(rev(pkg), indent=4, ensure_ascii=True) + "\n").encode()
+
+
+def v_exp(vid):
+    if vid == "TV-EXP-01":
+        c = Case("exp01", normal_flow()); pkg = build_package(c, vid); extra = {}; what = "a complete package"
+        exp = {"properties": M2_PASS, "completenessVerdict": "complete"}
+    else:
+        c, pkg = redacted_pkg(vid, ["PA-EC-04"], "TEST-APL"); extra = profile_file("TEST-APL"); what = "the TV-DSC-02-style redacted package"
+        exp = {"properties": M2_PASS, "completenessVerdict": "complete", "elementStates": {"PA-EC-04": "redacted"}}
+    v = Vector(vid, f"Export, re-import and re-verify {what}", ["C-INT-1", "C-AUT-1"], "MC-10",
+               f"Two containers hold {what}. exported.adep.zip is as produced. reimported.adep.zip is what another system wrote "
+               "back after importing it: package.json re-serialized (members in reverse order, 4-space indent, non-ASCII escaped), "
+               "entries DEFLATE-compressed, written in reverse order with different dates. No value changed.")
+    v.inputs["exported.adep.zip"] = (pkg, c.files, None, {"extra_files": extra})
+    v.inputs["reimported.adep.zip"] = (pkg, c.files, reexport_bytes(pkg), {"extra_files": extra, "compression": zipfile.ZIP_DEFLATED,
+                                                                            "reverse": True, "date": (2026, 12, 1, 9, 30, 0)})
+    v.expected = {**exp, "failureCodes": [], "sameResultForAllInputs": True, "packageHash": pkg["integrity"]["packageHash"],
+                  "note": "Both containers must give identical property results and the same recomputed package hash."}
+    return v
+
+
+def v_rec03():
+    c = base_case(label="rec03")
+    c.events[4]["header"]["sourceType"] = ""
+    c.relink()
+    pkg = build_package(c, "TV-REC-03")
+    return simple("TV-REC-03", "Event with a blank source type", ["C-PRV-1"], "C-PRV-1 gap",
+                  "A valid case whose seq 4 event (review.action) has sourceType set to the empty string. Hashes and signatures "
+                  "are computed over the header as it is.",
+                  c, pkg, {"properties": {"P-4": "UNRESOLVED"}, "claims": {"C-PRV-1": "UNRESOLVED"},
+                           "failureCodes": ["ADEP-PRV-002"], "failingObject": c.events[4]["header"]["eventId"]})
+
+
+def v_omi01():
+    c = base_case()
+    removed = c.events.pop(3)
+    pkg = build_package(c, "TV-OMI-01", completeness=False)
+    return simple("TV-OMI-01", "Mid-chain event removed", ["C-INT-1", "C-CMP-1"], "MC-4",
+                  "Start from the TV-PKG-01 case and delete the seq 3 event (review.assigned) and its PA-EC-07 element. Nothing is "
+                  "re-linked: the next event keeps seq 4 and a prevEventHash pointing at the deleted event. The package hash and "
+                  "seal are recomputed.",
+                  c, pkg, {"properties": {"P-1": "FAIL", "P-5": "INCOMPLETE"}, "failureCodes": ["ADEP-INT-002", "ADEP-INT-003", "ADEP-CMP-001"],
+                           "elementStates": {"PA-EC-07": "expected_not_captured"}, "failingObject": removed["header"]["eventId"],
+                           "note": "P-5 is also INCOMPLETE because the removed event carried the only PA-EC-07 element."})
+
+
+def v_prv01():
+    c = base_case(label="prv01")
+    _, a = c.element("PA-EC-09")
+    _, b = c.element("PA-EC-10")
+    salt = ub64(a["salt"])
+    b["salt"] = a["salt"]
+    b["commitment"] = commitment(salt, b["evidenceType"], value=b["value"])
+    c.relink()
+    pkg = build_package(c, "TV-PRV-01")
+    return simple("TV-PRV-01", "Two elements share a salt", ["C-INT-1"], "MC-2",
+                  "A case in which PA-EC-10 reuses PA-EC-09's salt. Both commitments are correctly computed with that salt, and "
+                  "every root, link and signature is valid.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-INT-007"], "failingObject": b["evidenceId"],
+                           "note": "WI-6 §4.6 item 2: salts must be unique within a package."})
+
+
+def v_prv05():
+    def alter(rc):
+        _, el = rc.element("PA-EC-04")
+        h = el["commitment"]
+        el["commitment"] = h[:-1] + ("0" if h[-1] != "0" else "1")
+    c, pkg = redacted_pkg("TV-PRV-05", ["PA-EC-04"], "TEST-APL", alter=alter)
+    return simple("TV-PRV-05", "Redacted element with an altered commitment", ["C-INT-1"], "MC-8",
+                  "As TV-DSC-02, then change the last hex digit of the redacted PA-EC-04 commitment. The event root, links and "
+                  "signatures are not recomputed. The package hash and seal are.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-INT-001"],
+                           "failingObject": c.element("PA-EC-04")[1]["evidenceId"]},
+                  extra_files=profile_file("TEST-APL"))
+
+
+def v_prv06():
+    c = Case("prv06", normal_flow())
+    _, el = c.element("PA-EC-02")
+    c.files.pop(el["artifactReference"].split("/", 1)[1], None)
+    for k in ("salt", "contentHash", "mediaType", "artifactReference"):
+        el.pop(k, None)
+    el["state"] = "disposed"
+    present = [x for x in ALL11 if x != "PA-EC-02"]
+    rep_ = report(c, present, disposals=[{"classId": "PA-EC-02", "disposalPolicyReference":
+                                          "Retention policy RP-7 (synthetic): content key destroyed (crypto-shredding)."}], verdict=None)
+    pkg = build_package(c, "TV-PRV-06", report=rep_)
+    return simple("TV-PRV-06", "Crypto-shredded element", ["C-INT-1", "C-CMP-2"], "MC-6",
+                  "A valid sealed case in which PA-EC-02's content key was destroyed under a retention policy. The element is in "
+                  "state disposed (decision N-5): its commitment stays, its salt, content hash and file are gone. The report lists "
+                  "it on the disposal list.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-2": "PASS", "P-3": "PASS"}, "elementStates": {"PA-EC-02": "disposed"},
+                           "unassertedProperties": ["P-5"], "failureCodes": [],
+                           "note": "An expected class in disposed matches none of the four verdicts (WI-2 §4.3, OI-7), so neither P-5 "
+                                   "nor the verdict is asserted. The report omits the verdict, as its schema allows."})
+
+
+def batch2():
+    return [v_pkg02(), v_pkg03(), v_str("TV-STR-01"), v_str("TV-STR-02"), v_str("TV-STR-03"), v_ref01(), v_ref02(), v_ref03(),
+            v_trs01(), v_cmp01(), v_cmp02(), v_cmp03(), v_ord("TV-ORD-01"), v_ord("TV-ORD-02"), v_ord03(),
+            v_dsc01(), v_dsc02(), v_dsc03(), v_dsc04(), v_exp("TV-EXP-01"), v_exp("TV-EXP-02"), v_rec03(), v_omi01(),
+            v_prv01(), v_prv05(), v_prv06()]
+
+
+def ub64(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+
 def all_vectors():
     v, _, _ = v_pkg01()
     return [v, v_int01(), v_int02(), v_int03(), v_sig01(), v_sig03(), v_omi02(), v_pol("TV-POL-01"), v_pol("TV-POL-02"),
-            v_can01(), v_can02(), v_can03(), v_rec01(), v_rec02()]
+            v_can01(), v_can02(), v_can03(), v_rec01(), v_rec02()] + batch2()
 
 
 # ---------------------------------------------------------------- output
@@ -619,8 +1062,10 @@ def write_vector(root, v):
     with open(os.path.join(d, "input", "trust-anchors.json"), "w") as f:
         json.dump({"trustAnchors": TRUST_ANCHORS, "milestone": "M2"}, f, indent=2)
         f.write("\n")
-    for name, (pkg, files, raw) in v.inputs.items():
-        write_container(os.path.join(d, "input", name), pkg, files, package_json=raw)
+    for name, inp in v.inputs.items():
+        pkg, files, raw = inp[:3]
+        opts = inp[3] if len(inp) > 3 else {}
+        write_container(os.path.join(d, "input", name), pkg, files, package_json=raw, **opts)
         with open(os.path.join(d, "view", name.replace(".adep.zip", ".package.json")), "wb") as f:
             f.write(raw if raw is not None else package_json_bytes(pkg))
     exp = {"vector": v.vid, "catalog": "vectors/CATALOG.md", "generator": GEN_VERSION, "milestone": "M2",

@@ -4,7 +4,7 @@
 |---|---|
 | Document | ADEP-WI6-WIRE Annex A, v0 draft.1 |
 | Status | Draft for review. Not normative until v0.3.0 is tagged |
-| Date | 2026-12-15 |
+| Date | 2026-12-15 (draft.2: vectors cross-checked against all 40 M2 vectors) |
 | Parent | `wire-format-v0-draft.md` §5.8 (S-8 verification result), WI-1 MC-11 |
 
 ## A.1 Rules
@@ -100,4 +100,4 @@
 | ADEP-DSC-001 | A profile-mandatory element is redacted | Disclosure `NONCONFORMING` | TV-PRV-03 |
 | ADEP-DSC-002 | An element is disclosed beyond the profile | Disclosure `EXCESS` | TV-PRV-04 |
 
-"(to add)" marks codes that no published vector exercises yet. Each needs one before v0.3.0, or a note in the catalog explaining why not.
+"(to add)" marks codes that no published vector exercises yet. Seven remain: ADEP-STR-004, ADEP-STR-005, ADEP-REF-004, ADEP-INT-005, ADEP-INT-006, ADEP-AUT-004 and ADEP-PRV-003. None is required by an M2 minimum. Each needs a vector before v0.3.0, or a catalog note saying why not.

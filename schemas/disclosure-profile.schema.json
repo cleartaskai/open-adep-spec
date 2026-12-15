@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:disclosure-profile",
+  "title": "Disclosure profile (S-9)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.9, privacy model §7.2 (PR-36). Carried in the container as disclosure/profile.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profileId",
+    "version",
+    "recipientRole",
+    "mandatory",
+    "permitted"
+  ],
+  "properties": {
+    "profileId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]*$",
+      "description": "REG, APL, INT, TRV, or a registered ID. TEST-* IDs are for the vector suite only."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recipientRole": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandatory": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/evidenceClass"
+      },
+      "description": "May not be redacted (TV-PRV-03)."
+    },
+    "permitted": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/evidenceClass"
+      },
+      "description": "Anything disclosed outside mandatory and permitted is excess (TV-PRV-04)."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

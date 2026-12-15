@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:import-record",
+  "title": "Import record (S-11)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.10. The chain-of-custody statement for evidence imported from another system (WI-4 SEC-PROV-1). unverified_import is a label, not an element state (SEC-PROV-2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "importId",
+    "importSource",
+    "importedAt",
+    "importedAtSource",
+    "transformations",
+    "verification",
+    "evidenceIds"
+  ],
+  "properties": {
+    "importId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+    },
+    "importSource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "importedAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp",
+      "description": "Not, by itself, a P-6 anchor."
+    },
+    "importedAtSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+    },
+    "transformations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Each transformation applied, or the single entry none."
+    },
+    "verification": {
+      "enum": [
+        "verified",
+        "unverified_import"
+      ]
+    },
+    "sourcePackageHash": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+    },
+    "evidenceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+      }
+    }
+  }
+}

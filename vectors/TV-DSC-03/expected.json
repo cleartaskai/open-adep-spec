@@ -1,0 +1,34 @@
+{
+  "vector": "TV-DSC-03",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": {
+    "C-PRV-2": "NOT_EVALUATED"
+  },
+  "minimum": "MC-8",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS",
+    "P-5": "COMPLETE"
+  },
+  "completenessVerdict": "complete",
+  "elementStates": {
+    "PA-EC-01": "redacted",
+    "PA-EC-02": "redacted",
+    "PA-EC-03": "redacted",
+    "PA-EC-04": "redacted",
+    "PA-EC-05": "redacted",
+    "PA-EC-06": "redacted",
+    "PA-EC-07": "redacted",
+    "PA-EC-08": "redacted",
+    "PA-EC-09": "redacted",
+    "PA-EC-10": "redacted",
+    "PA-EC-11": "redacted"
+  },
+  "failureCodes": [],
+  "note": "No policy or model reference can be read, so C-PRV-2's precondition is absent: NOT_EVALUATED, not MISMATCH."
+}

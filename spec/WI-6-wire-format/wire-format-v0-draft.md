@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0-draft.4 |
+| Document | ADEP-WI6-WIRE-v0-draft.5 |
 | Status | Outline draft for review. Not normative until v0.3.0 is tagged |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
@@ -18,6 +18,7 @@
 | v0-draft.2 | 2026-12-14 | R-1, R-2 and R-3 approved by the independent reviewer; recorded in the decision table and §9 |
 | v0-draft.3 | 2026-12-15 | `emergencyException` made required, closing WI-5 OI-7 |
 | v0-draft.4 | 2026-12-15 | Schemas S-1 to S-8 published in `schemas/`; §5.8 aligned with WI-1 §7 verification context; Annex A failure codes added; §5.3 points to `common.schema.json` |
+| v0-draft.5 | 2026-12-15 | S-9 to S-11 published; §5.10 field tables; `timeSource` absence made a finding (§5.1) |
 
 ### Decisions this document applies
 
@@ -149,7 +150,7 @@ The package seal signature (§5.6) targets `packageHash`. It therefore covers ev
 
 ## 5. Objects
 
-Each object below has a JSON Schema file in `schemas/` (draft 2020-12, `$id` under `urn:open-adep:wi6:`). S-1 to S-8 are published: `common`, `event-header`, `evidence-element`, `signature`, `package-seal`, `key-registration`, `evidence-package` and `verification-result`. Schemas check structure only; hashes, signatures and references are checked by verifiers. Field tables give the name, type, whether it is required, and its source.
+Each object below has a JSON Schema file in `schemas/` (draft 2020-12, `$id` under `urn:open-adep:wi6:`). S-1 to S-11 are published: `common`, `event-header`, `evidence-element`, `signature`, `package-seal`, `key-registration`, `evidence-package`, `verification-result`, `disclosure-profile`, `tool-manifest` and `import-record`. Schemas check structure only; hashes, signatures and references are checked by verifiers. Field tables give the name, type, whether it is required, and its source.
 
 ### 5.1 Event header (S-1, `event-header.schema.json`)
 
@@ -163,7 +164,7 @@ Each object below has a JSON Schema file in `schemas/` (draft 2020-12, `$id` und
 | `sourceType` | string | Yes | Kind of source that recorded the event; blank is P-4 `UNRESOLVED` (TV-REC-03) | WI-1 C-PRV-1 |
 | `recordedBy` | string | Yes | Actor or component that recorded the event | WI-1 C-PRV-1 |
 | `claimedTime` | RFC 3339 | Yes | Advisory; not a temporal result | WI-4 §4.1, threat model §2.2 |
-| `timeSource` | `local`, `ntp`, `tsa` | Yes | | WI-4 SEC-TEMP-1 |
+| `timeSource` | `local`, `ntp`, `tsa` | Yes | Absence is finding ADEP-ORD-002 (TV-ORD-03), not a schema error, so it stays reportable | WI-4 SEC-TEMP-1 |
 | `notBeforeCheckpoint` | hash | M3 | Hash of the latest log checkpoint seen | WI-4 §4.1 |
 | `evidenceIds` | array of UUID | Yes | Elements committed by this event, ascending | MC-3 |
 | `commitmentRoot` | hash | Yes | §4.7 | WI-4 SEC-INTEG-2 |
@@ -239,6 +240,8 @@ Rules:
 | `signatures` | array of S-4 | Yes | | WI-3 §5 |
 | `keyRegistrations` | array of S-7 | Yes | Keys used by `signatures` | WI-3 |
 | `emergencyException` | boolean | Yes | WI-5 §6.2 makes the flag mandatory | WI-5 OI-7 (closed 2026-12-15) |
+| `toolManifest` | S-10 | No | Tools used in production | WI-4 SEC-PROV-3 |
+| `importRecords` | array of S-11 | No | One per import | WI-4 SEC-PROV-1, SEC-PROV-2 |
 | `completenessReport` | object | No | Existing schema; producer's report, re-derived by verifiers | WI-2 |
 | `disclosure` | object | Yes | `class` (`private`, `public`, `redacted`), `disclosureProfile` (S-9 `profileId`), `linkedPackageHash` | Schema 0.2, §40 |
 | `integrity` | object | Yes | `hashAlgorithm` `SHA-256`, `canonicalization` `RFC8785`, `packageHash` | Schema 0.2 |
@@ -312,7 +315,29 @@ The REG, APL, INT and TRV class lists come from privacy model §7.2 and still ne
 
 ### 5.10 Tool manifest (S-10) and import record (S-11)
 
-Stubs for P1. S-10 identifies a verifier build (name, version, source commit, dependency hashes) so MC-9 results can say which build produced them. S-11 records an import (source system, time, package hash before and after) for MC-10. Field tables are drafted January 11 to 14.
+**S-10 `tool-manifest.schema.json`.** Records the tools used to produce evidence (WI-4 SEC-PROV-3) or to verify it (WI-1 MC-9). A package may carry one as `toolManifest`. A verification result cites the hash of its verifier's manifest as `verifierIdentity.toolManifestHash`.
+
+| Field | Type | Req. | Notes |
+|---|---|---|---|
+| `manifestVersion` | `0.3` | Yes | |
+| `purpose` | `production`, `verification` | Yes | |
+| `tools` | array | Yes | Each: `name`, `version`, and optionally `role`, `sourceCommit`, `buildHash`, `configurationHash`, `mcpToolHash`, `dependencies` (`name`, `version`, `hash`) |
+
+SEC-PROV-3 requires an MCP tool hash only where an MCP tool was used.
+
+**S-11 `import-record.schema.json`.** The chain-of-custody statement for evidence imported from another system (WI-4 SEC-PROV-1). A package may carry them as `importRecords`.
+
+| Field | Type | Req. | Notes |
+|---|---|---|---|
+| `importId` | UUID v4 | Yes | |
+| `importSource` | string | Yes | Where the evidence came from |
+| `importedAt`, `importedAtSource` | RFC 3339, time source | Yes | Not, by itself, a P-6 anchor |
+| `transformations` | array of string | Yes | Each transformation applied, or the single entry `none` |
+| `verification` | `verified`, `unverified_import` | Yes | SEC-PROV-2. A label, not an element state |
+| `sourcePackageHash` | hash | No | When the import was a whole package |
+| `evidenceIds` | array of UUID | Yes | The imported elements |
+
+No v0.3 vector exercises S-10 or S-11: neither is among the M2 minimums. Import vectors belong with WI-4 OI-8, which decides what `unverified_import` changes.
 
 ## 6. Versions
 

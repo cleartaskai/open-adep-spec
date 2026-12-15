@@ -14,7 +14,6 @@
     "sourceType",
     "recordedBy",
     "claimedTime",
-    "timeSource",
     "evidenceIds",
     "commitmentRoot",
     "hashAlgorithm"
@@ -56,7 +55,8 @@
       "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
     },
     "timeSource": {
-      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource",
+      "description": "WI-6 §4.2. Required by the specification; its absence is reported as finding ADEP-ORD-002 (TV-ORD-03), so the schema does not reject it."
     },
     "notBeforeCheckpoint": {
       "$ref": "urn:open-adep:wi6:common#/$defs/hash"

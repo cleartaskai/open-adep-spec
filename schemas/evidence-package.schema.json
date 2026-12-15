@@ -166,6 +166,17 @@
     "emergencyException": {
       "type": "boolean"
     },
+    "toolManifest": {
+      "$ref": "urn:open-adep:wi6:tool-manifest",
+      "description": "WI-4 SEC-PROV-3."
+    },
+    "importRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-adep:wi6:import-record"
+      },
+      "description": "WI-4 SEC-PROV-1, SEC-PROV-2."
+    },
     "completenessReport": {
       "$ref": "urn:open-adep:wi2:completeness-report"
     },

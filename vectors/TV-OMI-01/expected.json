@@ -1,0 +1,27 @@
+{
+  "vector": "TV-OMI-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1",
+    "C-CMP-1"
+  ],
+  "minimum": "MC-4",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "FAIL",
+    "P-5": "INCOMPLETE"
+  },
+  "failureCodes": [
+    "ADEP-INT-002",
+    "ADEP-INT-003",
+    "ADEP-CMP-001"
+  ],
+  "elementStates": {
+    "PA-EC-07": "expected_not_captured"
+  },
+  "failingObject": "1fab4f23-e9d3-4b7c-adb2-6f76cce9a39a",
+  "note": "P-5 is also INCOMPLETE because the removed event carried the only PA-EC-07 element."
+}

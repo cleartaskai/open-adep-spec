@@ -1,0 +1,24 @@
+{
+  "vector": "TV-DSC-04",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-draft.2",
+  "milestone": "M2",
+  "claims": [
+    "C-CMP-2"
+  ],
+  "minimum": "MC-8",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-5": "COMPLETE"
+  },
+  "completenessVerdict": "complete",
+  "elementStates": {
+    "PA-EC-04": "redacted"
+  },
+  "failureCodes": [
+    "ADEP-CMP-003"
+  ],
+  "note": "The producer's report breaks C-CMP-2's rule that redacted is not reported as expected_not_captured. The verifier derives P-5 from the manifest states, which is COMPLETE, and reports the misstatement."
+}

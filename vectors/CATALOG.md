@@ -53,7 +53,7 @@ IDs are never reused or renumbered. A withdrawn vector keeps its row with status
 | TV-TMP-01 | Anchoring time later than `claimedTime` plus Δ | TEMPORAL `LATE` | P-6 time `LATE` | C-TMP-1 | M3 |
 | TV-TMP-02 | `notBeforeCheckpoint` later than the anchoring checkpoint | TEMPORAL `INCONSISTENT` | P-6 time `INCONSISTENT` | C-TMP-1 | M3 |
 | TV-TMP-03 | No inclusion proof | TEMPORAL `UNANCHORED` | P-6 time `UNANCHORED` | C-TMP-1 | M3 |
-| TV-OMI-01 | Remove a mid-chain event | INTEGRITY `FAIL` | P-1 `FAIL` (broken `prevEventHash` and `seq` gap) | C-INT-1 | M2 |
+| TV-OMI-01 | Remove a mid-chain event | INTEGRITY `FAIL` | P-1 `FAIL` (broken `prevEventHash` and `seq` gap); P-5 `INCOMPLETE` too, because the removed event held the only PA-EC-07 element | C-INT-1 | M2 |
 | TV-OMI-02 | Remove tail events; no seal | COMPLETENESS `INCOMPLETE` | P-5 `INCOMPLETE` | C-CMP-1 | M2 |
 | TV-OMI-03 | Sealed package; the log holds a leaf with a higher `seq` for the same chain | INTEGRITY `FAIL` | P-1 `FAIL` | C-LOG-1 | M3 |
 | TV-FRK-01 | Two genesis leaves for the same `chainId` | INTEGRITY `FAIL` | P-1 `FAIL` | C-LOG-1 | M3 |
@@ -73,7 +73,7 @@ IDs are never reused or renumbered. A withdrawn vector keeps its row with status
 | TV-PRV-03 | A profile-mandatory element is redacted | DISCLOSURE `NONCONFORMING` | Disclosure `NONCONFORMING` | C-DSC-1 (open) | Informative |
 | TV-PRV-04 | An element is disclosed beyond the profile | DISCLOSURE `EXCESS` | Disclosure `EXCESS` | C-DSC-2 (open) | Informative |
 | TV-PRV-05 | Redacted element with an altered commitment | INTEGRITY `FAIL` | P-1 `FAIL` | C-INT-1 | M2 |
-| TV-PRV-06 | Crypto-shredded package | INTEGRITY `PASS`; elements `UNAVAILABLE` | P-1 `PASS`; affected elements in state `disposed` (pending decision N-5) | C-INT-1, C-CMP-2 | M2 once N-5 is settled |
+| TV-PRV-06 | Crypto-shredded package | INTEGRITY `PASS`; elements `UNAVAILABLE` | P-1 `PASS`; affected elements in state `disposed` (decision N-5). P-5 and the verdict are not asserted (WI-2 OI-7) | C-INT-1, C-CMP-2 | M2 |
 | TV-PRV-07 | A sensitive (D5) element redacted | Type tag is `sensitive`; real type not recoverable | Clear-text type tag is `sensitive`; no field reveals the real type | none yet | Informative |
 | TV-PRV-08 | Amendment appended to an element | Original and amendment both verifiable | Not defined until the amendment procedure is settled (WI-2 OI-5) | none yet | Deferred |
 | TV-PRV-09 | Full synthetic run with log capture | No element value or salt in application logs | Not a package vector: a CI log scan on a synthetic run | none | Guidance |
@@ -103,7 +103,7 @@ These cover the M2 minimums in WI-1 Annex A where the threat model has no vector
 | TV-DSC-01 | Full disclosure | All claims pass | MC-8 | M2 |
 | TV-DSC-02 | Partial redaction | P-1 `PASS`; redacted elements `redacted`; commitments verify without content | MC-8, MC-9 | M2 |
 | TV-DSC-03 | Full redaction (metadata only) | P-1 `PASS`; every element `redacted` | MC-8 | M2 |
-| TV-DSC-04 | A redacted element reported as `expected_not_captured` | C-CMP-2 fails | MC-8 | M2 |
+| TV-DSC-04 | The producer's report lists a redacted element as `expected_not_captured` | ADEP-CMP-003; the verifier's own P-5, from the manifest, is `COMPLETE` | MC-8 | M2 |
 | TV-EXP-01 | Export, re-import and re-verify a complete package | Results identical before and after | MC-10 | M2 |
 | TV-EXP-02 | Export, re-import and re-verify a redacted package | Results identical before and after | MC-10 | M2 |
 | TV-REC-03 | An event with a blank source type | P-4 `UNRESOLVED` | C-PRV-1 gap | M2 |
@@ -136,13 +136,21 @@ Keys used to sign vectors are in `vectors/keys/`. They are test keys only and mu
 
 ## 7. Open points for review
 
-1. TV-PRV-06 state: `disposed` or a new state (decision N-5).
+1. TV-PRV-06 state: settled as `disposed` (decision N-5, December 14).
 2. TV-PRV-01 as P-1 `FAIL` versus a separate nonconformance flag. This draft treats a duplicate salt as an integrity failure because A-7 makes unique salts a precondition of the commitment's hiding property; the reviewer may prefer a warning.
 3. TV-CAN-01 reports P-1 `FAIL`, which assumes the verifier still emits a result for an unparseable package. WI-1 does not say whether a parse failure yields a result object or only an error.
 4. Field names in this catalog (`claimedTime`, `notBeforeCheckpoint`, `prevEventHash`, `chainId`) follow WD-01 camelCase. They change if decision N-1 keeps Schema 0.2 names.
 
 ## 8. Generated so far
 
-`tools/generate-vectors/generate.py` (deterministic, independent of adep-core) has generated 14 vectors: TV-PKG-01 and the 13 cited M1 and M2 vectors (TV-INT-01, TV-INT-02, TV-INT-03, TV-SIG-01, TV-SIG-03, TV-OMI-02, TV-POL-01, TV-POL-02, TV-CAN-01, TV-CAN-02, TV-CAN-03, TV-REC-01, TV-REC-02). `tools/check-vectors/check_vectors.py` checks their layout and schemas. The remaining 26 M2 vectors are scheduled for January 11 to 14.
+`tools/generate-vectors/generate.py` (deterministic, independent of adep-core) has generated all 40 M2 vectors: the 17 M2 vectors from the threat model and the 23 added in v0.3. `tools/check-vectors/check_vectors.py` checks their layout and schemas.
 
-TV-CAN-02's construction is refined from the threat model's wording. A verifier canonicalizes before it verifies, so "a signature over non-canonical bytes" only fails P-2. The structural case that C-INT-1 names is a value the producer could not canonicalize at all, which is what this vector carries.
+Notes on construction:
+
+- **TV-CAN-02** is refined from the threat model's wording. A verifier canonicalizes before it verifies, so "a signature over non-canonical bytes" only fails P-2. The structural case that C-INT-1 names is a value the producer could not canonicalize at all, which is what this vector carries.
+- **TV-DSC-01 to TV-DSC-04, TV-EXP-02 and TV-PRV-05** use test disclosure profiles (TEST-INT, TEST-APL, TEST-META), carried as `disclosure/profile.json`. They are not the REG, APL, INT and TRV profiles, whose class lists still need counsel review.
+- **TV-ORD-01 to TV-ORD-03** expect findings (ADEP-ORD-001, ADEP-ORD-002) with every property unchanged; both P-6 aspects stay `NOT_EVALUATED` at M2.
+- **TV-EXP-01 and TV-EXP-02** each have two inputs that must give identical results and the same recomputed package hash.
+- **TV-PRV-06** asserts P-1 to P-3 and the `disposed` state only; see the TV-PRV-06 row.
+
+The 12 M3 vectors wait for the log formats, which v0.3 does not define.

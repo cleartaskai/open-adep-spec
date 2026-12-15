@@ -1,7 +1,7 @@
 {
   "vector": "TV-POL-01",
   "catalog": "vectors/CATALOG.md",
-  "generator": "0.3.0-draft.1",
+  "generator": "0.3.0-draft.2",
   "milestone": "M2",
   "claims": {
     "C-PRV-2": "MISMATCH"
