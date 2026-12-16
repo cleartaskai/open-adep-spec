@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft for v0.3.0 (not yet normative) |
-| Draft date | 2026-12-14; vectors generated 2026-12-15 |
-| Source | Threat Model v0.1.2 §10 (34 vectors, unpublished) plus 23 vectors added by the v0.3 work item |
+| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
+| Draft date | 2026-12-14; vectors generated 2026-12-15; seven vectors added 2026-12-16 |
+| Source | Threat Model v0.1.2 §10 (34 vectors, unpublished) plus 30 vectors added in v0.3 (23 for the M2 minimums, 7 for the remaining Annex A failure codes) |
 | Vector author | Gang Zhang |
 | Independent review | Lining Gao |
 | Licence | Apache-2.0, as the rest of this repository |
@@ -108,6 +108,20 @@ These cover the M2 minimums in WI-1 Annex A where the threat model has no vector
 | TV-EXP-02 | Export, re-import and re-verify a redacted package | Results identical before and after | MC-10 | M2 |
 | TV-REC-03 | An event with a blank source type | P-4 `UNRESOLVED` | C-PRV-1 gap | M2 |
 
+### 4.1 Vectors for the remaining failure codes
+
+Added December 16 so that every Annex A code that can occur at M2 has a vector.
+
+| Vector | Construction | Expected result (WI-1) | Code | Status |
+|---|---|---|---|---|
+| TV-STR-04 | The container holds an entry named `../outside.txt` | P-1 `FAIL`; the entry is never extracted | ADEP-STR-004 | M2 |
+| TV-STR-05 | `packageVersion` is `"0.9"` | P-1 `FAIL` (not a legacy version) | ADEP-STR-005 | M2 |
+| TV-REF-04 | A present element's `artifactReference` names a file the container does not hold | P-1 `FAIL` | ADEP-REF-004 | M2 |
+| TV-INT-04 | The issuer is edited after sealing; package hash and seal left unchanged | P-1 `FAIL` | ADEP-INT-005 | M2 |
+| TV-INT-05 | One bit of the clinical-note file is flipped; its name and `contentHash` are unchanged | P-1 `FAIL` | ADEP-INT-006 | M2 |
+| TV-SIG-04 | An evidence record is signed with the witness key, whose registration permits only continuity counter-signatures | P-2 `FAIL` | ADEP-AUT-004 | M2 |
+| TV-POL-04 | PA-EC-03 cites a policy artifact the package does not supply | P-4 `UNRESOLVED` | ADEP-PRV-003 | M2 |
+
 MC-11 (failure reporting) has no vectors of its own. Every failure vector's `expected.json` carries a machine-readable failure code, and the verifier must also give a human-readable explanation. The failure-code list is defined with S-8 (verification result).
 
 ## 5. Totals
@@ -115,9 +129,9 @@ MC-11 (failure reporting) has no vectors of its own. Every failure vector's `exp
 | Group | Count |
 |---|---|
 | Threat model vectors | 34 |
-| Added in v0.3 | 23 |
-| Published | 57 |
-| M2 | 40 (17 from the threat model including TV-PRV-06, plus 23 added) |
+| Added in v0.3 | 30 (23 for the M2 minimums, 7 for the remaining failure codes) |
+| Published | 64 |
+| M2 | 47 (17 from the threat model including TV-PRV-06, plus 30 added) |
 | M3 | 12 |
 | Informative | 3 |
 | Deferred | 1 |
@@ -143,7 +157,7 @@ Keys used to sign vectors are in `vectors/keys/`. They are test keys only and mu
 
 ## 8. Generated so far
 
-`tools/generate-vectors/generate.py` (deterministic, independent of adep-core) has generated all 40 M2 vectors: the 17 M2 vectors from the threat model and the 23 added in v0.3. `tools/check-vectors/check_vectors.py` checks their layout and schemas.
+`tools/generate-vectors/generate.py` (deterministic, independent of adep-core) has generated all 47 M2 vectors: the 17 M2 vectors from the threat model and the 30 added in v0.3. `tools/check-vectors/check_vectors.py` checks their layout and schemas.
 
 Notes on construction:
 

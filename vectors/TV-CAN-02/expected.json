@@ -1,7 +1,7 @@
 {
   "vector": "TV-CAN-02",
   "catalog": "vectors/CATALOG.md",
-  "generator": "0.3.0-draft.2",
+  "generator": "0.3.0-rc.1",
   "milestone": "M2",
   "claims": [
     "C-INT-1"

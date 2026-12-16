@@ -50,10 +50,10 @@ def check_container(path, validator):
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
         if len(names) != len(set(names)):
-            problems.append("repeated entry names")
+            problems.append("STR: repeated entry names")
         for n in names:
             if n.startswith("/") or ".." in n.split("/"):
-                problems.append(f"unsafe entry name {n}")
+                problems.append(f"STR: unsafe entry name {n}")
             elif n not in LAYOUT_FILES and not n.startswith(LAYOUT_PREFIXES):
                 problems.append(f"entry outside the WI-6 §7 layout: {n}")
         missing = LAYOUT_REQUIRED - set(names)

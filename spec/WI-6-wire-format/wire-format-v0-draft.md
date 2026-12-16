@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0-draft.6 |
-| Status | Outline draft for review. Not normative until v0.3.0 is tagged |
+| Document | ADEP-WI6-WIRE-v0.3.0-rc.1 |
+| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
 | Reviewer | Lining Gao |
@@ -20,6 +20,7 @@
 | v0-draft.4 | 2026-12-15 | Schemas S-1 to S-8 published in `schemas/`; §5.8 aligned with WI-1 §7 verification context; Annex A failure codes added; §5.3 points to `common.schema.json` |
 | v0-draft.5 | 2026-12-15 | S-9 to S-11 published; §5.10 field tables; `timeSource` absence made a finding (§5.1) |
 | v0-draft.6 | 2026-12-16 | S-10 gains `independenceStatements` for WI-1 Annex B §B.5.2 |
+| v0.3.0-rc.1 | 2026-12-16 | Release candidate: §8 examples from the vectors; status set for review before the v0.3.0 tag |
 
 ### Decisions this document applies
 
@@ -372,7 +373,218 @@ dbom.json                     optional; not evaluated in v0.3
 
 ## 8. Examples
 
-To be added from TV-PKG-01 once vectors are generated: one sealed normal-flow package, one partial redaction (TV-DSC-02), and the matching verification result.
+**Informative.** Every example below is copied from the v0.3 test vectors, so its hashes and signatures are real and can be checked. The keys are the published test keys in `vectors/keys/`; never trust them outside the suite. The verification result in §8.5 was written for this section and validates against S-8.
+
+### 8.1 An event header (S-1)
+
+The seq 2 event of TV-PKG-01: the AI recommendation. It commits three elements through one commitment root and names its recording component.
+
+```json
+{
+  "eventId": "96825b9b-5f72-4040-94c5-2b2cc8a5794a",
+  "chainId": "FEWgB8wQ4KieNKxONYJcYA",
+  "seq": 2,
+  "prevEventHash": "sha256:ecb14c34836dbebc00f9e0a7036eccbe9519d1c4db04834ca498c7f5bfd27e26",
+  "eventType": "ai.recommendation",
+  "sourceType": "ai_component",
+  "recordedBy": "um-recommender 3.2.0 (synthetic)",
+  "claimedTime": "2026-11-02T14:09:00Z",
+  "timeSource": "ntp",
+  "evidenceIds": [
+    "4a9b673e-3e26-41c1-9103-8ce4aeb8728e",
+    "cf298fa0-fcaf-4891-ade1-e0bf251a4032",
+    "ddf164cd-6aca-439f-8a46-db9a7e7f26e2"
+  ],
+  "commitmentRoot": "sha256:c61730720585906a4beec24849ffe0d9bfbab4e0ae7be1b6577a99f90c84b362",
+  "hashAlgorithm": "SHA-256"
+}
+```
+
+### 8.2 A disclosed evidence element (S-2)
+
+PA-EC-06, the AI output, in state `present`. The salt is included, so anyone can recompute the commitment (§4.6) from `evidenceType`, `value` and `salt`.
+
+```json
+{
+  "evidenceId": "4a9b673e-3e26-41c1-9103-8ce4aeb8728e",
+  "evidenceClass": "PA-EC-06",
+  "evidenceType": "ai_model_output",
+  "state": "present",
+  "materialToDecision": true,
+  "value": {
+    "recommendation": "approve",
+    "confidence": "0.91",
+    "rationale": "Criteria 1 met: pain > 6 weeks despite conservative therapy."
+  },
+  "commitment": "sha256:77a1db0be90eb5206124cc5a054c96a22892ec690d7ec1bb825a75a848bcaf63",
+  "salt": "1r7Wpub8AkBzn_rDL6bE_gBQ_Xh7dsl0KnHbAE3IhQQ"
+}
+```
+
+### 8.3 An evidence-record signature (S-4)
+
+The deployer's signature on the event in §8.1. The signing input is the RFC 8785 bytes of this object without `value` (§4.9); `target.hash` is the event hash (§4.8).
+
+```json
+{
+  "signatureId": "574a9f3e-a0a0-4b14-8613-f921fca4719c",
+  "signatureType": "evidence-record",
+  "target": {
+    "kind": "event",
+    "id": "96825b9b-5f72-4040-94c5-2b2cc8a5794a",
+    "hash": "sha256:6bad1030facc0d834084c1412bc2a1b0f9ae1260c0f83971ad4c53d4d52fe98a"
+  },
+  "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+  "algorithm": "ES256",
+  "value": "zmVhvpRQvOQP5e6ji1oRyj5czRuUBAzwTAjsjTj3AbV4qVy6UMr2kqwOxod9D0UV2u7Y3LvIdbnCsXSD6KJZPA"
+}
+```
+
+### 8.4 The package seal (S-6) and a redacted element
+
+The seal of TV-PKG-01 targets `integrity.packageHash` (§4.10):
+
+```json
+{
+  "signatureId": "82c0ed02-6dec-4580-bd6c-d8636489d344",
+  "signatureType": "package-seal",
+  "target": {
+    "kind": "package",
+    "id": "c6a3d4fd-b3aa-4f5f-ba25-0db619d3b64b",
+    "hash": "sha256:3ff553cb64dfde1083c89dc9dee0b0acac0bf6dc2afc2740611d65938dafc05c"
+  },
+  "keyId": "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34",
+  "algorithm": "ES256",
+  "value": "pgFdTa-muCHOaCfEKHb0VvI8wY1KimzW_S9yD4EWsZXehu0X7GLigvA-HyQPuh8YKa7iJj_PoJc48oEMaCi4BA"
+}
+```
+
+PA-EC-04 as disclosed in TV-DSC-02 under the TEST-APL profile. The salt and value are gone; the commitment stays and still verifies under the signed event root.
+
+```json
+{
+  "evidenceId": "7879d789-f4ce-4e8e-baf4-25eee5f31eee",
+  "evidenceClass": "PA-EC-04",
+  "evidenceType": "ai_model_input",
+  "state": "redacted",
+  "materialToDecision": true,
+  "commitment": "sha256:0eb21164b4de3f8a7d4289e36a8dba675aeaab9fe5eae20b0f20643c4d0d8b9b"
+}
+```
+
+### 8.5 A verification result (S-8)
+
+A result for TV-PKG-01 at M2. Two of the eleven element states are shown to keep the example short; a real result lists them all.
+
+```json
+{
+  "resultVersion": "0.3",
+  "packageId": "c6a3d4fd-b3aa-4f5f-ba25-0db619d3b64b",
+  "packageHash": "sha256:3ff553cb64dfde1083c89dc9dee0b0acac0bf6dc2afc2740611d65938dafc05c",
+  "verifierIdentity": {
+    "name": "example-verifier",
+    "version": "0.0.0-example"
+  },
+  "verificationScope": {
+    "specificationVersion": "0.3.0",
+    "workflowProfile": "adep.profile.pa.basic.v0",
+    "milestone": "M2",
+    "claimsChecked": [
+      "C-INT-1",
+      "C-INT-2",
+      "C-AUT-1",
+      "C-AUT-2",
+      "C-TRS-2",
+      "C-PRV-1",
+      "C-PRV-2",
+      "C-CMP-1",
+      "C-CMP-2"
+    ],
+    "claimsOutOfScope": [
+      "C-AUT-3",
+      "C-TMP-1",
+      "C-LOG-1"
+    ]
+  },
+  "trustPolicy": {
+    "trustAnchors": [
+      "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34"
+    ]
+  },
+  "independenceLevel": "independently-verified",
+  "limitations": [
+    "M2 scope: no transparency log, so P-6 is not evaluated."
+  ],
+  "verifiedAt": "2026-12-16T21:00:00Z",
+  "verifiedAtSource": "ntp",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS",
+    "P-4": "RESOLVED",
+    "P-5": "COMPLETE",
+    "P-6": {
+      "time": "NOT_EVALUATED",
+      "log": "NOT_EVALUATED"
+    }
+  },
+  "claims": [
+    {
+      "claimId": "C-INT-1",
+      "result": "PASS"
+    },
+    {
+      "claimId": "C-INT-2",
+      "result": "PASS"
+    },
+    {
+      "claimId": "C-AUT-1",
+      "result": "PASS"
+    },
+    {
+      "claimId": "C-AUT-2",
+      "result": "PASS"
+    },
+    {
+      "claimId": "C-TRS-2",
+      "result": "PASS"
+    },
+    {
+      "claimId": "C-PRV-1",
+      "result": "RESOLVED"
+    },
+    {
+      "claimId": "C-PRV-2",
+      "result": "RESOLVED"
+    },
+    {
+      "claimId": "C-CMP-1",
+      "result": "COMPLETE"
+    },
+    {
+      "claimId": "C-CMP-2",
+      "result": "COMPLETE"
+    }
+  ],
+  "elementStates": [
+    {
+      "evidenceId": "d2764074-582a-4c42-a251-bbc0291bb4a2",
+      "evidenceClass": "PA-EC-01",
+      "state": "present"
+    },
+    {
+      "evidenceId": "e8799d59-bea5-49b0-a166-ae76511a996f",
+      "evidenceClass": "PA-EC-02",
+      "state": "present"
+    }
+  ],
+  "completenessVerdict": "complete",
+  "findings": [],
+  "status": "VERIFIED"
+}
+```
 
 ## 9. Open points for review
 

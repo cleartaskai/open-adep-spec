@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE Annex A, v0 draft.1 |
-| Status | Draft for review. Not normative until v0.3.0 is tagged |
-| Date | 2026-12-15 (draft.2: vectors cross-checked against all 40 M2 vectors) |
+| Document | ADEP-WI6-WIRE Annex A, v0.3.0-rc.1 |
+| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
+| Date | 2026-12-16 (every M2 code now has at least one vector) |
 | Parent | `wire-format-v0-draft.md` §5.8 (S-8 verification result), WI-1 MC-11 |
 
 ## A.1 Rules
@@ -24,8 +24,8 @@
 | ADEP-STR-001 | A JSON object has a duplicate member name | P-1 `FAIL`; evaluation stops | TV-CAN-01 |
 | ADEP-STR-002 | `package.json` does not validate against the S-5 schema | P-1 `FAIL` | TV-STR-01 to TV-STR-03 |
 | ADEP-STR-003 | A hashed or signed value cannot be canonicalized under RFC 8785 (for example, an integer outside ±2^53 or a lone surrogate) | P-1 `FAIL`; evaluation stops | TV-CAN-02 |
-| ADEP-STR-004 | The container breaks WI-6 §7: missing required entry, repeated or unsafe entry name, or unsupported compression | P-1 `FAIL` | (to add) |
-| ADEP-STR-005 | Unsupported `packageVersion` or `coreVersion` | P-1 `NOT_EVALUATED` for 0.1 and 0.2 (legacy, WI-6 §6); otherwise P-1 `FAIL` | (to add) |
+| ADEP-STR-004 | The container breaks WI-6 §7: missing required entry, repeated or unsafe entry name, or unsupported compression | P-1 `FAIL` | TV-STR-04 |
+| ADEP-STR-005 | Unsupported `packageVersion` or `coreVersion` | P-1 `NOT_EVALUATED` for 0.1 and 0.2 (legacy, WI-6 §6); otherwise P-1 `FAIL` | TV-STR-05 |
 
 ### References (P-1, P-2)
 
@@ -34,7 +34,7 @@
 | ADEP-REF-001 | An event lists an `evidenceId` that is not in the manifest | P-1 `FAIL` | TV-REF-01 |
 | ADEP-REF-002 | A captured manifest element is listed by no event, or by more than one | P-1 `FAIL` | TV-REF-02 |
 | ADEP-REF-003 | A signature names a key or target that the package does not contain | P-2 `FAIL` | TV-REF-03 |
-| ADEP-REF-004 | An `artifactReference` or artifact `path` names a file that is not in the container | P-1 `FAIL` | (to add) |
+| ADEP-REF-004 | An `artifactReference` or artifact `path` names a file that is not in the container | P-1 `FAIL` | TV-REF-04 |
 
 ### Integrity (P-1)
 
@@ -44,8 +44,8 @@
 | ADEP-INT-002 | A hash link does not match: `prevEventHash`, or a signature's `target.hash` against the recomputed event hash | P-1 `FAIL` | TV-INT-02, TV-INT-03 |
 | ADEP-INT-003 | `seq` is not 0, 1, 2 … in order: a gap or a repeat | P-1 `FAIL` | TV-OMI-01 |
 | ADEP-INT-004 | Events in one chain carry different `chainId` values | P-1 `FAIL` | TV-INT-03 |
-| ADEP-INT-005 | `integrity.packageHash` does not match the recomputed package hash | P-1 `FAIL` | (to add) |
-| ADEP-INT-006 | File bytes do not match `contentHash` | P-1 `FAIL` | (to add) |
+| ADEP-INT-005 | `integrity.packageHash` does not match the recomputed package hash | P-1 `FAIL` | TV-INT-04 |
+| ADEP-INT-006 | File bytes do not match `contentHash` | P-1 `FAIL` | TV-INT-05 |
 | ADEP-INT-007 | Two elements in the package share a salt | P-1 `FAIL` | TV-PRV-01 |
 
 ### Authenticity (P-2)
@@ -55,7 +55,7 @@
 | ADEP-AUT-001 | A signature does not verify over its signing input | P-2 `FAIL` | TV-INT-02, TV-SIG-03 |
 | ADEP-AUT-002 | The signature algorithm is not `ES256`, is absent, or is `none` | P-2 `FAIL` | TV-SIG-03 |
 | ADEP-AUT-003 | A signature the event or package requires is missing (M2: evidence-record and continuity counter-signature on each event) | P-2 `FAIL` | TV-SIG-01 |
-| ADEP-AUT-004 | The key's registration does not permit this signature type | P-2 `FAIL` | (to add) |
+| ADEP-AUT-004 | The key's registration does not permit this signature type | P-2 `FAIL` | TV-SIG-04 |
 
 ### Trust (P-3)
 
@@ -70,7 +70,7 @@
 |---|---|---|---|
 | ADEP-PRV-001 | A policy or model reference hash does not match the supplied artifact | P-4 `MISMATCH` | TV-POL-01, TV-POL-02 |
 | ADEP-PRV-002 | An event has an empty `sourceType` or `recordedBy` | P-4 `UNRESOLVED` | TV-REC-03 |
-| ADEP-PRV-003 | A referenced policy or model artifact is not supplied | P-4 `UNRESOLVED` | (to add) |
+| ADEP-PRV-003 | A referenced policy or model artifact is not supplied | P-4 `UNRESOLVED` | TV-POL-04 |
 | ADEP-PRV-004 | A policy was registered in the log after the decision that cites it | P-4 `MISMATCH` | TV-POL-03 (M3) |
 
 ### Completeness (P-5)
@@ -100,4 +100,4 @@
 | ADEP-DSC-001 | A profile-mandatory element is redacted | Disclosure `NONCONFORMING` | TV-PRV-03 |
 | ADEP-DSC-002 | An element is disclosed beyond the profile | Disclosure `EXCESS` | TV-PRV-04 |
 
-"(to add)" marks codes that no published vector exercises yet. Seven remain: ADEP-STR-004, ADEP-STR-005, ADEP-REF-004, ADEP-INT-005, ADEP-INT-006, ADEP-AUT-004 and ADEP-PRV-003. None is required by an M2 minimum. Each needs a vector before v0.3.0, or a catalog note saying why not.
+Every code that can occur at M2 now has at least one vector. Codes marked M3 or informative get their vectors with those milestones.

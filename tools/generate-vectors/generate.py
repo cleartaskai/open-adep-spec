@@ -19,7 +19,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
 SEED = b"open-adep/v0.3/test-vectors/2026-12"
-GEN_VERSION = "0.3.0-draft.2"
+GEN_VERSION = "0.3.0-rc.1"
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
 DOMAIN_ELEMENT = b"OpenADEP-v0/element"
 DOMAIN_ROOT = b"OpenADEP-v0/root"
@@ -1047,10 +1047,101 @@ def ub64(s):
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+
+# ---------------------------------------------------------------- v0.3 vectors for the remaining Annex A codes
+def v_str04():
+    c = base_case(label="str04")
+    pkg = build_package(c, "TV-STR-04")
+    return simple("TV-STR-04", "Container entry with an unsafe name", ["C-INT-1"], "MC-2",
+                  "A valid case whose container also holds an entry named ../outside.txt. Everything inside package.json is "
+                  "valid; only the container breaks WI-6 §7 rule 1.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-STR-004"], "failingObject": "../outside.txt",
+                           "note": "A verifier must refuse to extract or resolve the entry, and report it. It must never write outside its working area."},
+                  extra_files={"../outside.txt": b"This entry must never be extracted.\n"})
+
+
+def v_str05():
+    c = base_case(label="str05")
+    pkg = build_package(c, "TV-STR-05")
+    pkg["packageVersion"] = "0.9"
+    pkg = finalize(pkg, "TV-STR-05")
+    return simple("TV-STR-05", "Unsupported package version", ["C-INT-1"], "MC-2",
+                  "A valid case whose packageVersion is \"0.9\", a version that does not exist. The package hash and seal are "
+                  "recomputed, so the version is the only defect.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-STR-005"],
+                           "note": "Not 0.1 or 0.2, so not a legacy package (WI-6 §6). A verifier may also report ADEP-STR-002."})
+
+
+def v_ref04():
+    c = base_case(label="ref04")
+    _, el = c.element("PA-EC-02")
+    files = {k: v for k, v in c.files.items() if k != el["artifactReference"].split("/", 1)[1]}
+    pkg = build_package(c, "TV-REF-04")
+    v = simple("TV-REF-04", "Element names a file the container does not hold", ["C-INT-1"], "MC-3",
+               "A valid case whose PA-EC-02 element (state present) names evidence/<hash> as its artifactReference, but the "
+               "container has no such entry. package.json is unchanged and validly sealed.",
+               c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-REF-004"], "failingObject": el["evidenceId"]})
+    v.inputs["package.adep.zip"] = (pkg, files, None)
+    return v
+
+
+def v_int04():
+    c = base_case(label="int04")
+    pkg = build_package(c, "TV-INT-04")
+    pkg["issuer"] = "Northwind Test Health Plan (synthetic, edited)"
+    return simple("TV-INT-04", "Package hash does not match the package", ["C-INT-1"], "MC-4",
+                  "A valid sealed case, then the issuer member is edited after sealing. integrity.packageHash and the seal are "
+                  "left as they were, so the seal still verifies over the stated hash, but that hash no longer matches.",
+                  c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-INT-005"],
+                           "note": "The seal signature itself verifies over the stated hash; the defect is the mismatch between the stated and the recomputed package hash."})
+
+
+def v_int05():
+    c = base_case(label="int05")
+    _, el = c.element("PA-EC-02")
+    hx = el["artifactReference"].split("/", 1)[1]
+    data = bytearray(c.files[hx]); data[-2] ^= 0x01
+    files = dict(c.files); files[hx] = bytes(data)
+    pkg = build_package(c, "TV-INT-05")
+    v = simple("TV-INT-05", "File bytes do not match their content hash", ["C-INT-1"], "MC-4",
+               "A valid case, then one bit of the PA-EC-02 clinical-note file is flipped inside the container. The file keeps "
+               "its name (the original hash), and package.json is unchanged and validly sealed.",
+               c, pkg, {"properties": {"P-1": "FAIL"}, "failureCodes": ["ADEP-INT-006"], "failingObject": el["evidenceId"]})
+    v.inputs["package.adep.zip"] = (pkg, files, None)
+    return v
+
+
+def v_sig04():
+    c = base_case(label="sig04")
+    ev = c.events[3]
+    c.sign_event(ev, record_key=WITNESS)
+    pkg = build_package(c, "TV-SIG-04")
+    s = [x for x in ev["signatures"] if x["signatureType"] == "evidence-record"][0]
+    return simple("TV-SIG-04", "Key used for a signature type its registration does not permit", ["C-AUT-1"], "MC-4, MC-5",
+                  "A valid case whose seq 3 evidence record is signed with the witness key. That key is registered and trusted, and "
+                  "the signature verifies, but its registration permits only continuity-counter-signature.",
+                  c, pkg, {"properties": {"P-2": "FAIL"}, "failureCodes": ["ADEP-AUT-004"], "failingObject": s["signatureId"]})
+
+
+def v_pol04():
+    c = base_case(label="pol04")
+    c.artifacts = [a for a in c.artifacts if a["artifactId"] != "policy-MP-ORTHO-114-v7"]
+    c.files.pop(H(POLICY_DOC)[7:], None)
+    pkg = build_package(c, "TV-POL-04")
+    return simple("TV-POL-04", "Cited policy document is not supplied", ["C-PRV-2"], "MC-4",
+                  "A valid case whose PA-EC-03 element cites the coverage policy by artifactId and hash, but the package supplies "
+                  "no such artifact and the container holds no policy file.",
+                  c, pkg, {"properties": {"P-1": "PASS", "P-4": "UNRESOLVED"}, "claims": {"C-PRV-2": "UNRESOLVED"},
+                           "failureCodes": ["ADEP-PRV-003"], "failingObject": c.element("PA-EC-03")[1]["evidenceId"]})
+
+
+def batch3():
+    return [v_str04(), v_str05(), v_ref04(), v_int04(), v_int05(), v_sig04(), v_pol04()]
+
 def all_vectors():
     v, _, _ = v_pkg01()
     return [v, v_int01(), v_int02(), v_int03(), v_sig01(), v_sig03(), v_omi02(), v_pol("TV-POL-01"), v_pol("TV-POL-02"),
-            v_can01(), v_can02(), v_can03(), v_rec01(), v_rec02()] + batch2()
+            v_can01(), v_can02(), v_can03(), v_rec01(), v_rec02()] + batch2() + batch3()
 
 
 # ---------------------------------------------------------------- output

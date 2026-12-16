@@ -1,8 +1,20 @@
-# Open ADEP — Open AI Decision Evidence Protocol (Phase 0 Specification)
+# Open ADEP — Open AI Decision Evidence Protocol
+
+**Status: v0.3.0 release candidate** (branch `v0.3/wire-format-and-vector-catalog`, target tag January 15, 2027, after independent review). The latest tagged release is `v0.2.0-phase0`.
 
 **Open ADEP** is an open, vendor-neutral specification and JSON Schema suite for **verifiable decision evidence packages** in high-stakes, AI-assisted workflows, with an initial focus on **healthcare prior authorization (PA)**.
 
-This repository contains the Phase 0 normative specification drafts and JSON Schema (Draft 2020-12) fragments defining the Open ADEP Assurance Contract, Completeness Requirements, Trust Model, Security & Privacy Baseline, and Prior-Authorization Workflow Profile.
+This repository contains the normative specification drafts, the wire format and JSON Schemas (Draft 2020-12), a public conformance test suite, and the tools that generate and check it.
+
+### What v0.3 adds
+
+v0.2 defined *what* an evidence package must prove. v0.3 defines *the bytes*, so independent implementations can produce and verify the same packages:
+
+- **WI-6 Wire Format** (Evidence Package Schema 0.3): canonical form (RFC 8785), hashes, salted element commitments, commitment roots, event chains, signatures, package seal and the `.adep.zip` container.
+- **Eleven new JSON Schemas** (S-1 to S-11) for events, elements, signatures, the package and seal, key registrations, verification results, disclosure profiles, tool manifests and import records.
+- **47 M2 test vectors** for prior authorization, each with its inputs, expected results and a README, plus a catalog of all 64 vectors (`vectors/CATALOG.md`).
+- **Failure codes** (WI-6 Annex A) so every verifier reports the same defect the same way.
+- **Verifier-independence rules** (WI-1 Annex B §B.5.1 and §B.5.2): the clean-room reference verifier shares no code, language or JSON library with any producing implementation.
 
 ---
 
@@ -45,16 +57,58 @@ A central principle of Open ADEP is that **cryptographic integrity does not impl
 | **WI-3** | [trust-model-v02-draft.md](spec/WI-3-trust-model/trust-model-v02-draft.md) | 10 trust-model roles (`R-1`–`R-10`), role-separation matrix, 5 signature scopes, and trust requirements (`TM-1`–`TM-7`). |
 | **WI-4** | [security-privacy-baseline-v01-draft.md](spec/WI-4-security-privacy-baseline/security-privacy-baseline-v01-draft.md) | 35 security and privacy requirements (`SEC-CRYPTO`, `SEC-INTEG`, `SEC-PROV`, `SEC-TEMP`, `SEC-OPS`, `PRV-MIN`, `PRV-DSC`, `PRV-ID`, `PRV-BND`). |
 | **WI-5** | [pa-workflow-profile-v0-draft.md](spec/WI-5-pa-workflow-profile/pa-workflow-profile-v0-draft.md) | Basic Prior-Authorization workflow profile (`adep.profile.pa.basic.v0`): 15 core classes (`PA-EC-01`–`15`), 5 agentic classes (`PA-EC-20`–`24`), temporal ordering, exception paths, and versioning. |
+| **WI-6** | [wire-format-v0-draft.md](spec/WI-6-wire-format/wire-format-v0-draft.md) | Wire format and Evidence Package Schema 0.3: encodings, object field tables, container, examples. **New in v0.3.** |
+| **WI-6 Annex A** | [annex-a-failure-codes.md](spec/WI-6-wire-format/annex-a-failure-codes.md) | Failure codes reported in verification results. **New in v0.3.** |
 
 ### JSON Schemas (`schemas/`, Draft 2020-12)
 
-- [scope-declaration.schema.json](schemas/scope-declaration.schema.json) — Scope declaration object (`urn:open-adep:wi2:scope-declaration`)
-- [evidence-element-state.schema.json](schemas/evidence-element-state.schema.json) — Seven normative evidence-element state codes (`urn:open-adep:wi2:evidence-element-state`)
-- [completeness-report.schema.json](schemas/completeness-report.schema.json) — Completeness assessment report (`urn:open-adep:wi2:completeness-report`)
-- [expected-evidence-classes.schema.json](schemas/expected-evidence-classes.schema.json) — Allowed class identifiers for `adep.profile.pa.basic.v0` (`urn:open-adep:wi5:expected-evidence-classes`)
+| Schema | `$id` | Defines |
+|---|---|---|
+| [scope-declaration](schemas/scope-declaration.schema.json) | `urn:open-adep:wi2:scope-declaration` | Scope declaration (WI-2) |
+| [evidence-element-state](schemas/evidence-element-state.schema.json) | `urn:open-adep:wi2:evidence-element-state` | The seven element states (WI-2) |
+| [completeness-report](schemas/completeness-report.schema.json) | `urn:open-adep:wi2:completeness-report` | Completeness report (WI-2) |
+| [expected-evidence-classes](schemas/expected-evidence-classes.schema.json) | `urn:open-adep:wi5:expected-evidence-classes` | PA evidence class identifiers (WI-5) |
+| [common](schemas/common.schema.json) | `urn:open-adep:wi6:common` | Shared value types, including commitments (S-3) |
+| [event-header](schemas/event-header.schema.json) | `urn:open-adep:wi6:event-header` | S-1 event header |
+| [evidence-element](schemas/evidence-element.schema.json) | `urn:open-adep:wi6:evidence-element` | S-2 evidence element |
+| [signature](schemas/signature.schema.json) | `urn:open-adep:wi6:signature` | S-4 signature |
+| [evidence-package](schemas/evidence-package.schema.json) | `urn:open-adep:wi6:evidence-package` | S-5 package, version 0.3 |
+| [package-seal](schemas/package-seal.schema.json) | `urn:open-adep:wi6:package-seal` | S-6 package seal |
+| [key-registration](schemas/key-registration.schema.json) | `urn:open-adep:wi6:key-registration` | S-7 key registration |
+| [verification-result](schemas/verification-result.schema.json) | `urn:open-adep:wi6:verification-result` | S-8 verification result |
+| [disclosure-profile](schemas/disclosure-profile.schema.json) | `urn:open-adep:wi6:disclosure-profile` | S-9 disclosure profile |
+| [tool-manifest](schemas/tool-manifest.schema.json) | `urn:open-adep:wi6:tool-manifest` | S-10 tool manifest |
+| [import-record](schemas/import-record.schema.json) | `urn:open-adep:wi6:import-record` | S-11 import record |
+
+Schemas check structure only. Hashes, signatures, references and completeness are checked by verifiers.
+
+### Test vectors (`vectors/`)
+
+- [CATALOG.md](vectors/CATALOG.md) — every vector: construction, expected result in WI-1 property terms, claim, minimum and status.
+- `vectors/TV-*/` — 47 M2 vectors. Each has `input/` (what a verifier receives: one or more `.adep.zip` containers and the trust anchors), `expected.json`, `README.md`, and `view/` (a readable copy of each `package.json`, not an input).
+- `vectors/keys/` — the test keys that sign the vectors. Their private halves are published on purpose. **Never trust them outside this suite.**
+
+### Tools (`tools/`)
+
+- `generate-vectors/` — regenerates every vector from published inputs. Deterministic: two runs give byte-identical files. Independent of adep-core and of any verifier.
+- `check-vectors/` — checks each vector's layout and validates every `package.json` against the schemas. It contains no verification logic.
+
+```
+pip install rfc8785 "cryptography>=43" "jsonschema>=4.18"
+python3 tools/generate-vectors/generate.py .
+python3 tools/check-vectors/check_vectors.py .
+```
+
+### Using the vectors
+
+An implementation conforms to the v0.3 M2 suite when, for every M2 vector, it reports the property results and failure codes in `expected.json`. The permitted wording of that claim is in WI-1 Annex B §B.3: "conforms to the Open ADEP v0.3 M2 test suite", not "certified" or "compliant". Disagreements are reported as `spec-defect`, `impl-defect` or `vector-defect` issues.
 
 ---
 
 ## Release Integrity & Verification
 
-`RELEASE_MANIFEST.json` records the SHA-256 cryptographic digest of every specification and schema file in this release. After publication, it can be independently anchored via OpenTimestamps (`RELEASE_MANIFEST.json.ots`) or an RFC 3161 TSA.
+`RELEASE_MANIFEST.json` records the SHA-256 digest of every specification and schema file in a release, and is anchored with OpenTimestamps (`RELEASE_MANIFEST.json.ots`). The manifest in this branch still describes `v0.2.0-phase0`; it is regenerated, with the vectors and tools added, when `v0.3.0` is tagged.
+
+## Licence
+
+Apache-2.0. See [LICENSE.txt](LICENSE.txt).
