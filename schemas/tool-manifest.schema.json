@@ -20,6 +20,14 @@
         "verification"
       ]
     },
+    "independenceStatements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "WI-1 Annex B §B.5.2: the project-policy rules (VI-2, VI-4, VI-5) a verifier declares it follows, each as a sentence."
+    },
     "tools": {
       "type": "array",
       "minItems": 1,

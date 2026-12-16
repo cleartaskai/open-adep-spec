@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0-draft.5 |
+| Document | ADEP-WI6-WIRE-v0-draft.6 |
 | Status | Outline draft for review. Not normative until v0.3.0 is tagged |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
@@ -19,6 +19,7 @@
 | v0-draft.3 | 2026-12-15 | `emergencyException` made required, closing WI-5 OI-7 |
 | v0-draft.4 | 2026-12-15 | Schemas S-1 to S-8 published in `schemas/`; §5.8 aligned with WI-1 §7 verification context; Annex A failure codes added; §5.3 points to `common.schema.json` |
 | v0-draft.5 | 2026-12-15 | S-9 to S-11 published; §5.10 field tables; `timeSource` absence made a finding (§5.1) |
+| v0-draft.6 | 2026-12-16 | S-10 gains `independenceStatements` for WI-1 Annex B §B.5.2 |
 
 ### Decisions this document applies
 
@@ -321,6 +322,7 @@ The REG, APL, INT and TRV class lists come from privacy model §7.2 and still ne
 |---|---|---|---|
 | `manifestVersion` | `0.3` | Yes | |
 | `purpose` | `production`, `verification` | Yes | |
+| `independenceStatements` | array of string | No | For a verifier: the project-policy rules it follows (WI-1 Annex B §B.5.2: VI-2, VI-4, VI-5), each as a sentence |
 | `tools` | array | Yes | Each: `name`, `version`, and optionally `role`, `sourceCommit`, `buildHash`, `configurationHash`, `mcpToolHash`, `dependencies` (`name`, `version`, `hash`) |
 
 SEC-PROV-3 requires an MCP tool hash only where an MCP tool was used.
