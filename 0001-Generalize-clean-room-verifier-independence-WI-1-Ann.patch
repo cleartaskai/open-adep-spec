@@ -1,0 +1,146 @@
+From 973083b6b83d3752bb27e66b15fc81cb2ec700e1 Mon Sep 17 00:00:00 2001
+From: Gang Zhang <gang.zhang@cleartaskai.com>
+Date: Wed, 16 Dec 2026 13:24:13 -0500
+Subject: [PATCH] Generalize clean-room verifier independence (WI-1 Annex B 5)
+
+- B.5 now requires independence from every producing implementation
+  and shared producer library (DecisionTrace, Northwind, adep-core),
+  not DecisionTrace only (decision VD-1)
+- B.5.1 normative rules VI-1, VI-3 (SHOULD), VI-6, VI-7, VI-8;
+  B.5.2 project policy VI-2, VI-4, VI-5 (decision VD-2)
+- Project verifier language recorded as Rust (decision VD-3)
+- S-10 tool manifest gains independenceStatements; WI-6 draft.6
+- WI-1 revision row 0.2-draft.26 also records the Dec 15 catalog edits
+---
+ schemas/tool-manifest.schema.json             |  8 +++++
+ .../assurance-contract-v02-draft.md           | 35 +++++++++++++++++--
+ spec/WI-6-wire-format/wire-format-v0-draft.md |  4 ++-
+ 3 files changed, 43 insertions(+), 4 deletions(-)
+
+diff --git a/schemas/tool-manifest.schema.json b/schemas/tool-manifest.schema.json
+index bbabac4..2086eb3 100644
+--- a/schemas/tool-manifest.schema.json
++++ b/schemas/tool-manifest.schema.json
+@@ -20,6 +20,14 @@
+         "verification"
+       ]
+     },
++    "independenceStatements": {
++      "type": "array",
++      "items": {
++        "type": "string",
++        "minLength": 1
++      },
++      "description": "WI-1 Annex B §B.5.2: the project-policy rules (VI-2, VI-4, VI-5) a verifier declares it follows, each as a sentence."
++    },
+     "tools": {
+       "type": "array",
+       "minItems": 1,
+diff --git a/spec/WI-1-assurance-contract/assurance-contract-v02-draft.md b/spec/WI-1-assurance-contract/assurance-contract-v02-draft.md
+index 16d7371..f10ab06 100644
+--- a/spec/WI-1-assurance-contract/assurance-contract-v02-draft.md
++++ b/spec/WI-1-assurance-contract/assurance-contract-v02-draft.md
+@@ -42,6 +42,7 @@ This is the assembled assurance-contract draft. It contains the evidence-propert
+ | 0.2-draft.23 | 2026-10-25 | LEAD | W3-T07 cross-reference. The M2 annex is drafted and not attached. No claim is added. |
+ | 0.2-draft.24 | 2026-10-25 | LEAD | W3-T08 cross-reference. The claims-policy annex is drafted and not attached. No claim is added. |
+ | 0.2-draft.25 | 2026-10-25 | LEAD | W3-T09. Annex A and Annex B are part of this document. Table of contents added. No claim is added. Sections §2 through §8 are unchanged apart from the two annex pointers in §6 and §6.9. |
++| 0.2-draft.26 | 2026-12-16 | v0.3 | Vector definitions now live in `vectors/CATALOG.md` (REC-003); catalog follow-ons on C-INT-2, C-TRS-2, C-AUT-3 and C-PRV-1 marked done. Annex B §B.5 generalized to every producing implementation, with verifier-independence rules VI-1 to VI-8 (§B.5.1, §B.5.2). No claim is added. |
+ 
+ ---
+ 
+@@ -70,6 +71,8 @@ This is the assembled assurance-contract draft. It contains the evidence-propert
+ - [B.3 Permissible conformance claims](#b3-permissible-conformance-claims)
+ - [B.4 Path to independent assessment](#b4-path-to-independent-assessment)
+ - [B.5 Clean-room reference verifier](#b5-clean-room-reference-verifier)
++  - [B.5.1 Verifier independence rules](#b51-verifier-independence-rules)
++  - [B.5.2 Project policy](#b52-project-policy)
+ - [B.6 Open items](#b6-open-items)
+ - [B.7 References](#b7-references)
+ 
+@@ -744,7 +747,7 @@ Normative for the four subsections below. This is SRS §10.2.
+ 1. The seven concepts in §B.2 stay distinct.
+ 2. After a published test suite is passed, the permitted conformance claim is the sentence in §B.3. The five statements in §B.3.2 are not permitted on that basis alone.
+ 3. §B.4 states the four assessment questions. It does not name assessors, a validity-period length, or a publication venue.
+-4. §B.5 states the four clean-room requirements. It does not build the verifier, and it does not add C-VER-1 as a claim. C-VER-1 remains open item OI-7.
++4. §B.5 states the four clean-room requirements and, in §B.5.1, the rules that keep the verifier independent. It does not build the verifier, and it does not add C-VER-1 as a claim. C-VER-1 remains open item OI-7.
+ 5. MC-9 in Annex A §A.3.9 remains the agreement baseline named in §B.5.
+ 6. This annex is part of this document.
+ 
+@@ -800,17 +803,43 @@ The assessment policy defines the four items below. This is SRS §10.2.3. Each i
+ 
+ ### B.5 Clean-room reference verifier
+ 
+-A clean-room reference verifier is developed independently of DecisionTrace. This is SRS §10.2.4. This annex states the requirement. It does not produce the verifier.
++A clean-room reference verifier is developed independently of every producing implementation. This is SRS §10.2.4, which names DecisionTrace; this annex extends it to every implementation that produces evidence packages and to any library such implementations share. In this ecosystem that is DecisionTrace, Northwind and adep-core. This annex states the requirement. It does not produce the verifier.
+ 
+ The verifier:
+ 
+-1. Is implemented from the published specification, without reference to DecisionTrace source code.
++1. Is implemented from the published specification, without reference to the source code of any producing implementation or shared producer library.
+ 2. Is open-source, or at minimum source-available.
+ 3. Verifies all M2 conformance capabilities. Those capabilities are Annex A §A.3, which restates SRS §10.1.2.
+ 4. Serves as the agreement baseline for MC-9. The capability row is Annex A §A.3.9. The minimum there is two test cases, run by the implementation and by this verifier, compared for agreement.
+ 
+ Verifier agreement was v0.1 C-VER-1. That identifier remains open item OI-7. This section does not give it a claim row.
+ 
++#### B.5.1 Verifier independence rules
++
++Normative. A verifier whose results claim the level Independently verified or Independently reviewed (§7.3) meets these rules.
++
++| ID | Rule |
++|----|------|
++| VI-1 | The verifier is independent of every producing implementation and of every library shared by producing implementations. Requirement 1 of §B.5 applies to each of them. |
++| VI-3 | The verifier SHOULD be written in a programming language that no producing implementation uses, and SHOULD use its own JSON parser and RFC 8785 implementation, different from those of every producing implementation and of the vector generator. Cryptographic primitive libraries (P-256, SHA-256) MAY be shared. |
++| VI-6 | A question about the meaning of the specification is answered by a published change to the specification text. An answer given privately between an implementation team and a verifier team is not implemented by either. |
++| VI-7 | A disagreement between a producing implementation and the verifier, or between either and a test vector, is classified as `spec-defect`, `impl-defect` or `vector-defect` and corrected at its source. Neither side corrects it by copying the other. |
++| VI-8 | A check performed by a producing implementation on its own output is reported with the level Self-verified or Cross-verified. Such a result does not support MC-9 or a conformance claim under §B.3. |
++
++The verification result states its independence level in `independenceLevel` (WI-6 §5.8) and names the verifier's tool manifest (WI-6 §5.10), so that a reader can check these rules.
++
++#### B.5.2 Project policy
++
++Informative. The Open ADEP project also applies three rules to its own clean-room verifier. They govern people and process rather than the specification, so they are policy rather than normative text. The verifier declares them in its tool manifest.
++
++| ID | Policy |
++|----|--------|
++| VI-2 | No source file, build artifact or test fixture from a producing implementation is imported, vendored, copied or read by the verifier. Its dependency list is compared with each producer's at every release. |
++| VI-4 | Nobody contributes code to a producing implementation and to the verifier in the same release cycle. The vector author, the adep-core maintainer and the verifier builder are different people. |
++| VI-5 | AI assistants used to write the verifier work from the published specification and test vectors only, in sessions that never contain producer code. |
++
++The project's clean-room verifier is written in Rust. The producing implementations at the time of writing use Java and Python.
++
+ ### B.6 Open items
+ 
+ These three identifiers belong to this annex. They are not assurance-contract open items OI-1 through OI-8.
+diff --git a/spec/WI-6-wire-format/wire-format-v0-draft.md b/spec/WI-6-wire-format/wire-format-v0-draft.md
+index ac7cbcd..59571f8 100644
+--- a/spec/WI-6-wire-format/wire-format-v0-draft.md
++++ b/spec/WI-6-wire-format/wire-format-v0-draft.md
+@@ -2,7 +2,7 @@
+ 
+ | Field | Value |
+ |---|---|
+-| Document | ADEP-WI6-WIRE-v0-draft.5 |
++| Document | ADEP-WI6-WIRE-v0-draft.6 |
+ | Status | Outline draft for review. Not normative until v0.3.0 is tagged |
+ | Date | 2026-12-14 |
+ | Editor | Spec editor (Gang Zhang) |
+@@ -19,6 +19,7 @@
+ | v0-draft.3 | 2026-12-15 | `emergencyException` made required, closing WI-5 OI-7 |
+ | v0-draft.4 | 2026-12-15 | Schemas S-1 to S-8 published in `schemas/`; §5.8 aligned with WI-1 §7 verification context; Annex A failure codes added; §5.3 points to `common.schema.json` |
+ | v0-draft.5 | 2026-12-15 | S-9 to S-11 published; §5.10 field tables; `timeSource` absence made a finding (§5.1) |
++| v0-draft.6 | 2026-12-16 | S-10 gains `independenceStatements` for WI-1 Annex B §B.5.2 |
+ 
+ ### Decisions this document applies
+ 
+@@ -321,6 +322,7 @@ The REG, APL, INT and TRV class lists come from privacy model §7.2 and still ne
+ |---|---|---|---|
+ | `manifestVersion` | `0.3` | Yes | |
+ | `purpose` | `production`, `verification` | Yes | |
++| `independenceStatements` | array of string | No | For a verifier: the project-policy rules it follows (WI-1 Annex B §B.5.2: VI-2, VI-4, VI-5), each as a sentence |
+ | `tools` | array | Yes | Each: `name`, `version`, and optionally `role`, `sourceCommit`, `buildHash`, `configurationHash`, `mcpToolHash`, `dependencies` (`name`, `version`, `hash`) |
+ 
+ SEC-PROV-3 requires an MCP tool hash only where an MCP tool was used.
+-- 
+2.43.0
+
