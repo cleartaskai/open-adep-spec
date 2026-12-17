@@ -1,0 +1,9 @@
+# Keep the bytes git stores identical on every platform, so release hashes match.
+*.md    text eol=lf
+*.json  text eol=lf
+*.py    text eol=lf
+*.txt   text eol=lf
+*.ots   binary
+*.zip   binary
+vectors/TV-*/** -text
+vectors/keys/** -text
