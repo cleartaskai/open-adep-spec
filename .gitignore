@@ -3,3 +3,6 @@ Thumbs.db
 *.tmp
 *.bak
 *.swp
+
+# Patch files and command output must not be committed
+*.patch
