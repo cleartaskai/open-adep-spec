@@ -2,7 +2,9 @@
 
 All notable changes to the Open ADEP specification, schemas, test vectors and tools. Versions follow semantic versioning. Changes that alter bytes, result tokens, failure codes or a public interface are always listed.
 
-## [0.3.0] — unreleased (release candidate 0.3.0-rc.1, 2026-12-16)
+## [0.3.0] — unreleased (release candidate 0.3.0-rc.2, 2026-12-17)
+
+Independent review by Lining Gao completed with no major issues (2026-12-17).
 
 See [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md) for the full notes.
 
@@ -21,6 +23,8 @@ See [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md) for the full notes.
 - WI-4 OI-2 closed: salts are 32 bytes, unique within a package.
 - WI-5 OI-7 closed: the emergency-exception flag is the required package field `emergencyException`.
 - README updated for v0.3.
+- WI-2 §3 terminology note: "element ID" is the wire-format field `evidenceId`.
+- WI-6 §9 and CATALOG §7 points resolved; N-3 relicensing rights confirmed.
 
 ### Not yet done
 - `RELEASE_MANIFEST.json` still describes v0.2.0-phase0; regenerated at the v0.3.0 tag.

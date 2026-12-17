@@ -6,7 +6,7 @@
 | Draft date | 2026-12-14; vectors generated 2026-12-15; seven vectors added 2026-12-16 |
 | Source | Threat Model v0.1.2 §10 (34 vectors, unpublished) plus 30 vectors added in v0.3 (23 for the M2 minimums, 7 for the remaining Annex A failure codes) |
 | Vector author | Gang Zhang |
-| Independent review | Lining Gao |
+| Independent review | Lining Gao (completed 2026-12-17, no major issues) |
 | Licence | Apache-2.0, as the rest of this repository |
 
 ## 1. What this catalog is
@@ -148,12 +148,14 @@ vectors/<ID>/
 
 Keys used to sign vectors are in `vectors/keys/`. They are test keys only and must never be trusted outside the suite. Vectors are generated without adep-core and checked by `tools/check-vectors`. Once v0.3.0 is tagged, every vector's hash is fixed in `vectors/MANIFEST.json`; changing a vector after that needs a new version and a change-control entry labelled `spec-defect`, `impl-defect` or `vector-defect` (threat model §13).
 
-## 7. Open points for review
+## 7. Points resolved in review
 
-1. TV-PRV-06 state: settled as `disposed` (decision N-5, December 14).
-2. TV-PRV-01 as P-1 `FAIL` versus a separate nonconformance flag. This draft treats a duplicate salt as an integrity failure because A-7 makes unique salts a precondition of the commitment's hiding property; the reviewer may prefer a warning.
-3. TV-CAN-01 reports P-1 `FAIL`, which assumes the verifier still emits a result for an unparseable package. WI-1 does not say whether a parse failure yields a result object or only an error.
-4. Field names in this catalog (`claimedTime`, `notBeforeCheckpoint`, `prevEventHash`, `chainId`) follow WD-01 camelCase. They change if decision N-1 keeps Schema 0.2 names.
+Confirmed on 2026-12-17, after Lining Gao's independent review reported no major issues.
+
+1. TV-PRV-06 state: `disposed` (decision N-5, 2026-12-14).
+2. TV-PRV-01: a duplicate salt is an integrity failure, P-1 `FAIL` with ADEP-INT-007, because A-7 makes unique salts a precondition of the commitment's hiding property.
+3. TV-CAN-01: a verifier still emits a verification result for an unparseable package, with P-1 `FAIL` and a finding (WI-6 §9 item 7).
+4. Field names: decision N-1 kept Schema 0.2's names, which are camelCase too, so `claimedTime`, `notBeforeCheckpoint`, `prevEventHash` and `chainId` stand.
 
 ## 8. Generated so far
 

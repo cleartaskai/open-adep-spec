@@ -35,6 +35,7 @@ This is the first draft final of the completeness requirements. It contains the 
 | 0.2-draft.16 | 2026-10-25 | LEAD | W3-T02. Final read. The fragments are cited. The profile vocabulary in §2.3 points at the PA profile draft. Open items OI-1 through OI-10 stay open. |
 | 0.2-draft.17 | 2026-10-25 | LEAD | W3-T04 cross-reference. Profile versioning points at the PA profile draft §7. The seven declaration elements stay as written. |
 | 0.2-draft.18 | 2026-10-25 | LEAD | W3-T05 cross-reference. The class-list schema is the PA profile fragment. The declaration schema still accepts any profile's identifiers. |
+| 0.2-draft.19 | 2026-12-17 | v0.3 | OI-6 encoding half closed: times are RFC 3339 UTC with `Z` (WI-6 §4.2), enforced by the declaration schema. Terminology note in §3: "element ID" is the wire-format field `evidenceId`. |
 
 ---
 
@@ -165,6 +166,8 @@ A declaration that fails one of these checks is not complete. The assessment ver
 ## 3. Evidence element states
 
 Normative. This is SRS §6.4. Every evidence element the scope declaration references has exactly one of these states.
+
+Terminology note (v0.3). This document's "element ID" is the field `evidenceId` in the wire format (WI-6 §5.2), which keeps Evidence Package Schema 0.2's name (REC-012).
 
 ### 3.1 Rules
 

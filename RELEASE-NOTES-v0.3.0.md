@@ -1,6 +1,6 @@
 # Open ADEP v0.3.0 — Release Notes
 
-**Status:** release candidate (`v0.3.0-rc.1`, December 16, 2026). Final after independent review; target tag January 15, 2027.
+**Status:** release candidate (`v0.3.0-rc.2`, December 17, 2026). Independent review completed with no major issues; target tag January 15, 2027.
 **Previous release:** `v0.2.0-phase0` (November 25, 2026).
 
 ## In one paragraph
@@ -56,14 +56,18 @@ Construction decisions WD-01 to WD-12 (WD-04 and WD-05 amended by N-2; WD-08, WD
 - An expected class in state `disposed` has no completeness verdict yet (WI-2 OI-7); TV-PRV-06 does not assert one.
 - Disclosure claims C-DSC-1 and C-DSC-2 remain open; their vectors are informative.
 
+## Review
+
+Lining Gao reviewed v0.3.0-rc.1 independently and reported no major issues (December 17, 2026). The remaining draft positions in WI-6 §9 and CATALOG §7 were confirmed the same day, and the right to relicense the Schema 0.2 text under Apache-2.0 (decision N-3) was confirmed.
+
 ## Credits
 
 Vector author: Gang Zhang. Independent review: Lining Gao.
 
 ## Before the tag
 
-1. Independent review of the vectors, WI-6, Annex A, the schemas and WI-1 §B.5; findings resolved.
-2. Remaining draft positions in WI-6 §9 and CATALOG §7 confirmed.
-3. Relicensing of Schema 0.2 and Verification Spec v0.2 text to Apache-2.0 confirmed (N-3).
+1. ~~Independent review of the vectors, WI-6, Annex A, the schemas and WI-1 §B.5; findings resolved.~~ Done December 17: no major issues.
+2. ~~Remaining draft positions in WI-6 §9 and CATALOG §7 confirmed.~~ Done December 17.
+3. ~~Relicensing of Schema 0.2 and Verification Spec v0.2 text to Apache-2.0 confirmed (N-3).~~ Done December 17.
 4. Pull request merged into `main`.
 5. `RELEASE_MANIFEST.json` regenerated with the vectors and tools, timestamped with OpenTimestamps, `.zenodo.json` updated, `v0.3.0` tagged, and the Zenodo record published.

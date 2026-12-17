@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0.3.0-rc.1 |
+| Document | ADEP-WI6-WIRE-v0.3.0-rc.2 |
 | Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
-| Reviewer | Lining Gao |
+| Reviewer | Lining Gao (review completed 2026-12-17, no major issues) |
 | Replaces | Evidence Package Schema 0.2 (`Open-ADEP-Schema-0.1.md`, unpublished), per decision N-1 |
-| Licence | Apache-2.0. Text carried over from Schema 0.2 is relicensed under decision N-3 |
+| Licence | Apache-2.0. Text carried over from Schema 0.2 is relicensed under decision N-3; the right to relicense was confirmed on 2026-12-17 |
 
 ### Revision history
 
@@ -21,6 +21,7 @@
 | v0-draft.5 | 2026-12-15 | S-9 to S-11 published; §5.10 field tables; `timeSource` absence made a finding (§5.1) |
 | v0-draft.6 | 2026-12-16 | S-10 gains `independenceStatements` for WI-1 Annex B §B.5.2 |
 | v0.3.0-rc.1 | 2026-12-16 | Release candidate: §8 examples from the vectors; status set for review before the v0.3.0 tag |
+| v0.3.0-rc.2 | 2026-12-17 | Independent review completed with no major issues; §9 points 4 to 7 confirmed; N-3 rights confirmed |
 
 ### Decisions this document applies
 
@@ -586,17 +587,19 @@ A result for TV-PKG-01 at M2. Two of the eleven element states are shown to keep
 }
 ```
 
-## 9. Open points for review
+## 9. Points resolved in review
 
-| # | Point | Draft position |
+Lining Gao completed the independent review of v0.3.0-rc.1 on 2026-12-17 and reported no major issues. Items 4 to 7 were confirmed as drafted on the same day.
+
+| # | Point | Decision |
 |---|---|---|
-| R-1 (approved 2026-12-14) | Commitment input adds a domain tag and the algorithm name, and fixes salts at 32 bytes, beyond WD-08's "salt followed by content" and 128-bit floor | Follow privacy model §5.1: domain separation stops a commitment being reused as another kind of hash, and 32 bytes meets both A-7 and PR-20 |
-| R-2 (approved 2026-12-14) | Commitment root adds a domain tag to WD-09 | Same reason as R-1 |
-| R-3 (approved 2026-12-14) | Container uses Architecture §38 names (`package.json`, `evidence/`, `integrity/`) instead of WD-11's `manifest.json` and `content/` | Follow §38, since N-1 keeps Schema 0.2's world |
-| 4 | Keep Schema 0.2 `verificationProfile` as the producer's claim declaration, or drop it | Drop for v0.3; WI-1 Annex B already governs what may be claimed |
-| 5 | Element ID field name: Schema 0.2 `evidenceId` versus WI text "element ID" | Keep `evidenceId` (REC-012) and add a terminology note to WI-2 |
-| 6 | P-6 tokens appear only from M3; at M2 both aspects are `NOT_EVALUATED` | As WI-1 |
-| 7 | Whether a parse failure yields an S-8 result or only an error (catalog open point 3) | Yield a result with P-1 `FAIL` and a parse finding, so failures are always reportable (MC-11) |
+| R-1 | Commitment input adds a domain tag and the algorithm name, and fixes salts at 32 bytes, beyond WD-08's "salt followed by content" and 128-bit floor | Approved 2026-12-14. Follows privacy model §5.1; 32 bytes meets both A-7 and PR-20 |
+| R-2 | Commitment root adds a domain tag to WD-09 | Approved 2026-12-14, for the same reason as R-1 |
+| R-3 | Container uses Architecture §38 names (`package.json`, `evidence/`, `integrity/`) instead of WD-11's `manifest.json` and `content/` | Approved 2026-12-14, since N-1 keeps Schema 0.2's names |
+| 4 | Keep Schema 0.2 `verificationProfile` as the producer's claim declaration, or drop it | Confirmed 2026-12-17: dropped for v0.3; WI-1 Annex B governs what may be claimed |
+| 5 | Element ID field name: Schema 0.2 `evidenceId` versus WI text "element ID" | Confirmed 2026-12-17: keep `evidenceId` (REC-012). WI-2 §3 now carries a terminology note |
+| 6 | P-6 tokens appear only from M3; at M2 both aspects are `NOT_EVALUATED` | Confirmed 2026-12-17, as WI-1 |
+| 7 | Whether a parse failure yields an S-8 result or only an error | Confirmed 2026-12-17: a verifier yields a result with P-1 `FAIL` and a finding, so failures are always reportable (MC-11) |
 
 ## 10. References
 

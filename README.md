@@ -1,6 +1,6 @@
 # Open ADEP — Open AI Decision Evidence Protocol
 
-**Status: v0.3.0 release candidate** (branch `v0.3/wire-format-and-vector-catalog`, target tag January 15, 2027, after independent review). The latest tagged release is `v0.2.0-phase0`.
+**Status: v0.3.0 release candidate 2** (branch `v0.3/wire-format-and-vector-catalog`). Independent review completed with no major issues; target tag January 15, 2027. The latest tagged release is `v0.2.0-phase0`.
 
 **Open ADEP** is an open, vendor-neutral specification and JSON Schema suite for **verifiable decision evidence packages** in high-stakes, AI-assisted workflows, with an initial focus on **healthcare prior authorization (PA)**.
 
