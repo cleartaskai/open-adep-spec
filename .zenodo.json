@@ -1,22 +1,41 @@
 {
-  "title": "Open ADEP: Open AI Decision Evidence Protocol (Phase 0 Specifications and Schemas, v0.2.0-phase0)",
+  "title": "Open ADEP: Open AI Decision Evidence Protocol (v0.3.0: Wire Format, Schemas and Conformance Test Vectors)",
+  "version": "0.3.0",
   "upload_type": "software",
-  "description": "Open, vendor-neutral specification and JSON Schema (Draft 2020-12) suite for verifiable decision evidence packages in AI-assisted healthcare workflows, initially targeting prior authorization (PA). Defines healthcare decision-reconstruction semantics (binding clinical records, coverage policy versions, AI model inputs/outputs/identifications, human clinical review attestations, and adverse determination/appeal records), cross-organization evidence graphs with 10 trust-model roles and boundary-preserving privacy commitments, and independent verification separating cryptographic integrity (P-1/P-2) from scope completeness (P-5).",
+  "description": "<p>Open, vendor-neutral specification for verifiable decision-evidence packages in AI-assisted healthcare workflows, starting with prior authorization. Open ADEP defines what an evidence package must prove (integrity, authenticity, trust, provenance, completeness and timing, P-1 to P-6), how a verifier reports each result, and how independent verification is kept independent.</p><p><strong>New in v0.3.0:</strong> a wire format (WI-6, Evidence Package Schema 0.3) with RFC 8785 canonicalization, salted element commitments, event chains, typed ES256 signatures and a package seal; eleven new JSON Schemas (Draft 2020-12); 47 deterministic conformance test vectors for prior authorization with expected results; a common set of failure codes; and rules that keep the clean-room reference verifier independent of every producing implementation. Independently reviewed.</p>",
   "creators": [
     {
-      "name": "<Your Last Name, First Name>",
-      "affiliation": "<Your Organization>"
+      "name": "Zhang, Gang",
+      "affiliation": "ClearTaskAI LLC"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Gao, Lining",
+      "type": "Other"
     }
   ],
   "keywords": [
     "Open ADEP",
     "prior authorization",
     "healthcare AI",
-    "decision reconstruction",
+    "AI governance",
+    "decision evidence",
     "evidence package",
-    "JSON Schema",
+    "verifiable provenance",
     "auditability",
-    "verifiable provenance"
+    "JSON Schema",
+    "RFC 8785",
+    "conformance test vectors",
+    "independent verification"
   ],
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/cleartaskai/open-adep-spec",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Release notes: RELEASE-NOTES-v0.3.0.md in the archived repository. Integrity: RELEASE_MANIFEST.json lists the SHA-256 digest of every file, anchored by RELEASE_MANIFEST.json.ots (OpenTimestamps)."
 }
