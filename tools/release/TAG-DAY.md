@@ -1,90 +1,149 @@
-# Tag day: releasing Open ADEP v0.3.0
+# Releasing Open ADEP v0.3.1
 
-Target date: **January 15, 2027**. About 30 minutes of hands-on work, plus a check a few hours later.
+v0.3.1 has the same content as v0.3.0 and fixes its packaging (see `RELEASE-NOTES-v0.3.1.md`). These steps are written for the **Windows Command Prompt** (`cmd`). Follow them in order. If any step does not show the expected result, **stop**: nothing reaches GitHub until step B9.
 
-## Before the day
+## Rules that prevent the v0.3.0 problems
 
-- [ ] This release-preparation branch is merged into `main` (it adds this guide, the script, `.zenodo.json` and `.gitattributes`).
-- [ ] Zenodo's GitHub integration is switched on for `cleartaskai/open-adep-spec` (zenodo.org → GitHub → toggle the repository). Without it, upload the release archive to Zenodo by hand.
-- [ ] On your PC: Python 3.10 or later, git, and the packages below.
+1. **Keep patch files and downloads outside the repository folder**, for example in `Downloads`. A stray file makes the script stop, by design.
+2. **Always put quotes around version requirements** in `pip` commands: `"jsonschema>=4.18"`. Without quotes, `cmd` reads `>` as "write output to a file".
+3. **Do not stamp, tag or publish by hand** unless a step below says so.
+4. **Do not push until `--verify` prints `READY TO PUSH`.**
+
+## Part B: release (after the fix is merged into main)
+
+**B1. Open Command Prompt in the repository folder**
 
 ```
-pip install rfc8785 "cryptography>=43" "jsonschema>=4.18" opentimestamps-client
+cd /d "<your open-adep-spec folder>"
 ```
 
-## On the day
-
-### 1. Update your clone
+**B2. Update main and tags**
 
 ```
 git checkout main
 git pull
+git fetch --tags
 ```
 
-### 2. Dry run (changes nothing)
+Expected: `Already on 'main'` or `Switched to branch 'main'`, and the pull ends without errors.
+
+**B3. Check the tools**
 
 ```
-python tools/release/prepare_release.py --date 2027-01-15
+python --version
+git --version
+ots --version
 ```
 
-It checks that you are on an up-to-date, clean `main`; that all vectors pass `check-vectors`; that regenerating the vectors gives byte-identical files; and that every status line it will change is where it expects. Stop and ask if anything fails.
-
-### 3. Prepare the release
+Expected: Python 3.10 or later; a git version; an `ots` version. If `ots` is not found, install it (quotes matter):
 
 ```
-python tools/release/prepare_release.py --date 2027-01-15 --apply
+python -m pip install rfc8785 "cryptography>=43" "jsonschema>=4.18" opentimestamps-client
 ```
 
-This makes two commits on `main`, without pushing:
+**B4. Confirm the folder is clean**
 
-1. **"Release v0.3.0: final status"**: switches WI-6, Annex A, the catalog, README, release notes and changelog from "release candidate" to "released", and archives the v0.2.0-phase0 manifest and receipt in `releases/v0.2.0-phase0/`.
-2. **"Release v0.3.0: manifest and OpenTimestamps receipt"**: a new `RELEASE_MANIFEST.json` listing the SHA-256 of every released file (read from git's stored bytes, so line-ending settings cannot change it), and its receipt `RELEASE_MANIFEST.json.ots`.
+```
+git status
+```
 
-If the OpenTimestamps client was not found, the script says so. Then run:
+Expected: `nothing to commit, working tree clean`. If anything is listed, move it out of the folder (or run `git restore .` for edits you do not want), then repeat.
+
+**B5. Dry run (changes nothing)**
+
+```
+python tools\release\prepare_release.py --date 2026-12-17
+```
+
+Expected last line: `Dry run finished. Everything is ready for --apply.` Any `PRE-FLIGHT:` or `MISSING` line means stop and fix that item first.
+
+**B6. Prepare the release (two local commits)**
+
+```
+python tools\release\prepare_release.py --date 2026-12-17 --apply
+```
+
+Expected: `updated ...` for six files, `RELEASE_MANIFEST.json: ... files`, `RELEASE_MANIFEST.json.ots created`, and `Two commits made on main`.
+
+If it says the manifest is **NOT stamped**, run:
 
 ```
 ots stamp RELEASE_MANIFEST.json
 git add RELEASE_MANIFEST.json.ots
-git commit -m "Add OpenTimestamps receipt for v0.3.0"
+git commit -m "Stamp the v0.3.1 manifest"
 ```
 
-### 4. Push
+**B7. Verify (read-only gate)**
+
+```
+python tools\release\prepare_release.py --verify
+```
+
+Expected last line: `READY TO PUSH.` If it prints `NOT READY`, do not push. Undo with `git reset --hard origin/main` and report the message.
+
+**B8. Look at the commits**
+
+```
+git log --oneline -4
+```
+
+Expected at the top: `Release v0.3.1: manifest and OpenTimestamps receipt` (or `Stamp the v0.3.1 manifest`), then `Release v0.3.1: final status`.
+
+**B9. Push**
 
 ```
 git push origin main
 ```
 
-### 5. Create the release and tag on GitHub
+**B10. Create the v0.3.1 release on GitHub**
 
-1. Repository → **Releases** → **Draft a new release**.
-2. **Choose a tag** → type `v0.3.0` → **Create new tag on publish**; target `main`.
-3. Title: `Open ADEP v0.3.0: Wire Format, Schemas and Conformance Test Vectors`.
-4. Description: paste `RELEASE-NOTES-v0.3.0.md`.
-5. **Publish release**. Zenodo, if connected, archives it within minutes and mints a DOI.
+1. Open `https://github.com/cleartaskai/open-adep-spec/releases` and click **Draft a new release**.
+2. Click **Choose a tag**, type `v0.3.1`, and click **Create new tag: v0.3.1 on publish**.
+3. **Target:** `main`.
+4. **Release title:** `Open ADEP v0.3.1: Wire Format, Schemas and Conformance Test Vectors`.
+5. **Description:** paste the contents of `RELEASE-NOTES-v0.3.1.md`.
+6. Leave **Set as the latest release** ticked; leave **Set as a pre-release** unticked.
+7. Click **Publish release**.
 
-### 6. A few hours later: confirm the timestamp
+**B11. Mark v0.3.0 as superseded**
 
-The receipt starts as "pending" and becomes a Bitcoin proof after a block confirms it (as happened for v0.2.0-phase0).
+1. On the Releases page, open **v0.3.0** and click the pencil (**Edit**).
+2. Add this as the first line of the description: `Superseded by v0.3.1 (packaging fix, identical content). Use v0.3.1.`
+3. Click **Update release**. Do not delete the release or its tag.
+
+**B12. Check Zenodo** (if the GitHub integration is on): within a few minutes, v0.3.1 appears as a new version of the record. Note its DOI.
+
+## Part C: a few hours later, confirm the timestamp
 
 ```
+cd /d "<your open-adep-spec folder>"
+git checkout main
 git pull
 ots upgrade RELEASE_MANIFEST.json.ots
 ots verify RELEASE_MANIFEST.json.ots
+```
+
+Expected: `ots verify` reports success with a Bitcoin block. If it says the timestamp is still pending, wait longer and repeat `ots upgrade`. Then:
+
+```
+git status
 git add RELEASE_MANIFEST.json.ots
-git commit -m "Upgrade OpenTimestamps receipt for v0.3.0"
+git commit -m "Upgrade OpenTimestamps receipt for v0.3.1"
 git push origin main
 ```
 
-The upgraded receipt lands on `main` after the tag. That is expected: the tag fixes the manifest, and the receipt only proves when that manifest existed.
+`git status` should list only `RELEASE_MANIFEST.json.ots` as modified. `ots upgrade` may leave a `RELEASE_MANIFEST.json.ots.bak` file; it is ignored by `.gitignore`, so do not add it.
 
-### 7. After the release
+## Part D: tidy up
 
-- [ ] Add the Zenodo DOI badge to `README.md` and the DOI to `CHANGELOG.md`.
-- [ ] Delete the `v0.3/wire-format-and-vector-catalog` and `release/v0.3.0-prep` branches.
-- [ ] Tell adep-core (Sprint B starts January 18), the verifier builder and Northwind that v0.3.0 is the version to pin.
+1. On GitHub, open **Branches** and delete `v0.3/wire-format-and-vector-catalog`, `release/v0.3.0-prep` and `fix/v0.3.1`.
+2. Locally:
 
-## If something goes wrong
+```
+git checkout main
+git branch -D v0.3/wire-format-and-vector-catalog release/v0.3.0-prep fix/v0.3.1
+git fetch --prune
+```
 
-- **A step fails before the push:** nothing has left your PC. `git reset --hard origin/main` undoes the script's commits; fix the cause and start again.
-- **Wrong content after pushing, before tagging:** fix it with a normal commit on `main`, then rerun from step 2 with a fresh manifest.
-- **A problem after tagging:** do not move or delete the tag. Release `v0.3.1` with the fix and a changelog entry.
+3. Add the Zenodo DOI badge to `README.md` in a normal pull request.
+4. Tell adep-core, the verifier builder and the Northwind team to pin **v0.3.1**.
