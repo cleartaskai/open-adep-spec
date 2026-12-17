@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:common",
+  "title": "Common definitions",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. Shared value types (WI-6 §4). S-3 (commitment, commitmentRoot) lives here, as WI-6 §5.3 says.",
+  "$defs": {
+    "hash": {
+      "description": "WI-6 §4.3. sha256: and 64 lowercase hex digits.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "commitment": {
+      "description": "S-3. WI-6 §4.6. An element commitment.",
+      "$ref": "#/$defs/hash"
+    },
+    "commitmentRoot": {
+      "description": "S-3. WI-6 §4.7. Commitment root of one event.",
+      "$ref": "#/$defs/hash"
+    },
+    "uuid": {
+      "description": "WI-6 §4.5. UUID version 4, lowercase.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "timestamp": {
+      "description": "WI-6 §4.2. RFC 3339 in UTC with Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "timeSource": {
+      "description": "WI-6 §4.2, WI-4 SEC-TEMP-1.",
+      "enum": [
+        "local",
+        "ntp",
+        "tsa"
+      ]
+    },
+    "chainId": {
+      "description": "WI-6 §4.5. At least 16 random bytes, base64url without padding.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 22
+    },
+    "salt": {
+      "description": "WI-6 §4.6. 32 bytes, base64url without padding.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "signatureValue": {
+      "description": "WI-6 §4.4. Raw 64-byte r||s, base64url without padding.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    },
+    "hashAlgorithm": {
+      "description": "WI-6 §4.3.",
+      "const": "SHA-256"
+    },
+    "signatureAlgorithm": {
+      "description": "WI-6 §4.3.",
+      "const": "ES256"
+    },
+    "keyId": {
+      "description": "WI-6 §5.7. RFC 7638 JWK thumbprint (SHA-256), base64url.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "evidenceClass": {
+      "description": "Expected-evidence class identifier, for example PA-EC-04.",
+      "type": "string",
+      "pattern": "^[A-Z]+-EC-[0-9]{2}$"
+    },
+    "signatureType": {
+      "description": "WI-3 §5.1: these five and no others.",
+      "enum": [
+        "evidence-record",
+        "institutional-co-signature",
+        "continuity-counter-signature",
+        "package-seal",
+        "log-receipt"
+      ]
+    }
+  }
+}

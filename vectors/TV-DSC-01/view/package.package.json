@@ -1,0 +1,631 @@
+{
+  "packageVersion": "0.3",
+  "packageId": "afcfca82-05f2-478d-925a-48e8a410fcde",
+  "createdAt": "2026-11-02T14:47:00Z",
+  "createdAtSource": "ntp",
+  "issuer": "Northwind Test Health Plan (synthetic)",
+  "profile": {
+    "profileId": "ADEP-HEALTH-PA",
+    "coreVersion": "0.3",
+    "sectorProfile": "adep.profile.pa.basic.v0"
+  },
+  "evidenceTier": "audit-grade",
+  "decision": {
+    "decisionId": "PA-SYN-0001",
+    "decisionType": "prior-authorization",
+    "decisionTimestamp": "2026-11-02T14:40:00Z",
+    "outcome": "approve"
+  },
+  "scopeDeclaration": {
+    "workflowProfileReference": "adep.profile.pa.basic.v0",
+    "declaredCollectionScope": "Prior-authorization case PA-SYN-0001 from request receipt to requestor notification (synthetic).",
+    "expectedEvidenceClasses": [
+      "PA-EC-01",
+      "PA-EC-02",
+      "PA-EC-03",
+      "PA-EC-04",
+      "PA-EC-05",
+      "PA-EC-06",
+      "PA-EC-07",
+      "PA-EC-08",
+      "PA-EC-09",
+      "PA-EC-10",
+      "PA-EC-11"
+    ],
+    "collectionStartTime": "2026-11-02T13:55:00Z",
+    "collectionEndTime": "2026-11-02T15:00:00Z",
+    "scopeVersion": "1"
+  },
+  "events": [
+    {
+      "eventId": "dd8013fe-832b-4485-92b6-2203d5122d37",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 0,
+      "prevEventHash": null,
+      "eventType": "pa.request.received",
+      "sourceType": "intake_system",
+      "recordedBy": "um-intake 5.1 (synthetic)",
+      "claimedTime": "2026-11-02T14:00:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "7dec0f19-955e-4b54-80fb-f37a584fb15f",
+        "bb57f3c7-0253-486b-878c-e03a281151cd"
+      ],
+      "commitmentRoot": "sha256:6d7285c8ef5365129808072f5bc0bd3f52a22eb396f4d1a92042cf2f5740f5ac",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "5286807c-16d8-4c85-825b-76a4a3edef5b",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 1,
+      "prevEventHash": "sha256:6c7dc8c9ed3044e7880e51ae7e0ff9f15d47a4ac08cc082b7d50deca3443d0a3",
+      "eventType": "policy.applied",
+      "sourceType": "policy_engine",
+      "recordedBy": "criteria-engine 2.4 (synthetic)",
+      "claimedTime": "2026-11-02T14:05:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "1ff9f5b5-e29b-442b-84a6-e67c5bd173f9"
+      ],
+      "commitmentRoot": "sha256:493b04ba6cbdc3f537a312cc796134f62a9390fd6f56cca169d841ba4d299c6e",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "7882ba73-e68d-4ce1-bbea-94924f50f968",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 2,
+      "prevEventHash": "sha256:1bf4d7a7c0b72a9ba826b522bc1058465ad5070177f84948310d32271ec87ee1",
+      "eventType": "ai.recommendation",
+      "sourceType": "ai_component",
+      "recordedBy": "um-recommender 3.2.0 (synthetic)",
+      "claimedTime": "2026-11-02T14:09:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "221627f5-8bc7-49f8-be45-08bd1475355d",
+        "3ec2055e-faee-450a-87f3-5b2043b16c06",
+        "86348130-ad81-4cda-98d9-38ad63a58a07"
+      ],
+      "commitmentRoot": "sha256:d24f85532256408993402ff5cb45d8a3c82b3641efc8d18d062e7ea316928e25",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "86341447-1211-4a8a-916d-ca86496a45d0",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 3,
+      "prevEventHash": "sha256:03e64b3981b0bf0a2936ca9ac25060008e044bb5080b833586f48c5a85b7b051",
+      "eventType": "review.assigned",
+      "sourceType": "workflow_system",
+      "recordedBy": "um-workqueue 4.0 (synthetic)",
+      "claimedTime": "2026-11-02T14:15:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "5c6e0653-cf48-46a0-9bb5-70990efd93fd"
+      ],
+      "commitmentRoot": "sha256:5a46f747371fee5a3f07888007e5c276202c4a67c7174b1dcb05208a3f2fd661",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "88122792-ac6a-4f24-bdd5-896a187914c3",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 4,
+      "prevEventHash": "sha256:a348fd937413490c5b938a622ba5a0f71f6f7a3683d331bfe22561c0a45a8239",
+      "eventType": "review.action",
+      "sourceType": "human_reviewer",
+      "recordedBy": "REVIEWER-SYN-7",
+      "claimedTime": "2026-11-02T14:32:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "1ed013f0-40b2-4434-8424-7423022a2038"
+      ],
+      "commitmentRoot": "sha256:04774d31a5017c2f6df250f133e7f708a20005f22955d848155cd429012612f2",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "9b9e3d05-2ebd-431f-bfa0-82012358808e",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 5,
+      "prevEventHash": "sha256:49241f0c9da4977f323317bf9056f075798942d5259a8e98a679680d0b989b3b",
+      "eventType": "determination.issued",
+      "sourceType": "um_system",
+      "recordedBy": "um-core 9.3 (synthetic)",
+      "claimedTime": "2026-11-02T14:40:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "5f229b3a-81a5-4d1d-88e9-3a7a32759130",
+        "c419ab4a-b058-433f-b770-67859462ec30"
+      ],
+      "commitmentRoot": "sha256:903993da1078e2d2257f52d90cb23c6c2274c68b53fec617a89ac62f6b87a284",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "cc5778be-a557-4bc1-a1d8-98697c9ea215",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 6,
+      "prevEventHash": "sha256:a4a6b2a261eaae061072a6e7189b33b2413b601ef609f6f17a94b21034a4348c",
+      "eventType": "notification.sent",
+      "sourceType": "correspondence_system",
+      "recordedBy": "notify 2.0 (synthetic)",
+      "claimedTime": "2026-11-02T14:45:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [
+        "9943609d-0c9b-4d37-af84-6d58a8c3c518"
+      ],
+      "commitmentRoot": "sha256:1d1a69f44f881db91977d3a282d7eef1e02cbeb92e33f9da53068ad662a8015e",
+      "hashAlgorithm": "SHA-256"
+    },
+    {
+      "eventId": "4ff9dd52-6334-482d-8e64-bea03e3e1a21",
+      "chainId": "3R6luLPcIgLj4igltolRkA",
+      "seq": 7,
+      "prevEventHash": "sha256:778e5e284f07dc89468cd4b8576d9e7b7236399c514ed744d0485d8e64a161fa",
+      "eventType": "chain.seal",
+      "sourceType": "um_system",
+      "recordedBy": "um-core 9.3 (synthetic)",
+      "claimedTime": "2026-11-02T14:46:00Z",
+      "timeSource": "ntp",
+      "evidenceIds": [],
+      "commitmentRoot": "sha256:8d0ee97e4ce2190f4f3591e983b2e0d89fccd487ee68e5cef6d712d52f1e10c4",
+      "hashAlgorithm": "SHA-256"
+    }
+  ],
+  "evidenceManifest": [
+    {
+      "evidenceId": "7dec0f19-955e-4b54-80fb-f37a584fb15f",
+      "evidenceClass": "PA-EC-02",
+      "evidenceType": "clinical_note",
+      "state": "present",
+      "materialToDecision": true,
+      "contentHash": "sha256:b40f8a6fd9409b34a843a8baecb40dd732389bb4843fbe8784168eccc152146e",
+      "mediaType": "application/pdf",
+      "artifactReference": "evidence/b40f8a6fd9409b34a843a8baecb40dd732389bb4843fbe8784168eccc152146e",
+      "commitment": "sha256:0c01e6db8396e1ab138331c516f03e5d39c84f85cc986516b29e560c800c061c",
+      "salt": "UDUY5cQB314TNWHRutEkvOpe-o8iAk1a635RwGn6aoA"
+    },
+    {
+      "evidenceId": "bb57f3c7-0253-486b-878c-e03a281151cd",
+      "evidenceClass": "PA-EC-01",
+      "evidenceType": "x12_278_request",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "requestId": "PA-SYN-0001",
+        "service": "72148 MRI lumbar spine",
+        "requestingProvider": "NPI-SYNTHETIC-1",
+        "member": "SYNTHETIC-0001"
+      },
+      "commitment": "sha256:7417c98c1af3e7511d462ea5f8ce3470fee33feae5148d99067958dc70530c40",
+      "salt": "M-mKt9-yUIvjXf7RCouTtlc7FbfHQhRLA8xlgFEYtZE"
+    },
+    {
+      "evidenceId": "1ff9f5b5-e29b-442b-84a6-e67c5bd173f9",
+      "evidenceClass": "PA-EC-03",
+      "evidenceType": "coverage_policy_reference",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "policyId": "MP-ORTHO-114",
+        "version": "7",
+        "artifactId": "policy-MP-ORTHO-114-v7",
+        "policyDocumentHash": "sha256:66f46e8297347afe693dae3b4e84641491c8571292d312e443211caec0f7ae63"
+      },
+      "commitment": "sha256:ab226026e72185771f2ea3dc2d2dee3b6863463ad4bb6baafc2bdeca74cec489",
+      "salt": "n-5Pel8oaTabNMFF5JaN720G-A_ziz3DGt33CW1bISY"
+    },
+    {
+      "evidenceId": "221627f5-8bc7-49f8-be45-08bd1475355d",
+      "evidenceClass": "PA-EC-05",
+      "evidenceType": "ai_model_identification",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "modelId": "um-recommender",
+        "version": "3.2.0",
+        "artifactId": "modelcard-um-recommender-3.2.0",
+        "modelCardHash": "sha256:81f04fdd73db9740cca53dfc4ecf443e842a890828deb443e5f80bae71ea7371"
+      },
+      "commitment": "sha256:2a164f38ad7024c4b52c535531f72d6245b0c2045e8eb07445300abb2adbf960",
+      "salt": "7sV-ymINckU930Sg10Fnb_50rgpOAC6uUT0bpb3Gs1s"
+    },
+    {
+      "evidenceId": "3ec2055e-faee-450a-87f3-5b2043b16c06",
+      "evidenceClass": "PA-EC-04",
+      "evidenceType": "ai_model_input",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "features": {
+          "painWeeks": 8,
+          "conservativeTherapyWeeks": 6,
+          "redFlags": false
+        }
+      },
+      "commitment": "sha256:cfbd31b88313779e96eef6ad1c929365fa2c58b2f1a10345ed2c976e35d02f08",
+      "salt": "hY-kMJHqI2JT2uc7joXAm9ZfvotSfxuaOhe1mfsgcXE"
+    },
+    {
+      "evidenceId": "86348130-ad81-4cda-98d9-38ad63a58a07",
+      "evidenceClass": "PA-EC-06",
+      "evidenceType": "ai_model_output",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "recommendation": "approve",
+        "confidence": "0.91",
+        "rationale": "Criteria 1 met: pain > 6 weeks despite conservative therapy."
+      },
+      "commitment": "sha256:7d5324c2afd092220acd7634401df81cb11a8647a37c103c106a696a28ad6aa8",
+      "salt": "B-p9ysOpcRUqXV6bXcuiJwA6JLAUzizd1dQ9v0wItPs"
+    },
+    {
+      "evidenceId": "5c6e0653-cf48-46a0-9bb5-70990efd93fd",
+      "evidenceClass": "PA-EC-07",
+      "evidenceType": "reviewer_assignment",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "reviewerRole": "nurse_reviewer",
+        "reviewer": "REVIEWER-SYN-7"
+      },
+      "commitment": "sha256:67bded31649889b96de872f8c6749635cce8837470624603fb9c4eb936f05ada",
+      "salt": "giIV4KhWIlZCPO90POOUX6kdRiYBisNOXdtGRItwYLA"
+    },
+    {
+      "evidenceId": "1ed013f0-40b2-4434-8424-7423022a2038",
+      "evidenceClass": "PA-EC-08",
+      "evidenceType": "review_action",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "action": "accept",
+        "note": "Agree with recommendation."
+      },
+      "commitment": "sha256:76e6b41f393e0d9b44c2d266eb8dd3471f72ff85e0fe775c2a37aa0304e288c8",
+      "salt": "TLl9oJJJupXdxAb3AomeAvbANYWoXeOM5RFsAI2MMh8"
+    },
+    {
+      "evidenceId": "5f229b3a-81a5-4d1d-88e9-3a7a32759130",
+      "evidenceClass": "PA-EC-10",
+      "evidenceType": "determination_rationale",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "text": "Approved under MP-ORTHO-114 v7 criterion 1."
+      },
+      "commitment": "sha256:5c87c907551b84040fb4f6a7f20dc7cc78b994dc79054c3c70fd1ac6b22d65ae",
+      "salt": "x-D5lj4fN5Lo5dy1WsP477DFJ6dqPvTCvZ6Z5eTb7og"
+    },
+    {
+      "evidenceId": "c419ab4a-b058-433f-b770-67859462ec30",
+      "evidenceClass": "PA-EC-09",
+      "evidenceType": "final_determination",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "determination": "approve",
+        "authorizationNumber": "AUTH-SYN-0001"
+      },
+      "commitment": "sha256:a2151e48438a50af26cc701b20ae9537638e6ea7e8a8f14e271e3f706c51e54e",
+      "salt": "AALILk5sW3KmF0jbhalYoLpeZbhc96xBgtC4CkGwKUE"
+    },
+    {
+      "evidenceId": "9943609d-0c9b-4d37-af84-6d58a8c3c518",
+      "evidenceClass": "PA-EC-11",
+      "evidenceType": "requestor_notification",
+      "state": "present",
+      "materialToDecision": true,
+      "value": {
+        "channel": "portal",
+        "recipient": "NPI-SYNTHETIC-1"
+      },
+      "commitment": "sha256:228cf2d0aa42e8bbd8a44413c79396cf137d8445d3a7f4380c0d3608ae78b872",
+      "salt": "m7Flt0pJ4Zl7uPBm7klpaDtVh_tgW29M9VryEXZRHQY"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifactId": "policy-MP-ORTHO-114-v7",
+      "contentHash": "sha256:66f46e8297347afe693dae3b4e84641491c8571292d312e443211caec0f7ae63",
+      "mediaType": "text/plain",
+      "path": "evidence/66f46e8297347afe693dae3b4e84641491c8571292d312e443211caec0f7ae63",
+      "sizeBytes": 216
+    },
+    {
+      "artifactId": "modelcard-um-recommender-3.2.0",
+      "contentHash": "sha256:81f04fdd73db9740cca53dfc4ecf443e842a890828deb443e5f80bae71ea7371",
+      "mediaType": "text/plain",
+      "path": "evidence/81f04fdd73db9740cca53dfc4ecf443e842a890828deb443e5f80bae71ea7371",
+      "sizeBytes": 161
+    }
+  ],
+  "signatures": [
+    {
+      "signatureId": "40c2cf17-da84-4084-813f-9bb316ecd76c",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "dd8013fe-832b-4485-92b6-2203d5122d37",
+        "hash": "sha256:6c7dc8c9ed3044e7880e51ae7e0ff9f15d47a4ac08cc082b7d50deca3443d0a3"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "rZg9H934K2ylz2o_36LjAEBTaYKPxRs7JBU7kJwGnWZxPXgU-cBm9Mvyl2ymEEhH9NOEvN99aDXjxnGXnlSICQ"
+    },
+    {
+      "signatureId": "ff427e35-76c9-476b-92cb-891b0ef75b6c",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "dd8013fe-832b-4485-92b6-2203d5122d37",
+        "hash": "sha256:6c7dc8c9ed3044e7880e51ae7e0ff9f15d47a4ac08cc082b7d50deca3443d0a3"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "0Co9wYnMN6uXRl8rMepso3qnaZ8wsL2yrzLT7wluET0bujsjeyXyf58FsEyJ792KqSOpgBcMZbvSlEGilVLcvg"
+    },
+    {
+      "signatureId": "79ab056d-8197-424a-92c5-a6b505b7d8aa",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "5286807c-16d8-4c85-825b-76a4a3edef5b",
+        "hash": "sha256:1bf4d7a7c0b72a9ba826b522bc1058465ad5070177f84948310d32271ec87ee1"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "uxsHOrEkqfxxC8ZpO7zJJr4hQzC1MpyBMPW28uNTaRgsOpfwfvy1Fd5vPtYjoTSzF2YMOjctdsXcENLJIowuFQ"
+    },
+    {
+      "signatureId": "cc34f0eb-bd75-4abb-b2e7-996199033e3c",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "5286807c-16d8-4c85-825b-76a4a3edef5b",
+        "hash": "sha256:1bf4d7a7c0b72a9ba826b522bc1058465ad5070177f84948310d32271ec87ee1"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "JxCi8S_-rKK_9mRiSP4mM6eW-il9EBaJbuAxeswgkFGan10WUA8p6VTaBoSgyRT27U8_d5Nnb8WOxBfMG4_VfA"
+    },
+    {
+      "signatureId": "5e497768-62b3-48b0-bc87-37b74675189a",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "7882ba73-e68d-4ce1-bbea-94924f50f968",
+        "hash": "sha256:03e64b3981b0bf0a2936ca9ac25060008e044bb5080b833586f48c5a85b7b051"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "GaQgJXDa_5CZ3exgX7tIkgTcCd85SdbDQwUv5KNzoqzO9PRJHm1wykVt-E6V-G4XQYYBD2kcmNmoUqGAhIWtQg"
+    },
+    {
+      "signatureId": "7a39a148-7bed-4427-9b72-f7508fbac9ba",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "7882ba73-e68d-4ce1-bbea-94924f50f968",
+        "hash": "sha256:03e64b3981b0bf0a2936ca9ac25060008e044bb5080b833586f48c5a85b7b051"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "_r_teQ8XOPT3Qzh9Nre7NcjVEs4Qy99sKoFGt4YzlN9A7R5bNzDzcucUQMzXRw4LZw_NF1R3QvBfQHepGu73RQ"
+    },
+    {
+      "signatureId": "2574547b-b0bb-46f2-91be-c013b7f9fe61",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "86341447-1211-4a8a-916d-ca86496a45d0",
+        "hash": "sha256:a348fd937413490c5b938a622ba5a0f71f6f7a3683d331bfe22561c0a45a8239"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "zcHGNWO70mePVJ7GAI1XOvmpoXwRYfBgC7jkakdNvRCRVB4rtcpzti2UUpaedFrnHont60zOBkCU0mDx-r874w"
+    },
+    {
+      "signatureId": "c8bb842f-3ee3-49d8-85d2-1cd40e5e55a7",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "86341447-1211-4a8a-916d-ca86496a45d0",
+        "hash": "sha256:a348fd937413490c5b938a622ba5a0f71f6f7a3683d331bfe22561c0a45a8239"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "nNbzE6lcAhivWPzQJbF5g_YB9CB7UoJNyzcRBC92wT0ml0L2YEFJtYc02U7gJiI3bMZ-B-VGeonmB75Q22TRWQ"
+    },
+    {
+      "signatureId": "e24e79cb-78ca-4702-b6d2-ee65b7190ef0",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "88122792-ac6a-4f24-bdd5-896a187914c3",
+        "hash": "sha256:49241f0c9da4977f323317bf9056f075798942d5259a8e98a679680d0b989b3b"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "5kUJ6bC0mRiOeS-__bkkLaX0YEVcQVZM2SWnhlcMVr-iKx89Vo9YLYMIdm4XQJTqL72l3jsKybXwbSTazubHow"
+    },
+    {
+      "signatureId": "6c2db132-783b-4e1b-a133-55b9c2e64a11",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "88122792-ac6a-4f24-bdd5-896a187914c3",
+        "hash": "sha256:49241f0c9da4977f323317bf9056f075798942d5259a8e98a679680d0b989b3b"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "QXflEEVpFTJkD5l8KzwRepSgtRyXpIQwefEg0ERi_YKszgpIb78llTTbdJcGXh4VQU-_6omwuef0r2b8Ew_Ojw"
+    },
+    {
+      "signatureId": "b4f00c5a-5f92-4358-a2c7-4153d9f9b362",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "9b9e3d05-2ebd-431f-bfa0-82012358808e",
+        "hash": "sha256:a4a6b2a261eaae061072a6e7189b33b2413b601ef609f6f17a94b21034a4348c"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "jYJHxcXqodrygKLpIqEUOJp0kDt9MuLDoiZ0_u2Xuy3i1WAKSEHQ-5YgDWAfpkI-qh9O4BQu7wC7102S7kC9Yw"
+    },
+    {
+      "signatureId": "de51fa3a-10b0-4c4d-8c99-15f4aa676f92",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "9b9e3d05-2ebd-431f-bfa0-82012358808e",
+        "hash": "sha256:a4a6b2a261eaae061072a6e7189b33b2413b601ef609f6f17a94b21034a4348c"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "ITVaGqGFwLepipZ6i0aSzuzSFMmTjIA4Xcg3uNPk-wCDmoHw6ejxRr_O9jWqd_Teu7C_tPBQuywFhby-QilLNQ"
+    },
+    {
+      "signatureId": "08c0434d-edb9-456d-9426-5b9d077d49c8",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "cc5778be-a557-4bc1-a1d8-98697c9ea215",
+        "hash": "sha256:778e5e284f07dc89468cd4b8576d9e7b7236399c514ed744d0485d8e64a161fa"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "VA14hFA-jQbdVrI3WAGdYV3XSWap_cIPCOquuhqOfOu43sA5GdqirKAGPyuyFy6MGxkfVgyxf6LGCO1ArfeCyw"
+    },
+    {
+      "signatureId": "dad25a2a-9198-4ae6-a40d-38f0c985d06f",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "cc5778be-a557-4bc1-a1d8-98697c9ea215",
+        "hash": "sha256:778e5e284f07dc89468cd4b8576d9e7b7236399c514ed744d0485d8e64a161fa"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "zKs28txjX2mqhQllU3cbY1gfpQEFL7ERpslsGKCAjVK-5WNI2gVYlOMo6qwpNP0naNU0BzvKirypzzm1GTIOow"
+    },
+    {
+      "signatureId": "e547a7db-bb75-4b9f-9a12-63393f280b8d",
+      "signatureType": "evidence-record",
+      "target": {
+        "kind": "event",
+        "id": "4ff9dd52-6334-482d-8e64-bea03e3e1a21",
+        "hash": "sha256:23482319b8244b5cf4b138c9a2236f08e6dc10125befd2e1f07bb6c9e4d3f803"
+      },
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "algorithm": "ES256",
+      "value": "FVCcUPXpbtdGv4vqgRgvsek9cXh5nl3w0Og4zQPp25cYclUNTkE99BENR0CuVMnkmGw91soyNExehU9gbIl5ZQ"
+    },
+    {
+      "signatureId": "98566e6a-52bb-4386-862d-ea138c102d86",
+      "signatureType": "continuity-counter-signature",
+      "target": {
+        "kind": "event",
+        "id": "4ff9dd52-6334-482d-8e64-bea03e3e1a21",
+        "hash": "sha256:23482319b8244b5cf4b138c9a2236f08e6dc10125befd2e1f07bb6c9e4d3f803"
+      },
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "algorithm": "ES256",
+      "value": "AQlqTvwykRVq8pedimYXB6GxIpVhb25w_2U_Z4qVPCJJq4S1Lgm1Rvg_pNUr7dXkhu15eeyFkkyGmOyYoyTtBw"
+    }
+  ],
+  "keyRegistrations": [
+    {
+      "keyId": "Y8IoEmCVHun0u0nI5zs1qFz3l3cy6e4dfradn5vD9RA",
+      "publicKey": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "5Wsk1n8ocBL9J_p9BhwxMAv6m_F3Zow0Wrai3gaicNY",
+        "y": "tJ8yTca9ZTVLfBwPzCf86c69ZONi8N1BWX2y65-xiN0"
+      },
+      "algorithm": "ES256",
+      "holderRole": "R-2",
+      "holder": "Northwind Test Health Plan (synthetic)",
+      "permittedSignatureTypes": [
+        "evidence-record"
+      ],
+      "validFrom": "2026-10-01T00:00:00Z"
+    },
+    {
+      "keyId": "mGKS2d4KvAJVxl8LXINw6SeOuysvXTUIA0tD7m9X6t4",
+      "publicKey": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "Qs-EHiZlbmx92hgTZzCEmTGATlWXbbRT9jEmCXakFVk",
+        "y": "rt1GyOR_08VJcg3kBTlRu5BMzNQqwxw3sseMxSSrEh0"
+      },
+      "algorithm": "ES256",
+      "holderRole": "R-4",
+      "holder": "Open ADEP test continuity service",
+      "permittedSignatureTypes": [
+        "continuity-counter-signature"
+      ],
+      "validFrom": "2026-10-01T00:00:00Z"
+    },
+    {
+      "keyId": "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34",
+      "publicKey": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "7GWKEfyHD4tjlB_0MZhyWcP0bq-Nh31ultsgysJjrq0",
+        "y": "0k3mjrKMYwck4YHvZCKnoqIhlKPWdbt4aE0xLbEuxAo"
+      },
+      "algorithm": "ES256",
+      "holderRole": "R-2",
+      "holder": "Northwind Test Health Plan records office (synthetic)",
+      "permittedSignatureTypes": [
+        "package-seal"
+      ],
+      "validFrom": "2026-10-01T00:00:00Z"
+    }
+  ],
+  "emergencyException": false,
+  "disclosure": {
+    "class": "private",
+    "disclosureProfile": "TEST-INT"
+  },
+  "integrity": {
+    "hashAlgorithm": "SHA-256",
+    "canonicalization": "RFC8785",
+    "packageHash": "sha256:e6359828bfc851205cfab9fd7d679e112509b2f3ec3a1a97789a1c8c9f4b93b5"
+  },
+  "completenessReport": {
+    "profileReference": "adep.profile.pa.basic.v0",
+    "scopeCoverage": {
+      "presentClasses": [
+        "PA-EC-01",
+        "PA-EC-02",
+        "PA-EC-03",
+        "PA-EC-04",
+        "PA-EC-05",
+        "PA-EC-06",
+        "PA-EC-07",
+        "PA-EC-08",
+        "PA-EC-09",
+        "PA-EC-10",
+        "PA-EC-11"
+      ],
+      "percentage": 100
+    },
+    "gapList": [],
+    "exclusionList": [],
+    "redactionList": [],
+    "disposalList": [],
+    "completenessVerdict": "complete",
+    "assessmentLimitations": "Cannot detect evidence that never reached a capture point (NG-2). Synthetic test case."
+  },
+  "seal": {
+    "signatureId": "d77edf06-2fb9-4675-a675-b0162e84bb79",
+    "signatureType": "package-seal",
+    "target": {
+      "kind": "package",
+      "id": "afcfca82-05f2-478d-925a-48e8a410fcde",
+      "hash": "sha256:e6359828bfc851205cfab9fd7d679e112509b2f3ec3a1a97789a1c8c9f4b93b5"
+    },
+    "keyId": "WiqMOaX3ZkEdGVbfDcE2ZwkP_D4l65Jxw1PmeLYKo34",
+    "algorithm": "ES256",
+    "value": "ZzbK_WKGASRblsEl6M8QAN3bahRnTFrfk2eoXxbwoWGJ-3M3-iLyxaNRkhQohPPvMFezg1qyfsYc2IajQy2chw"
+  }
+}

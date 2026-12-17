@@ -1,0 +1,26 @@
+{
+  "vector": "TV-PRV-06",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1",
+    "C-CMP-2"
+  ],
+  "minimum": "MC-6",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS"
+  },
+  "elementStates": {
+    "PA-EC-02": "disposed"
+  },
+  "unassertedProperties": [
+    "P-5"
+  ],
+  "failureCodes": [],
+  "note": "An expected class in disposed matches none of the four verdicts (WI-2 §4.3, OI-7), so neither P-5 nor the verdict is asserted. The report omits the verdict, as its schema allows."
+}

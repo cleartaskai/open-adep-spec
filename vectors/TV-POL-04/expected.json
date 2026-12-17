@@ -1,0 +1,20 @@
+{
+  "vector": "TV-POL-04",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": {
+    "C-PRV-2": "UNRESOLVED"
+  },
+  "minimum": "MC-4",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-4": "UNRESOLVED"
+  },
+  "failureCodes": [
+    "ADEP-PRV-003"
+  ],
+  "failingObject": "d1d0259f-751b-48ae-9363-9897c7735c1a"
+}

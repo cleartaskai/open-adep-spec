@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:event-header",
+  "title": "Event header (S-1)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.1. The header holds no signature fields; eventHash is SHA-256 of its RFC 8785 bytes (§4.8).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "chainId",
+    "seq",
+    "prevEventHash",
+    "eventType",
+    "sourceType",
+    "recordedBy",
+    "claimedTime",
+    "evidenceIds",
+    "commitmentRoot",
+    "hashAlgorithm"
+  ],
+  "properties": {
+    "eventId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+    },
+    "chainId": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/chainId"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prevEventHash": {
+      "oneOf": [
+        {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eventType": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "description": "A WI-5 event type, record.amendment (reserved) or chain.seal."
+    },
+    "sourceType": {
+      "type": "string",
+      "description": "May be empty in a package; an empty value is P-4 UNRESOLVED (C-PRV-1, TV-REC-03), not a schema error."
+    },
+    "recordedBy": {
+      "type": "string"
+    },
+    "claimedTime": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "timeSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource",
+      "description": "WI-6 §4.2. Required by the specification; its absence is reported as finding ADEP-ORD-002 (TV-ORD-03), so the schema does not reject it."
+    },
+    "notBeforeCheckpoint": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "commitmentRoot": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/commitmentRoot"
+    },
+    "hashAlgorithm": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/hashAlgorithm"
+    }
+  },
+  "if": {
+    "properties": {
+      "seq": {
+        "const": 0
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "prevEventHash": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "prevEventHash": {
+        "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+      }
+    }
+  }
+}

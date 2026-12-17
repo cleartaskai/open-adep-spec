@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-adep:wi6:verification-result",
+  "title": "Verification result (S-8)",
+  "description": "Normative annex to ADEP-WI6-WIRE v0 draft. AI draft for review. JSON Schema draft 2020-12. WI-6 §5.8. Property results come first (WI-1 §6.1); the status summary is derived from them (REC-022). The six verification-context fields are WI-1 §7.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resultVersion",
+    "packageId",
+    "packageHash",
+    "verifierIdentity",
+    "verificationScope",
+    "trustPolicy",
+    "independenceLevel",
+    "limitations",
+    "verifiedAt",
+    "verifiedAtSource",
+    "properties",
+    "claims",
+    "elementStates",
+    "findings",
+    "status"
+  ],
+  "properties": {
+    "resultVersion": {
+      "const": "0.3"
+    },
+    "packageId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null only when the package could not be parsed."
+    },
+    "packageHash": {
+      "oneOf": [
+        {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verifierIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "toolManifestHash": {
+          "$ref": "urn:open-adep:wi6:common#/$defs/hash"
+        }
+      }
+    },
+    "verificationScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specificationVersion",
+        "workflowProfile",
+        "milestone",
+        "claimsChecked",
+        "claimsOutOfScope"
+      ],
+      "properties": {
+        "specificationVersion": {
+          "type": "string"
+        },
+        "workflowProfile": {
+          "type": "string"
+        },
+        "disclosureProfile": {
+          "type": "string"
+        },
+        "milestone": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ]
+        },
+        "claimsChecked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimId"
+          }
+        },
+        "claimsOutOfScope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimId"
+          }
+        }
+      }
+    },
+    "trustPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trustAnchors"
+      ],
+      "properties": {
+        "trustAnchors": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:open-adep:wi6:common#/$defs/keyId"
+          }
+        },
+        "keyRegistries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptanceCriteria": {
+          "type": "string"
+        }
+      }
+    },
+    "independenceLevel": {
+      "enum": [
+        "self-verified",
+        "cross-verified",
+        "independently-verified",
+        "independently-reviewed"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verifiedAt": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timestamp"
+    },
+    "verifiedAtSource": {
+      "$ref": "urn:open-adep:wi6:common#/$defs/timeSource"
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "P-1",
+        "P-2",
+        "P-3",
+        "P-4",
+        "P-5",
+        "P-6"
+      ],
+      "properties": {
+        "P-1": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_EVALUATED"
+          ]
+        },
+        "P-2": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_EVALUATED"
+          ]
+        },
+        "P-3": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_EVALUATED"
+          ]
+        },
+        "P-4": {
+          "enum": [
+            "RESOLVED",
+            "UNRESOLVED",
+            "MISMATCH",
+            "NOT_EVALUATED"
+          ]
+        },
+        "P-5": {
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "NOT_EVALUATED"
+          ]
+        },
+        "P-6": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "time",
+            "log"
+          ],
+          "properties": {
+            "time": {
+              "enum": [
+                "ANCHORED",
+                "LATE",
+                "UNANCHORED",
+                "INCONSISTENT",
+                "NOT_EVALUATED"
+              ]
+            },
+            "log": {
+              "enum": [
+                "WITNESSED",
+                "UNWITNESSED",
+                "INCONSISTENT",
+                "NOT_EVALUATED"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claimId",
+          "result"
+        ],
+        "properties": {
+          "claimId": {
+            "$ref": "#/$defs/claimId"
+          },
+          "result": {
+            "type": "string"
+          },
+          "failureCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/failureCode"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "elementStates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId",
+          "evidenceClass",
+          "state"
+        ],
+        "properties": {
+          "evidenceId": {
+            "$ref": "urn:open-adep:wi6:common#/$defs/uuid"
+          },
+          "evidenceClass": {
+            "$ref": "urn:open-adep:wi6:common#/$defs/evidenceClass"
+          },
+          "state": {
+            "$ref": "urn:open-adep:wi2:evidence-element-state"
+          }
+        }
+      }
+    },
+    "completenessVerdict": {
+      "enum": [
+        "complete",
+        "incomplete_documented",
+        "incomplete_undocumented",
+        "indeterminate"
+      ],
+      "description": "Omitted for the unassigned case in WI-2 OI-7."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/failureCode"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "object": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "INVALID",
+        "NOT_VERIFIED",
+        "PARTIALLY_VERIFIED",
+        "VERIFIED_WITH_WARNINGS",
+        "VERIFIED"
+      ],
+      "description": "Verification Spec v0.2 §57 summary, derived from properties."
+    }
+  },
+  "$defs": {
+    "claimId": {
+      "type": "string",
+      "pattern": "^C-[A-Z]{3}-[0-9]+$"
+    },
+    "failureCode": {
+      "type": "string",
+      "pattern": "^ADEP-[A-Z]{3}-[0-9]{3}$",
+      "description": "WI-6 Annex A failure codes."
+    }
+  }
+}

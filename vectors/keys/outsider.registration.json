@@ -1,0 +1,16 @@
+{
+  "keyId": "7bBbw5u9qAAt8DZ2Yp5IXW3U51M4gq3-x3cikCiCZR0",
+  "publicKey": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "U7akQx3y7k2WhMJMMx39vUYoxk1qEbFwqNivuAfqxj8",
+    "y": "bjBl2CrPyQGU-aEa-D4AAbG8ZMC1b14zX7Y7SDNfUkk"
+  },
+  "algorithm": "ES256",
+  "holderRole": "R-2",
+  "holder": "Unlisted signer (not a trust anchor)",
+  "permittedSignatureTypes": [
+    "evidence-record"
+  ],
+  "validFrom": "2026-10-01T00:00:00Z"
+}

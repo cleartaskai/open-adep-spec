@@ -1,7 +1,7 @@
 # Open ADEP Conformance Claims and Assessment Policy Annex
 
 **Document Identifier:** ADEP-WI1-POL-v0  
-**Status:** DRAFT — attached as Annex B (W3-T09)  
+**Status:** DRAFT — attached as Annex B (W3-T09). Drafting source only: the attached Annex B in `assurance-contract-v02-draft.md` (0.2-draft.26) is authoritative, and its §B.5 generalizes the clean-room rule to every producing implementation and adds §B.5.1 and §B.5.2. Where this file differs, the attached annex governs.  
 **Date:** 2026-10-25  
 **Parent SRS:** ADEP-PHASE0-SRS-v0.1 §10.2  
 **Parent contract:** ADEP-WI1-AC-v0.2 Annex B  

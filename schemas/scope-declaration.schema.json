@@ -33,22 +33,19 @@
       }
     },
     "collectionStartTime": {
-      "description": "§2.2.4. A time value the verifier can read. A non-empty string. Not, by itself, a P-6 anchor.",
+      "description": "§2.2.4. An RFC 3339 date-time in UTC with the Z suffix (WI-6 §4.2, WD-02). Not, by itself, a P-6 anchor.",
       "type": "string",
-      "minLength": 1
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
     },
     "collectionEndTime": {
-      "description": "§2.2.5. The marker open when the case is ongoing. Otherwise a non-empty string. The element is required on every declaration in this draft.",
+      "description": "§2.2.5. The marker open when the case is ongoing. Otherwise an RFC 3339 date-time in UTC with the Z suffix (WI-6 §4.2, WD-02). The element is required on every declaration in this draft.",
       "oneOf": [
         {
           "const": "open"
         },
         {
           "type": "string",
-          "minLength": 1,
-          "not": {
-            "const": "open"
-          }
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
         }
       ]
     },

@@ -1,0 +1,28 @@
+{
+  "vector": "TV-ORD-03",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-TMP-1"
+  ],
+  "minimum": "MC-7",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS",
+    "P-4": "RESOLVED",
+    "P-5": "COMPLETE",
+    "P-6": {
+      "time": "NOT_EVALUATED",
+      "log": "NOT_EVALUATED"
+    }
+  },
+  "failureCodes": [
+    "ADEP-ORD-002"
+  ],
+  "failingObject": "211dee28-052f-44ca-966d-4abebfb4550e",
+  "note": "A finding at M2 (WI-4 SEC-TEMP-1). Both P-6 aspects stay NOT_EVALUATED."
+}

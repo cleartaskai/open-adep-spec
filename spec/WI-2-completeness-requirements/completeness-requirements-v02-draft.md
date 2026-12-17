@@ -35,6 +35,7 @@ This is the first draft final of the completeness requirements. It contains the 
 | 0.2-draft.16 | 2026-10-25 | LEAD | W3-T02. Final read. The fragments are cited. The profile vocabulary in §2.3 points at the PA profile draft. Open items OI-1 through OI-10 stay open. |
 | 0.2-draft.17 | 2026-10-25 | LEAD | W3-T04 cross-reference. Profile versioning points at the PA profile draft §7. The seven declaration elements stay as written. |
 | 0.2-draft.18 | 2026-10-25 | LEAD | W3-T05 cross-reference. The class-list schema is the PA profile fragment. The declaration schema still accepts any profile's identifiers. |
+| 0.2-draft.19 | 2026-12-17 | v0.3 | OI-6 encoding half closed: times are RFC 3339 UTC with `Z` (WI-6 §4.2), enforced by the declaration schema. Terminology note in §3: "element ID" is the wire-format field `evidenceId`. |
 
 ---
 
@@ -165,6 +166,8 @@ A declaration that fails one of these checks is not complete. The assessment ver
 ## 3. Evidence element states
 
 Normative. This is SRS §6.4. Every evidence element the scope declaration references has exactly one of these states.
+
+Terminology note (v0.3). This document's "element ID" is the field `evidenceId` in the wire format (WI-6 §5.2), which keeps Evidence Package Schema 0.2's name (REC-012).
 
 ### 3.1 Rules
 
@@ -631,7 +634,7 @@ SRS §6.2 describes those three classes as missing. This scenario uses `expected
 | OI-3 | An empty expected-class list meets the letter of `complete`, and the scope-coverage percentage is not defined for it. Whether that verdict is permitted is not decided. | Review of §4.2 and §4.3 |
 | OI-4 | Collection end time is present on every declaration in this draft, with the value `open` for an ongoing case. The SRS level is `REQUIRED if case is closed`, which also allows omission while a case is ongoing. | Review of §2.2.5 |
 | OI-5 | Scope version changes when the declaration is amended. The ordering of version identifiers and the amendment procedure are not in SRS §6.3. §3.3.6 allows a later scope version to name an `arrived_late` element and does not define that procedure. | Later completeness work |
-| OI-6 | The three JSON Schema fragments are in `schemas/`. The dialect is draft 2020-12. A time value is a non-empty string, and no calendar format is named. The verdict property may be omitted for the unassigned case in OI-7. That omission is not a fifth verdict. | Review of the fragments against §2, §3, and §4 |
+| OI-6 | The three JSON Schema fragments are in `schemas/`. The dialect is draft 2020-12. A time value is a non-empty string, and no calendar format is named. The verdict property may be omitted for the unassigned case in OI-7. That omission is not a fifth verdict. | Encoding half closed in v0.3 (2026-12-15): time values are RFC 3339 date-times in UTC with the `Z` suffix (WI-6 §4.2, WD-02), and the fragments now carry that pattern. The review of the fragments against §2, §3, and §4 stays open. |
 | OI-7 | C-CMP-1 counts only `present` and `redacted` toward `COMPLETE`. C-CMP-2 says `excluded` alone is not `INCOMPLETE` and does not list `disposed` as a gap. An expected class in either state matches none of the four verdicts in §4.3. No fifth verdict is added. | Review of the claims against §3 and §4 |
 | OI-8 | A CI-4 reconciliation is stated with the completeness report and is not one of the eight fields in §4.2. SRS §6.5 does not name a field for a coverage discrepancy. | Review of §4.2 and §5.3 |
 | OI-9 | Scope-complete with documented gaps requires a reason on every gap. The verdict `incomplete_documented` does not. A gap with no recorded reason keeps that verdict and receives no claim level. `incomplete_undocumented` is a verdict and a §7.2 row, and it is not one of the four levels. An expected class in `excluded` or `disposed` is OI-7 and also receives no level. No fifth level is added. | Review of §6 against §4.3 |

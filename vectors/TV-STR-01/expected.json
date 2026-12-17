@@ -1,0 +1,19 @@
+{
+  "vector": "TV-STR-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1"
+  ],
+  "minimum": "MC-2",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "FAIL"
+  },
+  "failureCodes": [
+    "ADEP-STR-002"
+  ],
+  "note": "Schema validation fails; the verifier still produces a result with a finding."
+}

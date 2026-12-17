@@ -1,0 +1,21 @@
+{
+  "vector": "TV-INT-03",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1"
+  ],
+  "minimum": "MC-4",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "FAIL"
+  },
+  "failureCodes": [
+    "ADEP-INT-004",
+    "ADEP-INT-002"
+  ],
+  "failingObject": "2ec6f220-ca40-4be6-aa84-f4ef23cb1036",
+  "note": "Each copied signature verifies over the copied header, so P-2 for that event is not the failure; the chain binding is."
+}

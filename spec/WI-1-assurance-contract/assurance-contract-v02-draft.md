@@ -42,6 +42,7 @@ This is the assembled assurance-contract draft. It contains the evidence-propert
 | 0.2-draft.23 | 2026-10-25 | LEAD | W3-T07 cross-reference. The M2 annex is drafted and not attached. No claim is added. |
 | 0.2-draft.24 | 2026-10-25 | LEAD | W3-T08 cross-reference. The claims-policy annex is drafted and not attached. No claim is added. |
 | 0.2-draft.25 | 2026-10-25 | LEAD | W3-T09. Annex A and Annex B are part of this document. Table of contents added. No claim is added. Sections §2 through §8 are unchanged apart from the two annex pointers in §6 and §6.9. |
+| 0.2-draft.26 | 2026-12-16 | v0.3 | Vector definitions now live in `vectors/CATALOG.md` (REC-003); catalog follow-ons on C-INT-2, C-TRS-2, C-AUT-3 and C-PRV-1 marked done. Annex B §B.5 generalized to every producing implementation, with verifier-independence rules VI-1 to VI-8 (§B.5.1, §B.5.2). No claim is added. |
 
 ---
 
@@ -70,6 +71,8 @@ This is the assembled assurance-contract draft. It contains the evidence-propert
 - [B.3 Permissible conformance claims](#b3-permissible-conformance-claims)
 - [B.4 Path to independent assessment](#b4-path-to-independent-assessment)
 - [B.5 Clean-room reference verifier](#b5-clean-room-reference-verifier)
+  - [B.5.1 Verifier independence rules](#b51-verifier-independence-rules)
+  - [B.5.2 Project policy](#b52-project-policy)
 - [B.6 Open items](#b6-open-items)
 - [B.7 References](#b7-references)
 
@@ -259,7 +262,7 @@ Every claim has these seven fields.
 | Property | Exactly one of P-1 through P-6. |
 | Assertion | The testable statement. It names what passes. It does not name a vendor or a product. |
 | Preconditions | What must be true before the claim can be evaluated. If a precondition is absent, the result is `NOT_EVALUATED`, not `FAIL`. |
-| Test method | The procedure and the published vector identifiers that demonstrate it. Vector definitions live in the threat-model catalog (REC-003). |
+| Test method | The procedure and the published vector identifiers that demonstrate it. Vector definitions live in `vectors/CATALOG.md` (REC-003; moved from the threat model in v0.3). |
 | Failure semantics | What a `FAIL` means, and what it does not mean. |
 | Milestone | The first milestone (M1, M2, M3, …) that requires the claim. |
 
@@ -291,7 +294,7 @@ Carried from v0.1 C-INT-1. The assertion adds structural validation, which P-1 r
 | Property | P-1 Integrity |
 | Assertion | If protected bytes are changed and only one of the signatures that covered the previous bytes is replaced, each signature that was not replaced fails verification over the new bytes. |
 | Preconditions | More than one signature covered the previous bytes, and at least one of those signatures is still present unchanged. Before M2, where a single signature is all the milestone requires, this claim is `NOT_EVALUATED`. |
-| Test method | Apply TV-INT-02: modify the event and re-sign with only one of the keys. Verify the signature that was not replaced. The expected property result for this claim is P-1 `FAIL`. The catalog row currently says `AUTHENTICITY FAIL`, which is the v0.1 dimension name for that vector. Under REC-022 the unchanged signature's coverage failure is a P-1 result. Aligning the catalog label is a follow-on edit to the vector catalog, not a second claim. |
+| Test method | Apply TV-INT-02: modify the event and re-sign with only one of the keys. Verify the signature that was not replaced. The expected property result for this claim is P-1 `FAIL`. The catalog row currently says `AUTHENTICITY FAIL`, which is the v0.1 dimension name for that vector. Under REC-022 the unchanged signature's coverage failure is a P-1 result. Aligning the catalog label is a follow-on edit to the vector catalog, not a second claim. Done in `vectors/CATALOG.md` (v0.3). |
 | Failure semantics | `FAIL` means a signature that this claim treats as still covering the bytes does not verify. It does not mean the replaced signature is unauthorized, and it does not mean the two signers are or are not independent parties. Whether the stated trust policy required both signatures is C-TRS-2. |
 | Milestone | M2 |
 
@@ -337,7 +340,7 @@ P-3 results are `PASS`, `FAIL`, or `NOT_EVALUATED`. Trust model v0.2 §4, row C-
 | Property | P-3 Signer trust |
 | Assertion | The key named by the signature is accepted under the stated trust policy: it is in the stated trust anchors, it is valid at the time the policy uses, and it is authorized for the signature type's role. |
 | Preconditions | The trust policy is stated, including its anchors and the role the signature type requires. The signature names a key identifier. If the policy is not stated, this claim is `NOT_EVALUATED`. |
-| Test method | Evaluate the stated policy against that key identifier. A signature that binds under C-AUT-1 and whose key is outside the stated anchors is P-3 `FAIL`. The vector catalog has no row whose construction is that case. Adding one is a catalog follow-on, not a second claim. |
+| Test method | Evaluate the stated policy against that key identifier. A signature that binds under C-AUT-1 and whose key is outside the stated anchors is P-3 `FAIL`. The vector catalog has no row whose construction is that case. Adding one is a catalog follow-on, not a second claim. Added in v0.3 as TV-TRS-01. |
 | Failure semantics | `FAIL` means the stated policy does not accept this key. It does not mean the payload fails to bind (P-2). It does not mean the signer and the trust-anchor publisher are different parties. That separation is trust model v0.2 §4, row C-TRS-1. v0.1 C-AUT-1 put registration inside authenticity. Registration is this claim. |
 | Milestone | M1 |
 
@@ -349,7 +352,7 @@ P-3 results are `PASS`, `FAIL`, or `NOT_EVALUATED`. Trust model v0.2 §4, row C-
 | Property | P-3 Signer trust |
 | Assertion | A signature made after the recorded revocation of its key is rejected. |
 | Preconditions | A revocation record for that key is available to the verifier, and the record states the revocation time. If no revocation record is in scope, this claim is `NOT_EVALUATED`. Before M3 this claim is `NOT_EVALUATED`. |
-| Test method | TV-SIG-02 signs an event after a logged revocation and expects rejection. The property result is P-3 `FAIL`. The catalog row says `AUTHENTICITY FAIL`. That label is the v0.1 dimension name. Aligning it is a catalog follow-on. |
+| Test method | TV-SIG-02 signs an event after a logged revocation and expects rejection. The property result is P-3 `FAIL`. The catalog row says `AUTHENTICITY FAIL`. That label is the v0.1 dimension name. Aligning it is a catalog follow-on. Done in `vectors/CATALOG.md` (v0.3). |
 | Failure semantics | `FAIL` means the signature's time is after the recorded revocation. It does not mean the payload was altered (P-1). It does not state the effect on evidence signed before revocation. That effect is SEC-CRYPTO-2 in the security baseline. |
 | Milestone | M3 |
 
@@ -367,7 +370,7 @@ P-4 results are `RESOLVED`, `UNRESOLVED`, `MISMATCH`, or `NOT_EVALUATED`. Trust 
 | Property | P-4 Provenance |
 | Assertion | Each event in scope identifies its source type and the declared actor or component. |
 | Preconditions | The event is available to the verifier. A missing source type or a missing declared actor is not a missing precondition. It is an `UNRESOLVED` result. |
-| Test method | Read the source-type field and the declared actor or component. TV-REC-01 carries an AI-rationale event that names the recording component. A declaration that names both is `RESOLVED`. The catalog has no vector whose only defect is a blank source type. |
+| Test method | Read the source-type field and the declared actor or component. TV-REC-01 carries an AI-rationale event that names the recording component. A declaration that names both is `RESOLVED`. The catalog has no vector whose only defect is a blank source type. Added in v0.3 as TV-REC-03. |
 | Failure semantics | `UNRESOLVED` means the source type or the declared actor is absent. `RESOLVED` does not mean the named actor is the party that holds a signing key (P-2, P-3), and it does not mean the declaration was checked by a party other than the producer. That independence is trust model v0.2 §4, row C-PRV-1. |
 | Milestone | M1 |
 
@@ -596,7 +599,7 @@ Rows OI-1 through OI-6 point at text that is already in this draft. OI-7 and OI-
 - Annex B, conformance claims and assessment policy, in this document. Drafting source: `conformance-claims-policy-annex.md`
 - Assurance contract v0.1 §2, §3, §4, §6, §7, and §8
 - Verification specification §53
-- Threat model v0.1.2 §10 (vector catalog)
+- Vector catalog: `vectors/CATALOG.md` in this repository, from v0.3. It replaces threat model v0.1.2 §10 as the catalog's home (REC-003; decided 2026-12-15)
 - W1-T09 annotation, dispositions for v0.1 §3.1–§3.8 and §6
 - Reconciliation register REC-001, REC-003, REC-005, REC-020, REC-022, REC-023, REC-024, REC-025, REC-027
 - Trust model v0.2 draft §2 (roles), §4 (rows C-AUT-2, C-INT-4, C-PRV-1, C-TRS-1), and §5 (signature scopes)
@@ -744,7 +747,7 @@ Normative for the four subsections below. This is SRS §10.2.
 1. The seven concepts in §B.2 stay distinct.
 2. After a published test suite is passed, the permitted conformance claim is the sentence in §B.3. The five statements in §B.3.2 are not permitted on that basis alone.
 3. §B.4 states the four assessment questions. It does not name assessors, a validity-period length, or a publication venue.
-4. §B.5 states the four clean-room requirements. It does not build the verifier, and it does not add C-VER-1 as a claim. C-VER-1 remains open item OI-7.
+4. §B.5 states the four clean-room requirements and, in §B.5.1, the rules that keep the verifier independent. It does not build the verifier, and it does not add C-VER-1 as a claim. C-VER-1 remains open item OI-7.
 5. MC-9 in Annex A §A.3.9 remains the agreement baseline named in §B.5.
 6. This annex is part of this document.
 
@@ -800,16 +803,42 @@ The assessment policy defines the four items below. This is SRS §10.2.3. Each i
 
 ### B.5 Clean-room reference verifier
 
-A clean-room reference verifier is developed independently of DecisionTrace. This is SRS §10.2.4. This annex states the requirement. It does not produce the verifier.
+A clean-room reference verifier is developed independently of every producing implementation. This is SRS §10.2.4, which names DecisionTrace; this annex extends it to every implementation that produces evidence packages and to any library such implementations share. In this ecosystem that is DecisionTrace, Northwind and adep-core. This annex states the requirement. It does not produce the verifier.
 
 The verifier:
 
-1. Is implemented from the published specification, without reference to DecisionTrace source code.
+1. Is implemented from the published specification, without reference to the source code of any producing implementation or shared producer library.
 2. Is open-source, or at minimum source-available.
 3. Verifies all M2 conformance capabilities. Those capabilities are Annex A §A.3, which restates SRS §10.1.2.
 4. Serves as the agreement baseline for MC-9. The capability row is Annex A §A.3.9. The minimum there is two test cases, run by the implementation and by this verifier, compared for agreement.
 
 Verifier agreement was v0.1 C-VER-1. That identifier remains open item OI-7. This section does not give it a claim row.
+
+#### B.5.1 Verifier independence rules
+
+Normative. A verifier whose results claim the level Independently verified or Independently reviewed (§7.3) meets these rules.
+
+| ID | Rule |
+|----|------|
+| VI-1 | The verifier is independent of every producing implementation and of every library shared by producing implementations. Requirement 1 of §B.5 applies to each of them. |
+| VI-3 | The verifier SHOULD be written in a programming language that no producing implementation uses, and SHOULD use its own JSON parser and RFC 8785 implementation, different from those of every producing implementation and of the vector generator. Cryptographic primitive libraries (P-256, SHA-256) MAY be shared. |
+| VI-6 | A question about the meaning of the specification is answered by a published change to the specification text. An answer given privately between an implementation team and a verifier team is not implemented by either. |
+| VI-7 | A disagreement between a producing implementation and the verifier, or between either and a test vector, is classified as `spec-defect`, `impl-defect` or `vector-defect` and corrected at its source. Neither side corrects it by copying the other. |
+| VI-8 | A check performed by a producing implementation on its own output is reported with the level Self-verified or Cross-verified. Such a result does not support MC-9 or a conformance claim under §B.3. |
+
+The verification result states its independence level in `independenceLevel` (WI-6 §5.8) and names the verifier's tool manifest (WI-6 §5.10), so that a reader can check these rules.
+
+#### B.5.2 Project policy
+
+Informative. The Open ADEP project also applies three rules to its own clean-room verifier. They govern people and process rather than the specification, so they are policy rather than normative text. The verifier declares them in its tool manifest.
+
+| ID | Policy |
+|----|--------|
+| VI-2 | No source file, build artifact or test fixture from a producing implementation is imported, vendored, copied or read by the verifier. Its dependency list is compared with each producer's at every release. |
+| VI-4 | Nobody contributes code to a producing implementation and to the verifier in the same release cycle. The vector author, the adep-core maintainer and the verifier builder are different people. |
+| VI-5 | AI assistants used to write the verifier work from the published specification and test vectors only, in sessions that never contain producer code. |
+
+The project's clean-room verifier is written in Rust. The producing implementations at the time of writing use Java and Python.
 
 ### B.6 Open items
 

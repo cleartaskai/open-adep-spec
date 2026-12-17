@@ -1,0 +1,20 @@
+{
+  "vector": "TV-CAN-02",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1"
+  ],
+  "minimum": "MC-2",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "FAIL"
+  },
+  "failureCodes": [
+    "ADEP-STR-003"
+  ],
+  "failingObject": "ddf164cd-6aca-439f-8a46-db9a7e7f26e2",
+  "note": "The verifier must reject the value rather than round it. A verifier that rounds to 2^53 would compute a different commitment."
+}

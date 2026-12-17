@@ -1,0 +1,24 @@
+{
+  "vector": "TV-OMI-02",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": {
+    "C-CMP-1": "INCOMPLETE"
+  },
+  "minimum": "MC-6",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-5": "INCOMPLETE"
+  },
+  "elementStates": {
+    "PA-EC-11": "expected_not_captured"
+  },
+  "failureCodes": [
+    "ADEP-CMP-001",
+    "ADEP-CMP-002"
+  ],
+  "note": "The remaining chain is intact, so P-1 is PASS. P-5 is INCOMPLETE because PA-EC-11 is absent and the chain is not sealed."
+}

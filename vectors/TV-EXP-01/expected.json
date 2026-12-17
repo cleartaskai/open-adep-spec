@@ -1,0 +1,29 @@
+{
+  "vector": "TV-EXP-01",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1",
+    "C-AUT-1"
+  ],
+  "minimum": "MC-10",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-2": "PASS",
+    "P-3": "PASS",
+    "P-4": "RESOLVED",
+    "P-5": "COMPLETE",
+    "P-6": {
+      "time": "NOT_EVALUATED",
+      "log": "NOT_EVALUATED"
+    }
+  },
+  "completenessVerdict": "complete",
+  "failureCodes": [],
+  "sameResultForAllInputs": true,
+  "packageHash": "sha256:13424f6a6e08c172d3f134abb3fa26ccb1f9a59dc7ec61623ad15851e0f08243",
+  "note": "Both containers must give identical property results and the same recomputed package hash."
+}

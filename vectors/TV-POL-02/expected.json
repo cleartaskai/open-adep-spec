@@ -1,0 +1,20 @@
+{
+  "vector": "TV-POL-02",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": {
+    "C-PRV-2": "MISMATCH"
+  },
+  "minimum": "MC-4",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS",
+    "P-4": "MISMATCH"
+  },
+  "failureCodes": [
+    "ADEP-PRV-001"
+  ],
+  "failingObject": "cf298fa0-fcaf-4891-ade1-e0bf251a4032"
+}

@@ -1,0 +1,29 @@
+{
+  "vector": "TV-CAN-03",
+  "catalog": "vectors/CATALOG.md",
+  "generator": "0.3.0-rc.1",
+  "milestone": "M2",
+  "claims": [
+    "C-INT-1"
+  ],
+  "minimum": "MC-2",
+  "trustAnchors": "input/trust-anchors.json",
+  "otherProperties": "Every property not listed here must still be reported and must not be FAIL, MISMATCH, INCOMPLETE or INCONSISTENT (CATALOG.md §1).",
+  "properties": {
+    "P-1": "PASS"
+  },
+  "failureCodes": [],
+  "commitments": {
+    "NFC": {
+      "evidenceId": "de512166-ce3a-4fa4-a466-f0102953e883",
+      "commitment": "sha256:a2b08b7f7d5bb0b90ceb317abe76f64a419a6bc722eabc6b283623854ae06c6a",
+      "committedBytesSha256": "sha256:db8fd3c8128993d55f2d05ed6a746c00caf822ea90231b5fd5c6f863728aeaf4"
+    },
+    "NFD": {
+      "evidenceId": "eb9764d8-dd48-4f15-bb1f-3a9f10e33135",
+      "commitment": "sha256:28b677332051e53d7a7cd0050cf0683c6a7922e1bef08801bb8bd66583bb228c",
+      "committedBytesSha256": "sha256:e5b941e50a9ade74eabe3269f11211bfe6c234c72fa6e14ae2e013ec73accc81"
+    }
+  },
+  "note": "Both packages PASS. The two commitments must differ, and each must equal the value given here."
+}
