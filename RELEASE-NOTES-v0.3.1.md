@@ -4,7 +4,7 @@
 
 ## Summary
 
-v0.3.1 is a packaging fix. Its specification, schemas and test vectors are **identical** to v0.3.0, the independently reviewed release described in [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md). Use v0.3.1, and pin it, in any implementation.
+v0.3.1 is a packaging and reproducibility fix. Its specification and schemas are **identical** to v0.3.0, the independently reviewed release described in [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md). Every test vector gives the same expected results; two test containers were re-encoded (see below). Use v0.3.1, and pin it, in any implementation.
 
 ## Why there is a v0.3.1
 
@@ -26,7 +26,8 @@ None of this affects the normative content. Published tags are never moved, so t
 | Archived receipt | The v0.2.0-phase0 manifest and its Bitcoin-anchored receipt are kept in `releases/v0.2.0-phase0/` |
 | Stray files | Removed; `*.patch` added to `.gitignore` |
 | Release tooling | `tools/release/prepare_release.py` gains a `--verify` gate that must pass before pushing or tagging, and refuses to run with untracked or unexpected files present (files ignored by `.gitignore` are allowed) |
-| Vector generator | Writes its text files as UTF-8 with LF line endings on every platform. On Windows, v0.3.0's generator wrote CRLF and the local code page, so regenerating there did not reproduce the committed bytes. The committed vectors themselves are unchanged |
+| Vector generator | Writes its text files as UTF-8 with LF line endings on every platform. On Windows, v0.3.0's generator wrote CRLF and the local code page, so regenerating there did not reproduce the committed bytes. It also compresses with its own deterministic DEFLATE encoder: v0.3.0 used the platform's zlib, whose compressed output differs between builds |
+| Test vectors | `vectors/TV-EXP-01/input/reimported.adep.zip` and `vectors/TV-EXP-02/input/reimported.adep.zip`, the only DEFLATE-compressed containers, were re-encoded by the new encoder. They decode to exactly the same entries: names, order, dates, CRCs, sizes and contents. Expected results and package hashes are unchanged. Every other vector file is byte-identical to v0.3.0 |
 | Zenodo metadata | Version 0.3.1 |
 
 ## Verifying the release

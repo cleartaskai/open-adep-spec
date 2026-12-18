@@ -330,6 +330,81 @@ def package_json_bytes(pkg):
     return (json.dumps(pkg, indent=2, ensure_ascii=False) + "\n").encode()
 
 
+def _deflate_fixed(data):
+    """Deterministic raw DEFLATE (RFC 1951): one final fixed-Huffman block, greedy LZ77.
+
+    zlib's output differs between builds (zlib, zlib-ng, Windows vs Linux Python), so the
+    vectors never use it to compress: this pure-Python encoder gives identical bytes everywhere.
+    Any conforming inflater decodes it."""
+    out, acc, nbits = bytearray(), 0, 0
+
+    def put(value, n):                       # LSB-first bit packing
+        nonlocal acc, nbits
+        acc |= value << nbits
+        nbits += n
+        while nbits >= 8:
+            out.append(acc & 0xFF); acc >>= 8; nbits -= 8
+
+    def huff(code, n):                       # Huffman codes go MSB-first
+        put(int(format(code, f"0{n}b")[::-1], 2), n)
+
+    def lit(sym):
+        if sym < 144: huff(0x30 + sym, 8)
+        elif sym < 256: huff(0x190 + sym - 144, 9)
+        elif sym < 280: huff(sym - 256, 7)
+        else: huff(0xC0 + sym - 280, 8)
+
+    lbase = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
+    lext = [0] * 8 + [1] * 4 + [2] * 4 + [3] * 4 + [4] * 4 + [5] * 4 + [0]
+    dbase = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073,
+             4097, 6145, 8193, 12289, 16385, 24577]
+    dext = [0, 0, 0, 0] + [i // 2 for i in range(2, 28)]
+
+    put(1, 1); put(1, 2)                     # BFINAL=1, BTYPE=01 (fixed Huffman)
+    heads, i, n = {}, 0, len(data)
+    while i < n:
+        best_len, best_dist = 0, 0
+        if i + 3 <= n:
+            for j in reversed(heads.get(data[i:i + 3], [])):     # nearest candidate first
+                if i - j > 32768:
+                    break
+                k = 3
+                while k < 258 and i + k < n and data[j + k] == data[i + k]:
+                    k += 1
+                if k > best_len:
+                    best_len, best_dist = k, i - j
+                    if k == 258:
+                        break
+        step = best_len if best_len >= 3 else 1
+        for p in range(i, min(i + step, n - 2)):
+            heads.setdefault(data[p:p + 3], []).append(p)
+        if best_len >= 3:
+            c = max(x for x in range(29) if lbase[x] <= best_len)
+            lit(257 + c); put(best_len - lbase[c], lext[c])
+            d = max(x for x in range(30) if dbase[x] <= best_dist)
+            huff(d, 5); put(best_dist - dbase[d], dext[d])
+        else:
+            lit(data[i])
+        i += step
+    lit(256)                                 # end of block
+    if nbits:
+        out.append(acc & 0xFF)
+    return bytes(out)
+
+
+class _FixedDeflateCompressor:
+    """Stands in for zlib's compressobj inside zipfile: buffers the entry, emits _deflate_fixed()."""
+    def __init__(self):
+        self.buf = bytearray()
+
+    def compress(self, data):
+        self.buf += data
+        return b""
+
+    def flush(self):
+        return _deflate_fixed(bytes(self.buf))
+
+
 def write_container(path, pkg, files, package_json=None, extra_files=None, compression=zipfile.ZIP_STORED,
                     reverse=False, date=(1980, 1, 1, 0, 0, 0)):
     """WI-6 §7. Deterministic ZIP: fixed dates, sorted names (stored entries unless told otherwise)."""
@@ -345,13 +420,22 @@ def write_container(path, pkg, files, package_json=None, extra_files=None, compr
             entries["evidence/" + hx] = files[hx]
     entries.update(extra_files or {})
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", compression) as z:
-        for name in sorted(entries, reverse=reverse):
-            zi = zipfile.ZipInfo(name, date_time=date)
-            zi.external_attr = 0o644 << 16
-            zi.create_system = 3
-            zi.compress_type = compression
-            z.writestr(zi, entries[name])
+    original = zipfile._get_compressor
+    if compression == zipfile.ZIP_DEFLATED:   # never let the platform's zlib choose the bytes
+        zipfile._get_compressor = lambda *a, **k: _FixedDeflateCompressor()
+    try:
+        with zipfile.ZipFile(buf, "w", compression) as z:
+            for name in sorted(entries, reverse=reverse):
+                zi = zipfile.ZipInfo(name, date_time=date)
+                zi.external_attr = 0o644 << 16
+                zi.create_system = 3
+                zi.compress_type = compression
+                z.writestr(zi, entries[name])
+    finally:
+        zipfile._get_compressor = original
+    with zipfile.ZipFile(io.BytesIO(buf.getvalue())) as z:   # the container must decode to exactly what went in
+        if sorted(z.namelist()) != sorted(entries) or any(z.read(k) != v for k, v in entries.items()):
+            sys.exit(f"container check failed for {path}")
     with open(path, "wb") as f:
         f.write(buf.getvalue())
 

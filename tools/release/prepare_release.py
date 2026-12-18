@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Open ADEP release preparation, v0.3.1.
 
-v0.3.1 has exactly the same specification, schemas and vectors as v0.3.0. It exists
-because the v0.3.0 tag was cut before this script ran, so v0.3.0 carries
-release-candidate status text and the old v0.2.0-phase0 manifest. v0.3.1 also fixes
-the vector generator so that it produces identical bytes on Windows.
+v0.3.1 has the same specification and schemas as v0.3.0. It exists because the
+v0.3.0 tag was cut before this script ran, so v0.3.0 carries release-candidate status
+text and the old v0.2.0-phase0 manifest. v0.3.1 also makes the vector generator produce
+identical bytes on every platform (UTF-8/LF text; its own DEFLATE encoder instead of the
+platform's zlib). That re-encodes the two DEFLATE containers listed in VECTOR_REENCODED;
+they decode to exactly the same entries, and no expected result changes.
 
 Run from the repository root, on an up-to-date `main`, in this order:
 
@@ -21,7 +23,7 @@ Optional: opentimestamps-client (provides the `ots` command) to stamp the manife
 import argparse, datetime, hashlib, json, os, shutil, subprocess, sys, tempfile
 
 RELEASE = "v0.3.1"
-SUPERSEDES = "v0.3.0"                 # tagged with incomplete packaging; same content
+SUPERSEDES = "v0.3.0"                 # tagged with incomplete packaging; same normative content
 PREVIOUS_MANIFEST = "v0.2.0-phase0"   # the manifest currently in the tree
 PROJECT = "Open ADEP"
 EXCLUDE_PREFIXES = ("releases/",)
@@ -29,6 +31,7 @@ EXCLUDE_FILES = {"RELEASE_MANIFEST.json", "RELEASE_MANIFEST.json.ots"}
 ROOT_ALLOWED = {".gitattributes", ".gitignore", ".zenodo.json", "CHANGELOG.md", "LICENSE.txt", "README.md",
                 "RELEASE-NOTES-v0.3.0.md", "RELEASE-NOTES-v0.3.1.md", "RELEASE_MANIFEST.json",
                 "RELEASE_MANIFEST.json.ots", "releases", "schemas", "spec", "tools", "vectors"}
+VECTOR_REENCODED = {"vectors/TV-EXP-01/input/reimported.adep.zip", "vectors/TV-EXP-02/input/reimported.adep.zip"}
 RC_STATUS = "| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |"
 
 
@@ -56,7 +59,7 @@ def long_date(iso):
 def status_edits(date):
     """Exact replacements from release-candidate wording to released wording. Each must match exactly once."""
     ld = long_date(date)
-    released = f"| Status | Normative. Released in Open ADEP {RELEASE} on {date} (same content as {SUPERSEDES}) |"
+    released = f"| Status | Normative. Released in Open ADEP {RELEASE} on {date} (same normative content as {SUPERSEDES}) |"
     return {
         "spec/WI-6-wire-format/wire-format-v0-draft.md": [
             ("| Document | ADEP-WI6-WIRE-v0.3.0-rc.2 |", f"| Document | ADEP-WI6-WIRE-{RELEASE} |"),
@@ -73,8 +76,8 @@ def status_edits(date):
         "README.md": [
             ("**Status: v0.3.0 release candidate 2** (branch `v0.3/wire-format-and-vector-catalog`). Independent review completed "
              "with no major issues; target tag January 15, 2027. The latest tagged release is `v0.2.0-phase0`.",
-             f"**Status: {RELEASE}, released {ld}.** Independently reviewed. {RELEASE} has the same content as `{SUPERSEDES}` "
-             f"and corrects its release packaging; use `{RELEASE}`. The release before v0.3 is `v0.2.0-phase0`."),
+             f"**Status: {RELEASE}, released {ld}.** Independently reviewed. {RELEASE} has the same specification and schemas "
+             f"as `{SUPERSEDES}` and corrects its release packaging; use `{RELEASE}`. The release before v0.3 is `v0.2.0-phase0`."),
             ("The manifest in this branch still describes `v0.2.0-phase0`; it is regenerated, with the vectors and tools added, "
              "when `v0.3.0` is tagged.",
              "From v0.3.1 it also covers the test vectors and tools. Earlier manifests and their receipts are kept in `releases/`."),
@@ -83,7 +86,7 @@ def status_edits(date):
             ("**Status:** release candidate (`v0.3.0-rc.2`, December 17, 2026). Independent review completed with no major issues; "
              "target tag January 15, 2027.",
              f"**Status:** content released {ld}. The `{SUPERSEDES}` tag carries this content but incomplete release packaging; "
-             f"use `{RELEASE}`, which is identical in content and correctly packaged (see `RELEASE-NOTES-v0.3.1.md`)."),
+             f"use `{RELEASE}`, which has the same specification and schemas and is correctly packaged (see `RELEASE-NOTES-v0.3.1.md`)."),
             ("## Before the tag\n",
              f"## Release integrity\n\nSee `RELEASE-NOTES-v0.3.1.md`. The `{RELEASE}` manifest lists every released file and is "
              "anchored with OpenTimestamps.\n\n## Release checklist (completed)\n"),
@@ -95,10 +98,13 @@ def status_edits(date):
         ],
         "CHANGELOG.md": [
             ("## [0.3.0] — unreleased (release candidate 0.3.0-rc.2, 2026-12-17)",
-             f"## [0.3.1] — {date}\n\nPackaging fix. Specification, schemas and vectors are identical to 0.3.0.\n\n"
+             f"## [0.3.1] — {date}\n\nPackaging and reproducibility fix. Specification and schemas are identical to 0.3.0.\n\n"
              "### Fixed\n- Status text switched from \"release candidate\" to \"released\".\n"
              "- The vector generator writes UTF-8 with LF line endings on every platform, so regenerating on Windows "
              "reproduces the committed bytes.\n"
+             "- The vector generator compresses with its own deterministic DEFLATE encoder instead of the platform's zlib, "
+             "whose output differs between builds. The `reimported.adep.zip` containers of TV-EXP-01 and TV-EXP-02 were "
+             "re-encoded as a result; they decode to exactly the same entries, and their expected results are unchanged.\n"
              "- `RELEASE_MANIFEST.json` regenerated for this release, now covering the test vectors and tools; anchored with "
              "OpenTimestamps. The v0.2.0-phase0 manifest and receipt are archived in `releases/v0.2.0-phase0/`.\n"
              "- Removed files committed by mistake on the 0.3.0 tag (eight `.patch` files, a pip output file, a renamed receipt).\n\n"
@@ -144,10 +150,13 @@ def preflight(apply):
     prev = json.load(open("RELEASE_MANIFEST.json", encoding="utf-8")).get("release")
     if prev != PREVIOUS_MANIFEST:
         problems.append(f"current manifest is for {prev}, expected {PREVIOUS_MANIFEST}")
-    content_diff = git("diff", "--stat", SUPERSEDES, "HEAD", "--", "spec", "schemas", "vectors", check=False)
-    if content_diff:
+    changed = set(git("diff", "--name-only", SUPERSEDES, "HEAD", "--", "spec", "schemas", "vectors", check=False).split())
+    if changed - VECTOR_REENCODED:
         problems.append(f"specification, schemas or vectors differ from {SUPERSEDES}; v0.3.1 must not change them:\n      "
-                        + content_diff.replace("\n", "\n      "))
+                        + "\n      ".join(sorted(changed - VECTOR_REENCODED)))
+    elif changed != VECTOR_REENCODED:
+        problems.append("the generator fix (pull request #5) is not on main yet: expected re-encoded vector containers "
+                        + ", ".join(sorted(VECTOR_REENCODED - changed)))
     for p in problems:
         print("  PRE-FLIGHT:", p)
     if not problems:
