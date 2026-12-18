@@ -1150,7 +1150,7 @@ def write_vector(root, v):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(os.path.join(d, "input"))
     os.makedirs(os.path.join(d, "view"))
-    with open(os.path.join(d, "input", "trust-anchors.json"), "w") as f:
+    with open(os.path.join(d, "input", "trust-anchors.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"trustAnchors": TRUST_ANCHORS, "milestone": "M2"}, f, indent=2)
         f.write("\n")
     for name, inp in v.inputs.items():
@@ -1162,10 +1162,10 @@ def write_vector(root, v):
     exp = {"vector": v.vid, "catalog": "vectors/CATALOG.md", "generator": GEN_VERSION, "milestone": "M2",
            "claims": v.claims, "minimum": v.minimum, "trustAnchors": "input/trust-anchors.json",
            "otherProperties": OTHERS_RULE, **v.expected}
-    with open(os.path.join(d, "expected.json"), "w") as f:
+    with open(os.path.join(d, "expected.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(exp, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    with open(os.path.join(d, "README.md"), "w") as f:
+    with open(os.path.join(d, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# {v.vid}: {v.title}\n\n"
                 f"- **Claims:** {', '.join(v.claims)}\n- **Minimum:** {v.minimum}\n- **Milestone:** M2\n\n"
                 f"## Construction\n\n{v.construction}\n\n"
@@ -1179,17 +1179,17 @@ def write_keys(root):
     d = os.path.join(root, "keys")
     os.makedirs(d, exist_ok=True)
     for k in (DEPLOYER, WITNESS, SEALER, OUTSIDER):
-        with open(os.path.join(d, k.label + ".private.jwk.json"), "w") as f:
+        with open(os.path.join(d, k.label + ".private.jwk.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(k.jwk_private(), f, indent=2)
             f.write("\n")
-        with open(os.path.join(d, k.label + ".registration.json"), "w") as f:
+        with open(os.path.join(d, k.label + ".registration.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(k.registration(), f, indent=2)
             f.write("\n")
-    with open(os.path.join(d, "trust-anchors.json"), "w") as f:
+    with open(os.path.join(d, "trust-anchors.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"trustAnchors": TRUST_ANCHORS,
                    "note": "TEST KEYS ONLY. outsider is deliberately not an anchor (TV-TRS-01)."}, f, indent=2)
         f.write("\n")
-    with open(os.path.join(d, "README.md"), "w") as f:
+    with open(os.path.join(d, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Test keys\n\nThese keys sign the Open ADEP test vectors. Their private halves are published on purpose so that "
                 "anyone can regenerate the vectors. **Never trust them outside this suite.** They are derived from the seed in "
                 "`tools/generate-vectors/generate.py`.\n\n| Key | Role | Signature types | keyId |\n|---|---|---|---|\n" +

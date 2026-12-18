@@ -4,7 +4,7 @@
 
 ## Summary
 
-v0.3.1 is a packaging fix. Its specification, schemas, test vectors and tools are **identical** to v0.3.0, the independently reviewed release described in [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md). Use v0.3.1, and pin it, in any implementation.
+v0.3.1 is a packaging fix. Its specification, schemas and test vectors are **identical** to v0.3.0, the independently reviewed release described in [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md). Use v0.3.1, and pin it, in any implementation.
 
 ## Why there is a v0.3.1
 
@@ -25,7 +25,8 @@ None of this affects the normative content. Published tags are never moved, so t
 | Release manifest | Regenerated for v0.3.1. Covers every released file (specifications, schemas, test vectors, tools), hashed from the bytes git stores. Anchored with OpenTimestamps |
 | Archived receipt | The v0.2.0-phase0 manifest and its Bitcoin-anchored receipt are kept in `releases/v0.2.0-phase0/` |
 | Stray files | Removed; `*.patch` added to `.gitignore` |
-| Release tooling | `tools/release/prepare_release.py` gains a `--verify` gate that must pass before pushing or tagging, and refuses to run with untracked or unexpected files present |
+| Release tooling | `tools/release/prepare_release.py` gains a `--verify` gate that must pass before pushing or tagging, and refuses to run with untracked or unexpected files present (files ignored by `.gitignore` are allowed) |
+| Vector generator | Writes its text files as UTF-8 with LF line endings on every platform. On Windows, v0.3.0's generator wrote CRLF and the local code page, so regenerating there did not reproduce the committed bytes. The committed vectors themselves are unchanged |
 | Zenodo metadata | Version 0.3.1 |
 
 ## Verifying the release

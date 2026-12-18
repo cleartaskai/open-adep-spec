@@ -3,7 +3,8 @@
 
 v0.3.1 has exactly the same specification, schemas and vectors as v0.3.0. It exists
 because the v0.3.0 tag was cut before this script ran, so v0.3.0 carries
-release-candidate status text and the old v0.2.0-phase0 manifest.
+release-candidate status text and the old v0.2.0-phase0 manifest. v0.3.1 also fixes
+the vector generator so that it produces identical bytes on Windows.
 
 Run from the repository root, on an up-to-date `main`, in this order:
 
@@ -94,8 +95,10 @@ def status_edits(date):
         ],
         "CHANGELOG.md": [
             ("## [0.3.0] — unreleased (release candidate 0.3.0-rc.2, 2026-12-17)",
-             f"## [0.3.1] — {date}\n\nPackaging fix. Specification, schemas, vectors and tools are identical to 0.3.0.\n\n"
+             f"## [0.3.1] — {date}\n\nPackaging fix. Specification, schemas and vectors are identical to 0.3.0.\n\n"
              "### Fixed\n- Status text switched from \"release candidate\" to \"released\".\n"
+             "- The vector generator writes UTF-8 with LF line endings on every platform, so regenerating on Windows "
+             "reproduces the committed bytes.\n"
              "- `RELEASE_MANIFEST.json` regenerated for this release, now covering the test vectors and tools; anchored with "
              "OpenTimestamps. The v0.2.0-phase0 manifest and receipt are archived in `releases/v0.2.0-phase0/`.\n"
              "- Removed files committed by mistake on the 0.3.0 tag (eight `.patch` files, a pip output file, a renamed receipt).\n\n"
@@ -106,7 +109,15 @@ def status_edits(date):
 
 
 def stray_root_entries():
-    return sorted(e for e in os.listdir(".") if e not in ROOT_ALLOWED and e != ".git")
+    """Root entries that are neither expected nor ignored by .gitignore (ignored files can never be committed)."""
+    out = []
+    for e in sorted(os.listdir(".")):
+        if e in ROOT_ALLOWED or e == ".git":
+            continue
+        if run(["git", "check-ignore", "-q", e], check=False).returncode == 0:
+            continue
+        out.append(e)
+    return out
 
 
 def preflight(apply):
@@ -133,10 +144,9 @@ def preflight(apply):
     prev = json.load(open("RELEASE_MANIFEST.json", encoding="utf-8")).get("release")
     if prev != PREVIOUS_MANIFEST:
         problems.append(f"current manifest is for {prev}, expected {PREVIOUS_MANIFEST}")
-    content_diff = git("diff", "--stat", SUPERSEDES, "HEAD", "--", "spec", "schemas", "vectors", "tools/generate-vectors",
-                       "tools/check-vectors", check=False)
+    content_diff = git("diff", "--stat", SUPERSEDES, "HEAD", "--", "spec", "schemas", "vectors", check=False)
     if content_diff:
-        problems.append(f"specification, schemas or vectors differ from {SUPERSEDES}; v0.3.1 must be packaging only:\n      "
+        problems.append(f"specification, schemas or vectors differ from {SUPERSEDES}; v0.3.1 must not change them:\n      "
                         + content_diff.replace("\n", "\n      "))
     for p in problems:
         print("  PRE-FLIGHT:", p)
