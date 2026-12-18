@@ -1,70 +1,1459 @@
 {
   "schema_version": "1.0",
   "project": "Open ADEP",
-  "release": "v0.2.0-phase0",
-  "generated_at_utc": "2026-11-25T16:36:00Z",
+  "release": "v0.3.1",
+  "supersedes": "v0.3.0",
+  "previous_manifest": "v0.2.0-phase0",
+  "generated_at_utc": "2026-12-18T00:20:21Z",
+  "source_commit": "8dc834a27a7b43c5172f410c2125f0ad457c1fd3",
   "hash_algorithm": "sha256",
-  "artifact_count": 12,
+  "hash_source": "git blobs at source_commit",
+  "artifact_count": 289,
   "artifacts": [
     {
+      "path": ".gitattributes",
+      "bytes": 236,
+      "sha256": "ac3c9a04130a080c33d38197e8ff657cfaa9cb0b5574d4c9046267426077de24"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 121,
+      "sha256": "946538885b88f22f89a918878f9ecd6e436a452d86d06311b29a43801ccdfefe"
+    },
+    {
+      "path": ".zenodo.json",
+      "bytes": 2082,
+      "sha256": "f1931322d8b5b42cc649669c0e1d5142e7f0ce5b8066cf0e9d7a8a1ee870988c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3192,
+      "sha256": "4d48f7ae72151f4fb77574bae1572a4b7893e4d829f23e47d3bfb72a0bd9a857"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
       "path": "README.md",
-      "bytes": 7456,
-      "sha256": "4e4d6191101cc1256377c0fdb3c7275a107f330770e9d05154b6b1234f60b500"
+      "bytes": 11857,
+      "sha256": "1a208dd1cdf766731cbe4e01342726aea9c682c06267e0b6c4b538b7170ee9bd"
+    },
+    {
+      "path": "RELEASE-NOTES-v0.3.0.md",
+      "bytes": 5805,
+      "sha256": "52b8a75454cf4e80134888528e9cf0e072ed7c4034d5641dfa89b2caaad9aa0b"
+    },
+    {
+      "path": "RELEASE-NOTES-v0.3.1.md",
+      "bytes": 3005,
+      "sha256": "c88eb173db67b60e30eee31c14ef05626bdba01d7947a31b3d227938ddf5a363"
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "bytes": 2636,
+      "sha256": "7c12fb469141e9c6303b97a1fb6bef99937260760481b57d7790fb06ff1ce984"
     },
     {
       "path": "schemas/completeness-report.schema.json",
-      "bytes": 4916,
-      "sha256": "524dc4859730b3b824a1a3f71e297f04bed589473af8306497329cfd29829bde"
+      "bytes": 4761,
+      "sha256": "f74c4af58ee67d8d0505cd3ee83884a6f836c61a5cc1ad3fdaf1e11c2af1e213"
+    },
+    {
+      "path": "schemas/disclosure-profile.schema.json",
+      "bytes": 1406,
+      "sha256": "2c1f25df49235aeac2f5ab9272011d018df9bc05a68751440d1cafa82dc8cddf"
+    },
+    {
+      "path": "schemas/event-header.schema.json",
+      "bytes": 2524,
+      "sha256": "15a0ca15bedacc7d63efb1336b19842c720691df7233f9c4bccee6bf791ea0f0"
     },
     {
       "path": "schemas/evidence-element-state.schema.json",
-      "bytes": 607,
-      "sha256": "7615abd3869767b0c0b69aed140db6aa9a16f27be9482430c7d83886741ccf11"
+      "bytes": 591,
+      "sha256": "fd2d3ea07ff2630f910b2c3361d2d39c9f821d51c6532c14b99f2892547b6502"
+    },
+    {
+      "path": "schemas/evidence-element.schema.json",
+      "bytes": 4316,
+      "sha256": "43f1ce9ad2fe53b9e08be58091f4c17c2aaa38974a0a9994569dc2236aefed5a"
+    },
+    {
+      "path": "schemas/evidence-package.schema.json",
+      "bytes": 7079,
+      "sha256": "46838b2f670c33d94d6bd54d9b7fe69a8703d51ebedb457ea149643065007e44"
     },
     {
       "path": "schemas/expected-evidence-classes.schema.json",
-      "bytes": 1119,
-      "sha256": "e770fe129652297d4058253b62f268b2e22be9d26aaa97f7df34c394a68309e7"
+      "bytes": 1086,
+      "sha256": "c38195e63758b3067564b24e1e113a511fae76bd2f4438d850f04ca63b5ecb12"
+    },
+    {
+      "path": "schemas/import-record.schema.json",
+      "bytes": 1611,
+      "sha256": "d4eb98c7a866b15c5ead60b2da6ff96a347993484f6e5cd234903b953528d946"
+    },
+    {
+      "path": "schemas/key-registration.schema.json",
+      "bytes": 1819,
+      "sha256": "8c1e498c1a0f700a32aa8c677a87ff5082c0e1a6d6696a7335695873f6517fd8"
+    },
+    {
+      "path": "schemas/package-seal.schema.json",
+      "bytes": 578,
+      "sha256": "b15fd3dc26dc291fd61568b1d05b79521f2e0596a3cdc0b36119cd8b11f2e3c5"
     },
     {
       "path": "schemas/scope-declaration.schema.json",
-      "bytes": 2738,
-      "sha256": "b39e90def9635755e3b402e11f4eb321910b3368d8d697089ac5ea0aa33a3d81"
+      "bytes": 2803,
+      "sha256": "9701b9eb5d8fc6150ce7acecc03b390de869f9a9b54eee2fe6ab91267b156dce"
+    },
+    {
+      "path": "schemas/signature.schema.json",
+      "bytes": 2947,
+      "sha256": "2540dce578d4ccc86d8bb6622c87853b878e4cd1603ea1c10f53a61c54382a89"
+    },
+    {
+      "path": "schemas/tool-manifest.schema.json",
+      "bytes": 2600,
+      "sha256": "4fbef8833420611dbf681a78ad01f66eb53a188464f4f3311d3b61a595772e83"
+    },
+    {
+      "path": "schemas/verification-result.schema.json",
+      "bytes": 7580,
+      "sha256": "56194a60d49b576ad6306eb88aee0af96a72573b5ade1493f1d45da46c3bade7"
     },
     {
       "path": "spec/WI-1-assurance-contract/assurance-contract-v02-draft.md",
-      "bytes": 75468,
-      "sha256": "845af0d6d4d5e5ca1596c506fa70cd4ac1d970fd9a3c6c7b22fcc76e06050720"
+      "bytes": 78297,
+      "sha256": "06e846989fc9e37d3aecb0926e0eaa7aeb0190dfd27d03a1a6741856e4202b25"
     },
     {
       "path": "spec/WI-1-assurance-contract/conformance-claims-policy-annex.md",
-      "bytes": 8124,
-      "sha256": "ae4d59eabdd4c7a0a1081d244aa0c642bbf7e20deed0a4df07700cea523fc56e"
+      "bytes": 8271,
+      "sha256": "3eb610c5d5451a0e1579fa9ee330b50360191fad240600038fa4b1e443b9723d"
     },
     {
       "path": "spec/WI-1-assurance-contract/m2-conformance-profile-annex.md",
-      "bytes": 13884,
-      "sha256": "fdd1e0c39ab9fd2166797e748aa7217946fa8ae46007b860c39df6f4e29c0484"
+      "bytes": 13732,
+      "sha256": "a80d1d9f983c39052571806a364ee1cfb653662445cb631efb3bbb2fb668f9c8"
     },
     {
       "path": "spec/WI-2-completeness-requirements/completeness-requirements-v02-draft.md",
-      "bytes": 55520,
-      "sha256": "124f80b7704472b10fda3feb43df8b92333b33764b32b064b51424974f0688a9"
+      "bytes": 55449,
+      "sha256": "b0b6e560a05e633f4af0abfebdf2928b8732cbca83a136224cdd63ce46f347db"
     },
     {
       "path": "spec/WI-3-trust-model/trust-model-v02-draft.md",
-      "bytes": 29408,
-      "sha256": "5c77ac765b05bd50351bcfd17fa43708895bb8939ef6bfa1a478e0ff1c98e9a7"
+      "bytes": 29090,
+      "sha256": "b5fe61b0a873dd1eb5771b1cb6684839da3fa5480399c66daf92c2756e4339c7"
     },
     {
       "path": "spec/WI-4-security-privacy-baseline/security-privacy-baseline-v01-draft.md",
-      "bytes": 60441,
-      "sha256": "ad534dd32203c02494a25cd2bbaff4eaa960bed2456cecb5edaa922e5c0d32da"
+      "bytes": 59847,
+      "sha256": "c4d08e557592b25c4f3c8dc492e452ae92cc57a0c13a763db51531268b160185"
     },
     {
       "path": "spec/WI-5-pa-workflow-profile/pa-workflow-profile-v0-draft.md",
-      "bytes": 27422,
-      "sha256": "22ae198857b61e3120f33a3e640d475a291050ff1f735ed82a041f0fc8210627"
+      "bytes": 27274,
+      "sha256": "e0ec753eaee1f86f26ec3278a1b81ca908e50f65ff726e24459dba2f0ed64255"
+    },
+    {
+      "path": "spec/WI-6-wire-format/annex-a-failure-codes.md",
+      "bytes": 6625,
+      "sha256": "5f9e34896980aacb39f094d79d059ccc52b5c1da2442811f7af3a09dea2345b3"
+    },
+    {
+      "path": "spec/WI-6-wire-format/wire-format-v0-draft.md",
+      "bytes": 33407,
+      "sha256": "1cd29238f9787b99864966e871c4bb6b1867587be17b76b426d34d91d8f0f1e9"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 1159,
+      "sha256": "87d90a78e722ddb44df7b9aea6979131e909d115b7ee41e332f5180714e33fa2"
+    },
+    {
+      "path": "tools/check-vectors/check_vectors.py",
+      "bytes": 4911,
+      "sha256": "27ab23ae65564759c2e253887e59390fc8480d1fa1f2549952fde0a01ae4cd62"
+    },
+    {
+      "path": "tools/generate-vectors/generate.py",
+      "bytes": 73734,
+      "sha256": "36afa28f7523fa76e059e294c8007ace58137208713253833b32de2fb2b57dd4"
+    },
+    {
+      "path": "tools/release/TAG-DAY.md",
+      "bytes": 4889,
+      "sha256": "5a07d9f8810c7aafe23d7dadfdcd2f5fd7d12600b9f3c5ab3017550b2e92ee4a"
+    },
+    {
+      "path": "tools/release/prepare_release.py",
+      "bytes": 20503,
+      "sha256": "174f1353fbbc57aef5cbdd32cbd36bca917b5426f27a64834196bfdb796c1b83"
+    },
+    {
+      "path": "vectors/CATALOG.md",
+      "bytes": 15299,
+      "sha256": "ebcd601baa3b422678948c8caf26e43b31c8bb0e3c0dbd39f291168b91d39a57"
+    },
+    {
+      "path": "vectors/TV-CAN-01/README.md",
+      "bytes": 725,
+      "sha256": "5248ba966067a59d85e287c1b635c82645464ff58ba84d8fefa92c6526d94b5f"
+    },
+    {
+      "path": "vectors/TV-CAN-01/expected.json",
+      "bytes": 547,
+      "sha256": "07e4bad75943c5a9198c3bbddf7f5b4dffbe8265c725ee5ee59ff0eb4bc3b476"
+    },
+    {
+      "path": "vectors/TV-CAN-01/input/package.adep.zip",
+      "bytes": 26116,
+      "sha256": "a5866c262e3acb02eeb51872a85cd9381c130c72b0913315eabd53253bf2f1c0"
+    },
+    {
+      "path": "vectors/TV-CAN-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CAN-01/view/package.package.json",
+      "bytes": 23904,
+      "sha256": "f696cb1eea2a0aaae2b388c6776244e62c81c19dceb739afaad29cc65f093bd0"
+    },
+    {
+      "path": "vectors/TV-CAN-02/README.md",
+      "bytes": 762,
+      "sha256": "f2b8f24142311ac9758d9f26bc04401fd70f94b3a4f8eee471c32746095b2226"
+    },
+    {
+      "path": "vectors/TV-CAN-02/expected.json",
+      "bytes": 651,
+      "sha256": "52d3adcf91c031638967f6c1d161f166d5ac75455f4c2503ae110d2a815e859c"
+    },
+    {
+      "path": "vectors/TV-CAN-02/input/package.adep.zip",
+      "bytes": 26126,
+      "sha256": "695e7a413133fac3ea58dffa5c60d27a570bd0a6fd0b2d066489dec3662ebdad"
+    },
+    {
+      "path": "vectors/TV-CAN-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CAN-02/view/package.package.json",
+      "bytes": 23914,
+      "sha256": "b2bb79e4ce90fd843b658404cd077899b4581ae7093db32c2e1b315a9bc87293"
+    },
+    {
+      "path": "vectors/TV-CAN-03/README.md",
+      "bytes": 786,
+      "sha256": "eae82c925b479cc68b9fb7ab47140541a83fdd3a7244a6b8e44b390fc0b2c018"
+    },
+    {
+      "path": "vectors/TV-CAN-03/expected.json",
+      "bytes": 1120,
+      "sha256": "d2a64b55d995e983e863456c25bec66d1c5a74225fb57ae63843b5bbe9da62ae"
+    },
+    {
+      "path": "vectors/TV-CAN-03/input/package-nfc.adep.zip",
+      "bytes": 26102,
+      "sha256": "116073ea1129d673c541e013fe3b70e24621ef1dac2bb8dc0a2cc9d057a8b551"
+    },
+    {
+      "path": "vectors/TV-CAN-03/input/package-nfd.adep.zip",
+      "bytes": 26105,
+      "sha256": "0a0d3dc7a0a388edc769764014a0943a005eae6d48167290908fad4171ccddd6"
+    },
+    {
+      "path": "vectors/TV-CAN-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CAN-03/view/package-nfc.package.json",
+      "bytes": 23890,
+      "sha256": "0758124f0e962d99a925824b68fed1805928a669e7cd1043da5c583479084553"
+    },
+    {
+      "path": "vectors/TV-CAN-03/view/package-nfd.package.json",
+      "bytes": 23893,
+      "sha256": "d5a400f221eb8522f8a1b1d1a3eb6d60fe21f7608d77ff5f52cc9097736e3ade"
+    },
+    {
+      "path": "vectors/TV-CMP-01/README.md",
+      "bytes": 650,
+      "sha256": "7821e829937734a0ed4b61feddb596e01880ffa6ee7a46d67c4dbe229f1a1515"
+    },
+    {
+      "path": "vectors/TV-CMP-01/expected.json",
+      "bytes": 599,
+      "sha256": "18c0ea24dc0aea6b327ecdc792033b62a0e79dd5475107de84c481c1d1057059"
+    },
+    {
+      "path": "vectors/TV-CMP-01/input/package.adep.zip",
+      "bytes": 24327,
+      "sha256": "01a0c37f240bc01f7f63f22fb4bd32b10b6e37a61fcccdcbf3477eb6ca58e8bc"
+    },
+    {
+      "path": "vectors/TV-CMP-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CMP-01/view/package.package.json",
+      "bytes": 22115,
+      "sha256": "fd37cdc8554f9ba4fb428f065b4daeeabc7d004329c19688eadbf41f190f59a7"
+    },
+    {
+      "path": "vectors/TV-CMP-02/README.md",
+      "bytes": 643,
+      "sha256": "88a2e286c1607f2e03b6fabf03288732eacdc91cbbb33894bcc868fde639df91"
+    },
+    {
+      "path": "vectors/TV-CMP-02/expected.json",
+      "bytes": 596,
+      "sha256": "60ae0a3c78192c8f2aef39624b8e9981bf6fd0880019b1ff26698dbf174de291"
+    },
+    {
+      "path": "vectors/TV-CMP-02/input/package.adep.zip",
+      "bytes": 23304,
+      "sha256": "aa970a466eaff839e7fb3f0b06d05cc46c33cf2d3084e166672840d2159e4a36"
+    },
+    {
+      "path": "vectors/TV-CMP-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CMP-02/view/package.package.json",
+      "bytes": 21092,
+      "sha256": "e892d729b9fd8a84a567f10c289631088556d9a3e32dad75c89e161425a0cc65"
+    },
+    {
+      "path": "vectors/TV-CMP-03/README.md",
+      "bytes": 683,
+      "sha256": "d46aa6e3fbe74ded0ff42cb0febeb3cd86b9166ac0b44f988935830810b81ec5"
+    },
+    {
+      "path": "vectors/TV-CMP-03/expected.json",
+      "bytes": 572,
+      "sha256": "02d0338bc30d09161b565dc862a8a54f139f389b67f93ff7d8b664171c1bb70e"
+    },
+    {
+      "path": "vectors/TV-CMP-03/input/package.adep.zip",
+      "bytes": 22459,
+      "sha256": "68c91aa113f0c2b786738d68f27f8820c28a7d60dfb322f3ce1c1d6bdcc4fdda"
+    },
+    {
+      "path": "vectors/TV-CMP-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-CMP-03/view/package.package.json",
+      "bytes": 20247,
+      "sha256": "d698f414f1265ed487cfe90f8acba2782d07d876d8070a245889901d25ef794b"
+    },
+    {
+      "path": "vectors/TV-DSC-01/README.md",
+      "bytes": 640,
+      "sha256": "1fead1aacee706ea06f06aa869148ac96e7248e0e4a37fba34b67adab4868e9d"
+    },
+    {
+      "path": "vectors/TV-DSC-01/expected.json",
+      "bytes": 647,
+      "sha256": "0a86741e987125894adaf926865c7f807b8802f36f4f5643c553b1533626ce2b"
+    },
+    {
+      "path": "vectors/TV-DSC-01/input/package.adep.zip",
+      "bytes": 26827,
+      "sha256": "7d1a5a9664f5db9e426b4d9ceb80d8da4e6c19755162d7ff70ed0e15ee1eafb7"
+    },
+    {
+      "path": "vectors/TV-DSC-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-DSC-01/view/package.package.json",
+      "bytes": 23901,
+      "sha256": "d79cb2a04e059d50b48e13e77ebc026e1fbacbf9e3cc88d4c493ffedae0e76ff"
+    },
+    {
+      "path": "vectors/TV-DSC-02/README.md",
+      "bytes": 688,
+      "sha256": "a8d61fa6bbb170864895c75bf9b3d4843d18beaeb7da447d1ff283f39cdc4906"
+    },
+    {
+      "path": "vectors/TV-DSC-02/expected.json",
+      "bytes": 802,
+      "sha256": "3d2bd8fa693e0c332bec07ef60e0ca81222e77931e990abe5df63bce1c483a5b"
+    },
+    {
+      "path": "vectors/TV-DSC-02/input/package.adep.zip",
+      "bytes": 26662,
+      "sha256": "c25a4d1a8ebc134228f6cb8359c854ecb33b7d843910329b81e316a867ed120b"
+    },
+    {
+      "path": "vectors/TV-DSC-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-DSC-02/view/package.package.json",
+      "bytes": 23872,
+      "sha256": "be73aa365c47c96ec2a8e9f71120cc1f2c4de1cc52adbbd54289a5a5f0231359"
+    },
+    {
+      "path": "vectors/TV-DSC-03/README.md",
+      "bytes": 648,
+      "sha256": "0bc981ecbcffc6cfc0e384a2351da89fdc9ec0e961d53850c8da77891a38bea9"
+    },
+    {
+      "path": "vectors/TV-DSC-03/expected.json",
+      "bytes": 1000,
+      "sha256": "304244b47c728b5f12688bf385208c4dff4c280acd3d2634325f72a2cc4026bb"
+    },
+    {
+      "path": "vectors/TV-DSC-03/input/package.adep.zip",
+      "bytes": 23205,
+      "sha256": "1c01277d515b6cd21ed9744fa284680bd8292af40e48a0f0314eca190105abf7"
+    },
+    {
+      "path": "vectors/TV-DSC-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-DSC-03/view/package.package.json",
+      "bytes": 21843,
+      "sha256": "dbae40fbf702f919a59f5e0fbd83a7adeb522e3f8e41e175fd84771cb8881556"
+    },
+    {
+      "path": "vectors/TV-DSC-04/README.md",
+      "bytes": 633,
+      "sha256": "61576d525870f2e90a16b2dfe0a7c3e6260b9a1a91611fa648b7f37cec5b20b1"
+    },
+    {
+      "path": "vectors/TV-DSC-04/expected.json",
+      "bytes": 779,
+      "sha256": "da587ae381709649cd0051d1cf9072e8fedd9d2999ebda20028a808154f0014a"
+    },
+    {
+      "path": "vectors/TV-DSC-04/input/package.adep.zip",
+      "bytes": 26667,
+      "sha256": "9b9fd5064428632b9af9a96bdf8f8104aa0d56d15e62ecebf600c8b5a529a65d"
+    },
+    {
+      "path": "vectors/TV-DSC-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-DSC-04/view/package.package.json",
+      "bytes": 23877,
+      "sha256": "3c56b64878763e1fe670f1b60c9eb567806b047283f6d3c5d3eec391e699995d"
+    },
+    {
+      "path": "vectors/TV-EXP-01/README.md",
+      "bytes": 819,
+      "sha256": "ef8ea2349238b3fcdf4537b3b7d7ab8fef952019036cb8939ae7191b922f6004"
+    },
+    {
+      "path": "vectors/TV-EXP-01/expected.json",
+      "bytes": 878,
+      "sha256": "4aa0619ab3711af55c67ab8162eabecc97924f81a571a18665398a23cb8e327d"
+    },
+    {
+      "path": "vectors/TV-EXP-01/input/exported.adep.zip",
+      "bytes": 26076,
+      "sha256": "5102c2ebf973ea07676295538758e676f5737a393fe78b9140e7ad0fb4c1d070"
+    },
+    {
+      "path": "vectors/TV-EXP-01/input/reimported.adep.zip",
+      "bytes": 10693,
+      "sha256": "6f98805dffd9746f0728fc1108bf2b65a2f4c83fcac37f3f5eda60afab3dd139"
+    },
+    {
+      "path": "vectors/TV-EXP-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-EXP-01/view/exported.package.json",
+      "bytes": 23864,
+      "sha256": "c7d7ef877d31ddb65c05df143acbfdd2101b1a6eb352a6bb198c9fa13356c690"
+    },
+    {
+      "path": "vectors/TV-EXP-01/view/reimported.package.json",
+      "bytes": 27514,
+      "sha256": "9094f6ce3b6b73a551d71dd4633d752ec97be06390f7cddd246583e59cd83679"
+    },
+    {
+      "path": "vectors/TV-EXP-02/README.md",
+      "bytes": 855,
+      "sha256": "96e4e92c30dbddf42fcc97abe53e47da69e241c448761445c52dfd738d33105d"
+    },
+    {
+      "path": "vectors/TV-EXP-02/expected.json",
+      "bytes": 931,
+      "sha256": "0270ff65b039306b9af1455ba1500682356a85a9a6688283e6da404c6a2db34e"
+    },
+    {
+      "path": "vectors/TV-EXP-02/input/exported.adep.zip",
+      "bytes": 26662,
+      "sha256": "5d0e42546c673202517676d9321b6144d33b44b2787dbc8716c3fcf14416b7f6"
+    },
+    {
+      "path": "vectors/TV-EXP-02/input/reimported.adep.zip",
+      "bytes": 11081,
+      "sha256": "14a8aaddcb219d079e2108d6746cdeafb51b9f35924bc343c40b90b7a35c9ec6"
+    },
+    {
+      "path": "vectors/TV-EXP-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-EXP-02/view/exported.package.json",
+      "bytes": 23872,
+      "sha256": "115446cf47f582163a5cc8d5779b7baf0aef03f59e997984905a0ceef430703d"
+    },
+    {
+      "path": "vectors/TV-EXP-02/view/reimported.package.json",
+      "bytes": 27490,
+      "sha256": "b02a36aba2ff4b7a489457965d1bc17d852fe0c107f880f61b06a6c39207b860"
+    },
+    {
+      "path": "vectors/TV-INT-01/README.md",
+      "bytes": 765,
+      "sha256": "4e6b2f0a5b6fd24aab5cfd0c93d52ea673a0fcc0c07826a455b3b719c2af542a"
+    },
+    {
+      "path": "vectors/TV-INT-01/expected.json",
+      "bytes": 512,
+      "sha256": "d90a8c8fc98f418282c3ee65de628060a1c1505ea7175efc97c7bfc785444613"
+    },
+    {
+      "path": "vectors/TV-INT-01/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "85a15695faf575ac4cb577f3a8ede6b1663f3708c3e06bfe8bc4ef41524cdda9"
+    },
+    {
+      "path": "vectors/TV-INT-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-INT-01/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "6ddcec27d5baff395a2cac4f86b46a36c1b201626e1397ad74ae523070289b09"
+    },
+    {
+      "path": "vectors/TV-INT-02/README.md",
+      "bytes": 808,
+      "sha256": "bd73b9bdd88a99d282beb24413a8adc4c1397a42f19bce4c11d18156b1c27602"
+    },
+    {
+      "path": "vectors/TV-INT-02/expected.json",
+      "bytes": 582,
+      "sha256": "4d0fa05fb9736672fa38d223be7dad09a4672769bc35b1cf24264c5b9e803d5b"
+    },
+    {
+      "path": "vectors/TV-INT-02/input/package.adep.zip",
+      "bytes": 26073,
+      "sha256": "d9f46deddcab5d2665813da0498dd014e2f8296dd34813e6d33893a0455e4184"
+    },
+    {
+      "path": "vectors/TV-INT-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-INT-02/view/package.package.json",
+      "bytes": 23861,
+      "sha256": "0409123ffe99f5cbff63426bd8e9fd3ac3360213ddd04a8912dfa6479c1930ef"
+    },
+    {
+      "path": "vectors/TV-INT-03/README.md",
+      "bytes": 670,
+      "sha256": "3bab2c7bf44d8ede4dc2c9e470aae400f0b11dc549a901e0592f50578d09fab2"
+    },
+    {
+      "path": "vectors/TV-INT-03/expected.json",
+      "bytes": 664,
+      "sha256": "d91c0075f68a2b63e764aa46f1ccf20b503107057251aad375c8b48ceb977e81"
+    },
+    {
+      "path": "vectors/TV-INT-03/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "109b0a6fe40dfd72ce72433cf7c13752acccda48449efc41e3d822d0f7ff09e1"
+    },
+    {
+      "path": "vectors/TV-INT-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-INT-03/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "1af88785a1c5cf929a44dd4782010b085ee97dd99ad9b04c7e9e35d3d8384841"
+    },
+    {
+      "path": "vectors/TV-INT-04/README.md",
+      "bytes": 676,
+      "sha256": "9d40bf1af40ed7cda1694dd88947ae053722e352096cc065c5a7afe9cd6242d8"
+    },
+    {
+      "path": "vectors/TV-INT-04/expected.json",
+      "bytes": 602,
+      "sha256": "9dd732f10870508f29a6463d2f54797cb27d53f45f120dd5a693b93fd9b18dfc"
+    },
+    {
+      "path": "vectors/TV-INT-04/input/package.adep.zip",
+      "bytes": 26084,
+      "sha256": "4827c90bf599b572a3851ffb046fca866aee479d6b23aaffd22dab411a429360"
+    },
+    {
+      "path": "vectors/TV-INT-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-INT-04/view/package.package.json",
+      "bytes": 23872,
+      "sha256": "5952ab1f73dd58a22945f8fd64db110fb0081675da205e1926ef40e85c3fec74"
+    },
+    {
+      "path": "vectors/TV-INT-05/README.md",
+      "bytes": 660,
+      "sha256": "aa38838ee1d98888c1b3f55e035f6010127ae120382c6727c7302314499a4bc4"
+    },
+    {
+      "path": "vectors/TV-INT-05/expected.json",
+      "bytes": 512,
+      "sha256": "6fce84b0d378a82269a0faa246ecfcea9fe11bfe749af67ad4a5705db595d67f"
+    },
+    {
+      "path": "vectors/TV-INT-05/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "3caac97ffc7fda8c9024c466a862abd563d2a60e2db9571be8312874dd5e8470"
+    },
+    {
+      "path": "vectors/TV-INT-05/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-INT-05/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "99c8be016d3719e4eaed1d62aecc18b1caf8028683e66d1bcbdf54d67052f511"
+    },
+    {
+      "path": "vectors/TV-OMI-01/README.md",
+      "bytes": 703,
+      "sha256": "a79102742919bb813615aea6a5040f28e178a1a0bf7fcd11c928aa796d1db76d"
+    },
+    {
+      "path": "vectors/TV-OMI-01/expected.json",
+      "bytes": 755,
+      "sha256": "b0623bafc433b9af66db30aa6b0d80654b3974fb5c3166e2e3ea9769ff00d621"
+    },
+    {
+      "path": "vectors/TV-OMI-01/input/package.adep.zip",
+      "bytes": 23298,
+      "sha256": "042a7c6735ddd2e780508bb940a0e91bc6205b8928143d9b652c5ba1ab914299"
+    },
+    {
+      "path": "vectors/TV-OMI-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-OMI-01/view/package.package.json",
+      "bytes": 21086,
+      "sha256": "d6a2e4ecfa1a8482011cbacd65e2b78ddfd6323538c2e1d5e9b2c49c99d24603"
+    },
+    {
+      "path": "vectors/TV-OMI-02/README.md",
+      "bytes": 667,
+      "sha256": "0409d3f244156e93f5daf5bf62ba78ce1e13d81d7e13e55127e62a235ee99eb9"
+    },
+    {
+      "path": "vectors/TV-OMI-02/expected.json",
+      "bytes": 712,
+      "sha256": "84752140f0376b7391cef854a3a163eef2d835d1dcfe3a0765a1bb0d24241803"
+    },
+    {
+      "path": "vectors/TV-OMI-02/input/package.adep.zip",
+      "bytes": 20651,
+      "sha256": "114edbcf064404039f8df6ac43d349a81cb41a487ca372cd684236c486a23230"
+    },
+    {
+      "path": "vectors/TV-OMI-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-OMI-02/view/package.package.json",
+      "bytes": 19009,
+      "sha256": "4ba309184bb7eda08078db2d6fff723728740908d4415d11f04517219c63dd2d"
+    },
+    {
+      "path": "vectors/TV-ORD-01/README.md",
+      "bytes": 763,
+      "sha256": "c2b7556ae9bf87156a749797c213c801b5bdbd40eb199c8239d405af642837b1"
+    },
+    {
+      "path": "vectors/TV-ORD-01/expected.json",
+      "bytes": 797,
+      "sha256": "4999b2c5aa3a5f98e7a90126f3da7e9a21a20f81584bb70faf91cb9db29226b4"
+    },
+    {
+      "path": "vectors/TV-ORD-01/input/package.adep.zip",
+      "bytes": 27695,
+      "sha256": "cb0752d2f9ee30e338146dd1f1b85d7b329f604243a08ff4563640a6a2e3c915"
+    },
+    {
+      "path": "vectors/TV-ORD-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-ORD-01/view/package.package.json",
+      "bytes": 25483,
+      "sha256": "c8ca76913d03d06486cb186e6b2c6da0e45c92fd4d0605bd10769ccbd15e97f9"
+    },
+    {
+      "path": "vectors/TV-ORD-02/README.md",
+      "bytes": 683,
+      "sha256": "501ab6a9f1a84cd9f279d048998dd02887bdbc81a718d8f5c5d3b5b47e2e4b7c"
+    },
+    {
+      "path": "vectors/TV-ORD-02/expected.json",
+      "bytes": 797,
+      "sha256": "089346e790c07171afa123c5edd9a1c64fe0adc7d37c20b3bf786cf11789606b"
+    },
+    {
+      "path": "vectors/TV-ORD-02/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "67d11b70cf9882c8f2def88fbb6dd7d8b6012b5fad134a46c1710b06809362ec"
+    },
+    {
+      "path": "vectors/TV-ORD-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-ORD-02/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "faa9aef3dda445f012c465194b32e4359ede8dc5066f70f0537785dedfb1a04b"
+    },
+    {
+      "path": "vectors/TV-ORD-03/README.md",
+      "bytes": 616,
+      "sha256": "f3b095c2cffd7da1c7067dc3a074e9b62d44e858f1b6dc6019f9dee78bec2fdd"
+    },
+    {
+      "path": "vectors/TV-ORD-03/expected.json",
+      "bytes": 761,
+      "sha256": "01cebd37b8fa705fff5f1146b4dc0d06d7b27575e7c8e70a4e45107d0b5c239f"
+    },
+    {
+      "path": "vectors/TV-ORD-03/input/package.adep.zip",
+      "bytes": 26049,
+      "sha256": "870718ede9db57c3649e15ef7c0d8b588fcb47c86de8864c3a6b0c872da90d8a"
+    },
+    {
+      "path": "vectors/TV-ORD-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-ORD-03/view/package.package.json",
+      "bytes": 23837,
+      "sha256": "a59c6f54dc7f678db8fd54820fa7d85c75e21f65bdb7a69edfe8880bd0bf8b82"
+    },
+    {
+      "path": "vectors/TV-PKG-01/README.md",
+      "bytes": 899,
+      "sha256": "d7134fb313052787c449fb6e6e217fa27831077bcab6b14cd13ecdefcd512777"
+    },
+    {
+      "path": "vectors/TV-PKG-01/expected.json",
+      "bytes": 832,
+      "sha256": "a21c52c595d8d7d150da7be4b6da9a956714e5aa4702a9f1e36096c97cbf3a6c"
+    },
+    {
+      "path": "vectors/TV-PKG-01/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "5a9cb6e25a8581c0f3dcaafdb359ee69319936b4816705671ee589dcd752d0aa"
+    },
+    {
+      "path": "vectors/TV-PKG-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PKG-01/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "156b99a1bb0e15e8abec9bdcb7e5fc84b90a20591c556749118c30303cd1c16e"
+    },
+    {
+      "path": "vectors/TV-PKG-02/README.md",
+      "bytes": 770,
+      "sha256": "93515297f67dacbb3084315c1d246c80875ab377b203beb317cc264a0722a090"
+    },
+    {
+      "path": "vectors/TV-PKG-02/expected.json",
+      "bytes": 677,
+      "sha256": "03eda69929c2dca14ef1cedc90041a6658af77c4a8f59029d69664b42e9217a2"
+    },
+    {
+      "path": "vectors/TV-PKG-02/input/package.adep.zip",
+      "bytes": 26193,
+      "sha256": "4cb00caca8d08e19594b974c17e2f699f2f997a5bd6edd85f11e5571548eeba5"
+    },
+    {
+      "path": "vectors/TV-PKG-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PKG-02/view/package.package.json",
+      "bytes": 23981,
+      "sha256": "a0d94a4596f695ba5388b07308f69a00c5ea0384e3b4730052fd3d483293365b"
+    },
+    {
+      "path": "vectors/TV-PKG-03/README.md",
+      "bytes": 820,
+      "sha256": "82bcfc73ec2a05ec489b3353fb5eaeedc5107dbf78557486d11a2a7c59f8a43a"
+    },
+    {
+      "path": "vectors/TV-PKG-03/expected.json",
+      "bytes": 677,
+      "sha256": "a748178bd324e1db62368546de525097bc5a0a178056128e741aa3f81ea2bdac"
+    },
+    {
+      "path": "vectors/TV-PKG-03/input/package.adep.zip",
+      "bytes": 28306,
+      "sha256": "d47f077a88bf9b3c2b85e73aa317578ca0f8fbb8fe0f1e1a26342360cc0faa9e"
+    },
+    {
+      "path": "vectors/TV-PKG-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PKG-03/view/package.package.json",
+      "bytes": 26094,
+      "sha256": "f7285e592316cd4226451fc34bf0867b422979659f7de4bbe5b4187ea6b0e993"
+    },
+    {
+      "path": "vectors/TV-POL-01/README.md",
+      "bytes": 714,
+      "sha256": "85bed946f4f25b7b6b7b459675dd32ef8d27c9dc30bda1795be373165ee5be9b"
+    },
+    {
+      "path": "vectors/TV-POL-01/expected.json",
+      "bytes": 547,
+      "sha256": "095b712ee1b46552dd724fc8de4fba4dbceedfcba14e6ab4a00e564d377f4386"
+    },
+    {
+      "path": "vectors/TV-POL-01/input/package.adep.zip",
+      "bytes": 25943,
+      "sha256": "8accdda095a29aeccb3cc601435d3af79494af4cfdd9885737845e78cb69a2ed"
+    },
+    {
+      "path": "vectors/TV-POL-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-POL-01/view/package.package.json",
+      "bytes": 23863,
+      "sha256": "bfab102bf07983839d5e4474e87fd305240b2f72090875a3b0bed2ecfd9e95dc"
+    },
+    {
+      "path": "vectors/TV-POL-02/README.md",
+      "bytes": 726,
+      "sha256": "a5459abd8c139058c497c2c3043b1fc765ef475c93cd441444cbfbb8224bac81"
+    },
+    {
+      "path": "vectors/TV-POL-02/expected.json",
+      "bytes": 547,
+      "sha256": "85830949be24e6d9dac91b6751e1e42a924052f84346ad46342135e12bc3ca40"
+    },
+    {
+      "path": "vectors/TV-POL-02/input/package.adep.zip",
+      "bytes": 25959,
+      "sha256": "92d761bfa6521cdb67ac318f9976817c18c208cb0dd557e686ca1c80e421e75c"
+    },
+    {
+      "path": "vectors/TV-POL-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-POL-02/view/package.package.json",
+      "bytes": 23863,
+      "sha256": "ce3fbd3f4db632ae0f37459396f414638fcebd37d015fb61669ac149d1ad5906"
+    },
+    {
+      "path": "vectors/TV-POL-04/README.md",
+      "bytes": 633,
+      "sha256": "0e5a1c599c58b6e0888b4da6009776d5c92b27de4004896df1ddf74e4fbdcec5"
+    },
+    {
+      "path": "vectors/TV-POL-04/expected.json",
+      "bytes": 551,
+      "sha256": "2cee8ceba5cdab1ffa0d42313ca04586920fbc6fda4e64480e7c01b888c65c89"
+    },
+    {
+      "path": "vectors/TV-POL-04/input/package.adep.zip",
+      "bytes": 25336,
+      "sha256": "c19521de22a8a0349e066c33759e087dc43437337bbc8e889dda4142d478bd06"
+    },
+    {
+      "path": "vectors/TV-POL-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-POL-04/view/package.package.json",
+      "bytes": 23562,
+      "sha256": "bd39b7003dc875c0a095c5339e2c42965a3d7dfc3b256c9271c331f51ae02ea0"
+    },
+    {
+      "path": "vectors/TV-PRV-01/README.md",
+      "bytes": 603,
+      "sha256": "99522bbfed4b7a9068970780255679e62bab3953ed0aed118ad50c510c7d8d72"
+    },
+    {
+      "path": "vectors/TV-PRV-01/expected.json",
+      "bytes": 583,
+      "sha256": "6091f61162b6d0a1d013e6352403432651005ec9961fee6debe5277ec5c00508"
+    },
+    {
+      "path": "vectors/TV-PRV-01/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "e2b5e83c1cef77c18e184d80bee88f161af721408c34ad3de14033de75f588cc"
+    },
+    {
+      "path": "vectors/TV-PRV-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PRV-01/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "72b1728631a67fc17dcf048b64eedd056afbdb84d853cac4f0c6093c1f38a04f"
+    },
+    {
+      "path": "vectors/TV-PRV-05/README.md",
+      "bytes": 641,
+      "sha256": "c114750ca9432b40cb9c5cbbdd335a90cb00da4cc8ac4be0336a2743742ac300"
+    },
+    {
+      "path": "vectors/TV-PRV-05/expected.json",
+      "bytes": 512,
+      "sha256": "f5d40253d2fbe4eb6b4c682d44b38ae6bb14b5022f9399ab51f1f225443cd887"
+    },
+    {
+      "path": "vectors/TV-PRV-05/input/package.adep.zip",
+      "bytes": 26662,
+      "sha256": "6eed3dfe489cd2d6a33fa3d9aaf198d39cc78279b226da8fc609b04c04bf75b8"
+    },
+    {
+      "path": "vectors/TV-PRV-05/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PRV-05/view/package.package.json",
+      "bytes": 23872,
+      "sha256": "e5388b83bebbbcb946949b9ddcc373e8f6feb70543bcad604f54153c36878ed7"
+    },
+    {
+      "path": "vectors/TV-PRV-06/README.md",
+      "bytes": 707,
+      "sha256": "73f9db64def5252def0d6877cb8f059a50b3663053d2929dacf71ceb0133c468"
+    },
+    {
+      "path": "vectors/TV-PRV-06/expected.json",
+      "bytes": 773,
+      "sha256": "8d4210dbc5045da68d9d203da80fa23fa2c16ad5810f4c85d8e6e1e7f2cccfb3"
+    },
+    {
+      "path": "vectors/TV-PRV-06/input/package.adep.zip",
+      "bytes": 25532,
+      "sha256": "f842d5f2a371aff4432ab53bd6ba13aea2053196a2e14c8d89f90096a40b6595"
+    },
+    {
+      "path": "vectors/TV-PRV-06/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-PRV-06/view/package.package.json",
+      "bytes": 23675,
+      "sha256": "f21e70c18d6fff1f738be95572975514dc082b8eb5504b17423aaacf321aca74"
+    },
+    {
+      "path": "vectors/TV-REC-01/README.md",
+      "bytes": 659,
+      "sha256": "152c8b55c6f652cdf845aed9ded33e0f312acb9e94030ea84a7245ac3abb57d7"
+    },
+    {
+      "path": "vectors/TV-REC-01/expected.json",
+      "bytes": 724,
+      "sha256": "bfe3df9cb28986a7b35a18e6c93145e63b380eb8ad3c4c017a4e6b2ffdc9426c"
+    },
+    {
+      "path": "vectors/TV-REC-01/input/package.adep.zip",
+      "bytes": 26129,
+      "sha256": "78537952a687942da1bc6f639cabd1ad761bab55240290db1a5bc475732f8baa"
+    },
+    {
+      "path": "vectors/TV-REC-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REC-01/view/package.package.json",
+      "bytes": 23917,
+      "sha256": "125c98114b0b8052c45b8766e560f1857dab0506cc6302c2141476e471b6c624"
+    },
+    {
+      "path": "vectors/TV-REC-02/README.md",
+      "bytes": 812,
+      "sha256": "0262e47afba6e29752acea207d3bb26ed3d3d0db8b9dcea6db0b4a3cfb2806a2"
+    },
+    {
+      "path": "vectors/TV-REC-02/expected.json",
+      "bytes": 754,
+      "sha256": "78d28101eec0753827227006166e9ae73c20e80efd2eb290f5d4d3b53d4426ed"
+    },
+    {
+      "path": "vectors/TV-REC-02/input/package.adep.zip",
+      "bytes": 20670,
+      "sha256": "feb1f024e3492d32b9b38506555dc3a82325ee42cb5e1923006f72d59f4dcce3"
+    },
+    {
+      "path": "vectors/TV-REC-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REC-02/view/package.package.json",
+      "bytes": 18813,
+      "sha256": "c1ff2dd9d507c82e7853005f76998ff8c770f174c6204e58977c86a68a9f4397"
+    },
+    {
+      "path": "vectors/TV-REC-03/README.md",
+      "bytes": 613,
+      "sha256": "1bcc3a721bc4c40092ba3f0cb953df0a23cc5a6fc1498e9ed7ebf5e34ad8e561"
+    },
+    {
+      "path": "vectors/TV-REC-03/expected.json",
+      "bytes": 539,
+      "sha256": "4f517b3020b50140bcba9b3a8b7a187ecbcc76241ae4d3c8d8ae0b936226b7ba"
+    },
+    {
+      "path": "vectors/TV-REC-03/input/package.adep.zip",
+      "bytes": 26062,
+      "sha256": "fb44b2ff1493127b63dad3dfe8287a5882a4e2852b41cb656cedf0b3e5c5663c"
+    },
+    {
+      "path": "vectors/TV-REC-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REC-03/view/package.package.json",
+      "bytes": 23850,
+      "sha256": "2ca29de9bef9a803514e2fd72077015a243814397684726a484840bba1b735f0"
+    },
+    {
+      "path": "vectors/TV-REF-01/README.md",
+      "bytes": 744,
+      "sha256": "bdafd1b65847d60529e29e6aefe9bc29542d7265fc853780cb4806729d3e907c"
+    },
+    {
+      "path": "vectors/TV-REF-01/expected.json",
+      "bytes": 512,
+      "sha256": "cf28932405bc6ea357f4f4ac149f7f47034f5e46d80866d7dcf4e4c90818d4d8"
+    },
+    {
+      "path": "vectors/TV-REF-01/input/package.adep.zip",
+      "bytes": 26124,
+      "sha256": "4b1d00e13d993007d28e9400ad1889ec2ee7f65057d0aa79ce9f04c0cb6519b3"
+    },
+    {
+      "path": "vectors/TV-REF-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REF-01/view/package.package.json",
+      "bytes": 23912,
+      "sha256": "363bd2cacf18c199e4d7cfb6fb07da3b6071bbf58132491a9bcd9f01f7328c9e"
+    },
+    {
+      "path": "vectors/TV-REF-02/README.md",
+      "bytes": 648,
+      "sha256": "1a9fd4d05403b565dcfd8fdac724dcbd0cd7e443f40500dc4e7faf72aa3896ee"
+    },
+    {
+      "path": "vectors/TV-REF-02/expected.json",
+      "bytes": 512,
+      "sha256": "d24e9b8b463e41770f543a65f2f48826ccabfe60758f9953bcf0e749a8a31937"
+    },
+    {
+      "path": "vectors/TV-REF-02/input/package.adep.zip",
+      "bytes": 26500,
+      "sha256": "27915d1c5d7617820ce83892fb1e856803893f6af0098043156d4be97f39144a"
+    },
+    {
+      "path": "vectors/TV-REF-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REF-02/view/package.package.json",
+      "bytes": 24288,
+      "sha256": "5ff21cc71818b39e1eb030b4d4208e37c5e1bf6f64d378a89b791f0c7b9af09c"
+    },
+    {
+      "path": "vectors/TV-REF-03/README.md",
+      "bytes": 663,
+      "sha256": "57014eb659c9ea617c9f5631d25b1d3fab14c999d081ea9108f21a2ab4931ea0"
+    },
+    {
+      "path": "vectors/TV-REF-03/expected.json",
+      "bytes": 512,
+      "sha256": "9b7a8c51c87edd51ec2bd424f0b9f3160f0be12891378e51445656c9bb7c2116"
+    },
+    {
+      "path": "vectors/TV-REF-03/input/package.adep.zip",
+      "bytes": 26582,
+      "sha256": "df8080b9e16a0d1ba3595de56da3f73d650d1e2ee44a69f61043fe16052e7cd0"
+    },
+    {
+      "path": "vectors/TV-REF-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REF-03/view/package.package.json",
+      "bytes": 24370,
+      "sha256": "649ab030f03d9be470d92f30944db0b7d719d5694918645e62a0d2b68a9703b8"
+    },
+    {
+      "path": "vectors/TV-REF-04/README.md",
+      "bytes": 659,
+      "sha256": "eff943d38e644fbfea34a775f419a61cbb1990f97906d0f9bda654bdac55c957"
+    },
+    {
+      "path": "vectors/TV-REF-04/expected.json",
+      "bytes": 512,
+      "sha256": "bbcf040705b3d5a774a5a0f63c4d1bfad96d35e4b20dbf94d88bfc66e37b3a71"
+    },
+    {
+      "path": "vectors/TV-REF-04/input/package.adep.zip",
+      "bytes": 25721,
+      "sha256": "91ff1980a8e53bf0048fc553fa7fea120f76069b152fc74e991050eaf2d14e0d"
+    },
+    {
+      "path": "vectors/TV-REF-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-REF-04/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "8d4992f5671bff6cb6ef9f6196ad973c2ac26b65e0ad55caff2cd7da511ba5bf"
+    },
+    {
+      "path": "vectors/TV-SIG-01/README.md",
+      "bytes": 622,
+      "sha256": "8ff3f1fbc12c8b0dcc3b9937842401313df4b062d171468111cd975f312209a6"
+    },
+    {
+      "path": "vectors/TV-SIG-01/expected.json",
+      "bytes": 520,
+      "sha256": "5e961aefb467d2e783699d8daf1a1e3db434016a053a8874db7aea9f08290664"
+    },
+    {
+      "path": "vectors/TV-SIG-01/input/package.adep.zip",
+      "bytes": 25557,
+      "sha256": "564d6c3cd527e10b47570e98cd497c74b08323664a2d0cfd83a6d88841ed072e"
+    },
+    {
+      "path": "vectors/TV-SIG-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-SIG-01/view/package.package.json",
+      "bytes": 23345,
+      "sha256": "a2178323a16946c24c8eacea420578575a80d70a20b0072f5d9ca4d260e4d17f"
+    },
+    {
+      "path": "vectors/TV-SIG-03/README.md",
+      "bytes": 632,
+      "sha256": "4e914e8b70c38099ade08a2a6277eb02bbbc8dd1de82035ce9af2b696ff7a300"
+    },
+    {
+      "path": "vectors/TV-SIG-03/expected.json",
+      "bytes": 526,
+      "sha256": "5ac41edcb7f1d4821466f19eadbdf2fec502cad0c13963b3d350178b734b1e42"
+    },
+    {
+      "path": "vectors/TV-SIG-03/input/package.adep.zip",
+      "bytes": 26075,
+      "sha256": "d779ee01129b0021c40714fc0cfa923d9be4fe94e7650dbb0042b86ed3e71d9c"
+    },
+    {
+      "path": "vectors/TV-SIG-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-SIG-03/view/package.package.json",
+      "bytes": 23863,
+      "sha256": "b2b9da79bc7977e02b0d26ba7604decdd797108049f5e5b4141131016d311ddd"
+    },
+    {
+      "path": "vectors/TV-SIG-04/README.md",
+      "bytes": 697,
+      "sha256": "d61bb1c6fe2adae11f66aaf76afe498a780cb8895b09c94046697a30e0c22b93"
+    },
+    {
+      "path": "vectors/TV-SIG-04/expected.json",
+      "bytes": 518,
+      "sha256": "7ccb7449b492b59c155cae90287f9ec3ab0f1699157aba0ad99baa9ebf2cb10a"
+    },
+    {
+      "path": "vectors/TV-SIG-04/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "611ae24b09e0f8d645371e3a2cebe504c929a100e3a6f07a2fad4aa7be52c7f2"
+    },
+    {
+      "path": "vectors/TV-SIG-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-SIG-04/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "b93c689f4e7589cfa3482915d565db26a035fe0db3dedcf21e4af4db9f31744b"
+    },
+    {
+      "path": "vectors/TV-STR-01/README.md",
+      "bytes": 610,
+      "sha256": "1520292d35172227198379332f16b679aefc41663e5af70dab7350afaa672af8"
+    },
+    {
+      "path": "vectors/TV-STR-01/expected.json",
+      "bytes": 544,
+      "sha256": "2bc41ce86075828b5d007ff3306116566e2a3197e896266f39b0c6968a93b7aa"
+    },
+    {
+      "path": "vectors/TV-STR-01/input/package.adep.zip",
+      "bytes": 26022,
+      "sha256": "53999bae888d7b52dcedac8b847c130099e197e9267610785857058b3ff9deb4"
+    },
+    {
+      "path": "vectors/TV-STR-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-STR-01/view/package.package.json",
+      "bytes": 23810,
+      "sha256": "422ec62917f8e36ecd83a53b4ec32b08c1191c140b67ef3831baf37894441d73"
+    },
+    {
+      "path": "vectors/TV-STR-02/README.md",
+      "bytes": 635,
+      "sha256": "819674fa56e6b5a04a6496d7772b81af24af767f2668496c66298641042a88fe"
+    },
+    {
+      "path": "vectors/TV-STR-02/expected.json",
+      "bytes": 544,
+      "sha256": "f222e28483480a690d0fa96f7c00fe56d888fab0f5d395a0db1cfed9add10c7f"
+    },
+    {
+      "path": "vectors/TV-STR-02/input/package.adep.zip",
+      "bytes": 26078,
+      "sha256": "13eab3d6ed556ca18e11431c01aa80a16be388fa49172dc881cd446a22748069"
+    },
+    {
+      "path": "vectors/TV-STR-02/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-STR-02/view/package.package.json",
+      "bytes": 23866,
+      "sha256": "9fc74dc58e005f3359fa727b9485e58c9898e03615083307ae9e1c89f140632d"
+    },
+    {
+      "path": "vectors/TV-STR-03/README.md",
+      "bytes": 625,
+      "sha256": "bc16c08044d27b6b3c4ba4c4758c8f6f0a585909341398810314626fca9ccb8c"
+    },
+    {
+      "path": "vectors/TV-STR-03/expected.json",
+      "bytes": 544,
+      "sha256": "414fcd76e56d433c82e8b7378ec8326825a1d37944cd744f93fa59e042c87045"
+    },
+    {
+      "path": "vectors/TV-STR-03/input/package.adep.zip",
+      "bytes": 26161,
+      "sha256": "035820cd2b585c858e0ef3d80a7d4df0789fb5bc8412047363cde282163d49d9"
+    },
+    {
+      "path": "vectors/TV-STR-03/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-STR-03/view/package.package.json",
+      "bytes": 24304,
+      "sha256": "bea9de4b3def09587e309cbe8a4159d4425c9cbd65450583cb45a52047456f2d"
+    },
+    {
+      "path": "vectors/TV-STR-04/README.md",
+      "bytes": 618,
+      "sha256": "90742376c197d813640f9f83dc80c1f0cb336d1620cc6a650c361cc19d45b0a4"
+    },
+    {
+      "path": "vectors/TV-STR-04/expected.json",
+      "bytes": 620,
+      "sha256": "aa1822aad02939c481329f3071f0d3cde5aed33c44acc9d813cb7b8edfd45c1d"
+    },
+    {
+      "path": "vectors/TV-STR-04/input/package.adep.zip",
+      "bytes": 26216,
+      "sha256": "8a8dec5bc688e902e55bf4a5e158f51a7b12a3e50bda500659622e236b279555"
+    },
+    {
+      "path": "vectors/TV-STR-04/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-STR-04/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "25879f9f7042b04788afbf1501b4fcc0719ca0360761a8b2d86baaa9130ccf2c"
+    },
+    {
+      "path": "vectors/TV-STR-05/README.md",
+      "bytes": 607,
+      "sha256": "25a74e3c17df5b59dbfe0ae9ff9bb829136358938e52ba2f7bfc8fe8d6527228"
+    },
+    {
+      "path": "vectors/TV-STR-05/expected.json",
+      "bytes": 559,
+      "sha256": "16dbbc4349b246e3be1a38e2f04a64ad10d06d7d7d256c6e0800e5576c76ac76"
+    },
+    {
+      "path": "vectors/TV-STR-05/input/package.adep.zip",
+      "bytes": 26076,
+      "sha256": "361bd8acac3331f35d4c9b8fddb75a8303dc7bea3d16f580051abfe6bfa9416a"
+    },
+    {
+      "path": "vectors/TV-STR-05/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-STR-05/view/package.package.json",
+      "bytes": 23864,
+      "sha256": "b208bc898e4ed6be3d2eb1eab5a3cdb588344815f2c4b87b5c5d948faf4a9f42"
+    },
+    {
+      "path": "vectors/TV-TRS-01/README.md",
+      "bytes": 737,
+      "sha256": "ffd7b00ae043a73084b236e2e8ff12f6e3b10f7e72429f34e903ef513d080e53"
+    },
+    {
+      "path": "vectors/TV-TRS-01/expected.json",
+      "bytes": 562,
+      "sha256": "216c4b2f19ece822b3d6b9953a51b1839f53f8d2c4f70247227a12572ed4f49f"
+    },
+    {
+      "path": "vectors/TV-TRS-01/input/package.adep.zip",
+      "bytes": 26568,
+      "sha256": "9c93348c705ae28ae2ac9bc89b99475c3f929022e3a6a17cce0d5018f481bada"
+    },
+    {
+      "path": "vectors/TV-TRS-01/input/trust-anchors.json",
+      "bytes": 201,
+      "sha256": "3bb90f6a6f7d64c9155ad485c8639232b204c8d190d55a4e1360d07b4d104576"
+    },
+    {
+      "path": "vectors/TV-TRS-01/view/package.package.json",
+      "bytes": 24356,
+      "sha256": "23121820c1ed77fafd975721395e74d89c72a5dddfcfd1e5f9e551d95e5f0fc5"
+    },
+    {
+      "path": "vectors/keys/README.md",
+      "bytes": 666,
+      "sha256": "7e8b3ede60593ec02a93772837822402440f7a1066bb2a40386708395ebb18e8"
+    },
+    {
+      "path": "vectors/keys/deployer.private.jwk.json",
+      "bytes": 364,
+      "sha256": "beff3cb4a0fb891d8ab266e60e8e1dd9b5f28dcda3b726495a87bf145b91298f"
+    },
+    {
+      "path": "vectors/keys/deployer.registration.json",
+      "bytes": 429,
+      "sha256": "0190c816b954632e3cd5aa28e2667512d2a27546dbaca6af9659f77bebf05237"
+    },
+    {
+      "path": "vectors/keys/outsider.private.jwk.json",
+      "bytes": 364,
+      "sha256": "8f0f9f36f562571077d1b3dc68bf0f5a2ec276e0f5c2ed5cab5778e4b08a3c4b"
+    },
+    {
+      "path": "vectors/keys/outsider.registration.json",
+      "bytes": 427,
+      "sha256": "51d3d7a815d498457c5c0c52096c557e00533de446defd6f494c310878713307"
+    },
+    {
+      "path": "vectors/keys/sealer.private.jwk.json",
+      "bytes": 364,
+      "sha256": "0e54535541f7975441b6122840d5e59c3ebccaa9a729f3545f43f4a37698555d"
+    },
+    {
+      "path": "vectors/keys/sealer.registration.json",
+      "bytes": 441,
+      "sha256": "24411fbaca3abf99551ee5e6bac1848824083fe148ba118d239af2e2682e43f8"
+    },
+    {
+      "path": "vectors/keys/trust-anchors.json",
+      "bytes": 261,
+      "sha256": "207edc3b406eba5e549209a985a2cb74cdae6b8d0bab89f45e3184f686a407c1"
+    },
+    {
+      "path": "vectors/keys/witness.private.jwk.json",
+      "bytes": 364,
+      "sha256": "ffcfb219f836c04a74fe6ab5bec362d94f134ace166c87a30e793401f382abfe"
+    },
+    {
+      "path": "vectors/keys/witness.registration.json",
+      "bytes": 437,
+      "sha256": "47300b54f48ca82558c830a4779908dd3be9afe828fdceb4194278502a0ff473"
     }
   ]
 }
