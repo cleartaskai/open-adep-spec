@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
+| Status | Normative. Released in Open ADEP v0.3.1 on 2026-12-17 (same normative content as v0.3.0) |
 | Draft date | 2026-12-14; vectors generated 2026-12-15; seven vectors added 2026-12-16 |
 | Source | Threat Model v0.1.2 §10 (34 vectors, unpublished) plus 30 vectors added in v0.3 (23 for the M2 minimums, 7 for the remaining Annex A failure codes) |
 | Vector author | Gang Zhang |

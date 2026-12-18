@@ -1,6 +1,6 @@
 # Open ADEP v0.3.0 — Release Notes
 
-**Status:** release candidate (`v0.3.0-rc.2`, December 17, 2026). Independent review completed with no major issues; target tag January 15, 2027.
+**Status:** content released December 17, 2026. The `v0.3.0` tag carries this content but incomplete release packaging; use `v0.3.1`, which has the same specification and schemas and is correctly packaged (see `RELEASE-NOTES-v0.3.1.md`).
 **Previous release:** `v0.2.0-phase0` (November 25, 2026).
 
 ## In one paragraph
@@ -64,10 +64,14 @@ Lining Gao reviewed v0.3.0-rc.1 independently and reported no major issues (Dece
 
 Vector author: Gang Zhang. Independent review: Lining Gao.
 
-## Before the tag
+## Release integrity
+
+See `RELEASE-NOTES-v0.3.1.md`. The `v0.3.1` manifest lists every released file and is anchored with OpenTimestamps.
+
+## Release checklist (completed)
 
 1. ~~Independent review of the vectors, WI-6, Annex A, the schemas and WI-1 §B.5; findings resolved.~~ Done December 17: no major issues.
 2. ~~Remaining draft positions in WI-6 §9 and CATALOG §7 confirmed.~~ Done December 17.
 3. ~~Relicensing of Schema 0.2 and Verification Spec v0.2 text to Apache-2.0 confirmed (N-3).~~ Done December 17.
-4. Pull request merged into `main`.
-5. `RELEASE_MANIFEST.json` regenerated with the vectors and tools, timestamped with OpenTimestamps, `.zenodo.json` updated, `v0.3.0` tagged, and the Zenodo record published.
+4. ~~Pull request merged into `main`.~~ Done December 17, 2026.
+5. ~~`RELEASE_MANIFEST.json` regenerated with the vectors and tools, timestamped with OpenTimestamps, `.zenodo.json` updated, and the release tagged.~~ Done December 17, 2026 as `v0.3.1`.

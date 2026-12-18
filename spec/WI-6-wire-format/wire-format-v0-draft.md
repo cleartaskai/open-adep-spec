@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE-v0.3.0-rc.2 |
-| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
+| Document | ADEP-WI6-WIRE-v0.3.1 |
+| Status | Normative. Released in Open ADEP v0.3.1 on 2026-12-17 (same normative content as v0.3.0) |
 | Date | 2026-12-14 |
 | Editor | Spec editor (Gang Zhang) |
 | Reviewer | Lining Gao (review completed 2026-12-17, no major issues) |
@@ -22,6 +22,7 @@
 | v0-draft.6 | 2026-12-16 | S-10 gains `independenceStatements` for WI-1 Annex B §B.5.2 |
 | v0.3.0-rc.1 | 2026-12-16 | Release candidate: §8 examples from the vectors; status set for review before the v0.3.0 tag |
 | v0.3.0-rc.2 | 2026-12-17 | Independent review completed with no major issues; §9 points 4 to 7 confirmed; N-3 rights confirmed |
+| v0.3.1 | 2026-12-17 | Released. Normative content identical to rc.2 and to the v0.3.0 tag; v0.3.1 corrects release packaging only |
 
 ### Decisions this document applies
 

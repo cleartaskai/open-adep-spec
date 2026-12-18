@@ -1,6 +1,6 @@
 # Open ADEP — Open AI Decision Evidence Protocol
 
-**Status: v0.3.0 release candidate 2** (branch `v0.3/wire-format-and-vector-catalog`). Independent review completed with no major issues; target tag January 15, 2027. The latest tagged release is `v0.2.0-phase0`.
+**Status: v0.3.1, released December 17, 2026.** Independently reviewed. v0.3.1 has the same specification and schemas as `v0.3.0` and corrects its release packaging; use `v0.3.1`. The release before v0.3 is `v0.2.0-phase0`.
 
 **Open ADEP** is an open, vendor-neutral specification and JSON Schema suite for **verifiable decision evidence packages** in high-stakes, AI-assisted workflows, with an initial focus on **healthcare prior authorization (PA)**.
 
@@ -107,7 +107,7 @@ An implementation conforms to the v0.3 M2 suite when, for every M2 vector, it re
 
 ## Release Integrity & Verification
 
-`RELEASE_MANIFEST.json` records the SHA-256 digest of every specification and schema file in a release, and is anchored with OpenTimestamps (`RELEASE_MANIFEST.json.ots`). The manifest in this branch still describes `v0.2.0-phase0`; it is regenerated, with the vectors and tools added, when `v0.3.0` is tagged.
+`RELEASE_MANIFEST.json` records the SHA-256 digest of every specification and schema file in a release, and is anchored with OpenTimestamps (`RELEASE_MANIFEST.json.ots`). From v0.3.1 it also covers the test vectors and tools. Earlier manifests and their receipts are kept in `releases/`.
 
 ## Licence
 

@@ -2,7 +2,20 @@
 
 All notable changes to the Open ADEP specification, schemas, test vectors and tools. Versions follow semantic versioning. Changes that alter bytes, result tokens, failure codes or a public interface are always listed.
 
-## [0.3.0] — unreleased (release candidate 0.3.0-rc.2, 2026-12-17)
+## [0.3.1] — 2026-12-17
+
+Packaging and reproducibility fix. Specification and schemas are identical to 0.3.0.
+
+### Fixed
+- Status text switched from "release candidate" to "released".
+- The vector generator writes UTF-8 with LF line endings on every platform, so regenerating on Windows reproduces the committed bytes.
+- The vector generator compresses with its own deterministic DEFLATE encoder instead of the platform's zlib, whose output differs between builds. The `reimported.adep.zip` containers of TV-EXP-01 and TV-EXP-02 were re-encoded as a result; they decode to exactly the same entries, and their expected results are unchanged.
+- `RELEASE_MANIFEST.json` regenerated for this release, now covering the test vectors and tools; anchored with OpenTimestamps. The v0.2.0-phase0 manifest and receipt are archived in `releases/v0.2.0-phase0/`.
+- Removed files committed by mistake on the 0.3.0 tag (eight `.patch` files, a pip output file, a renamed receipt).
+
+## [0.3.0] — 2026-12-17
+
+Tagged with incomplete release packaging; use 0.3.1.
 
 Independent review by Lining Gao completed with no major issues (2026-12-17).
 
@@ -26,8 +39,6 @@ See [RELEASE-NOTES-v0.3.0.md](RELEASE-NOTES-v0.3.0.md) for the full notes.
 - WI-2 §3 terminology note: "element ID" is the wire-format field `evidenceId`.
 - WI-6 §9 and CATALOG §7 points resolved; N-3 relicensing rights confirmed.
 
-### Not yet done
-- `RELEASE_MANIFEST.json` still describes v0.2.0-phase0; regenerated at the v0.3.0 tag.
 
 ## [0.2.0-phase0] — 2026-11-25
 

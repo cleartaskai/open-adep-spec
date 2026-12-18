@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Document | ADEP-WI6-WIRE Annex A, v0.3.0-rc.1 |
-| Status | v0.3.0 release candidate. Normative when v0.3.0 is tagged, after independent review |
+| Document | ADEP-WI6-WIRE Annex A, v0.3.1 |
+| Status | Normative. Released in Open ADEP v0.3.1 on 2026-12-17 (same normative content as v0.3.0) |
 | Date | 2026-12-16 (every M2 code now has at least one vector) |
 | Parent | `wire-format-v0-draft.md` §5.8 (S-8 verification result), WI-1 MC-11 |
 
