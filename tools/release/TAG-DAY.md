@@ -115,15 +115,31 @@ git push origin main
 
 ## Part C: a few hours later, confirm the timestamp
 
+`ots verify` on its own needs a Bitcoin Core node running on the same PC; without one it stops with
+`Could not connect to Bitcoin node`. That message is not a problem with the receipt. Use the steps below instead.
+
 ```
 cd /d "<your open-adep-spec folder>"
 git checkout main
 git pull
 ots upgrade RELEASE_MANIFEST.json.ots
-ots verify RELEASE_MANIFEST.json.ots
+ots info RELEASE_MANIFEST.json.ots
 ```
 
-Expected: `ots verify` reports success with a Bitcoin block. If it says the timestamp is still pending, wait longer and repeat `ots upgrade`. Then:
+Expected: `ots info` shows a line with `BitcoinBlockHeaderAttestation(` and a block number. If it shows only
+`PendingAttestation` lines, the timestamp is not anchored yet: wait a few hours and repeat `ots upgrade` and `ots info`.
+Leftover `PendingAttestation` lines next to a Bitcoin attestation are normal.
+
+Then check the receipt against the manifest without a node:
+
+```
+ots --no-bitcoin verify RELEASE_MANIFEST.json.ots
+```
+
+For an independent check against Bitcoin, open https://opentimestamps.org, drop `RELEASE_MANIFEST.json.ots`
+on the page, then drop `RELEASE_MANIFEST.json` when asked. It should report the Bitcoin block and date.
+
+Commit the upgraded receipt:
 
 ```
 git status
@@ -133,6 +149,9 @@ git push origin main
 ```
 
 `git status` should list only `RELEASE_MANIFEST.json.ots` as modified. `ots upgrade` may leave a `RELEASE_MANIFEST.json.ots.bak` file; it is ignored by `.gitignore`, so do not add it.
+
+The release tag keeps the original, pending receipt; `main` holds the upgraded one. Tags are never moved, and anyone
+can upgrade the tagged receipt the same way. For v0.3.1 the manifest is anchored in Bitcoin block 980623.
 
 ## Part D: tidy up
 

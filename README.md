@@ -1,5 +1,7 @@
 # Open ADEP — Open AI Decision Evidence Protocol
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24540838.svg)](https://doi.org/10.5281/zenodo.24540838)
+
 **Status: v0.3.1, released December 17, 2026.** Independently reviewed. v0.3.1 has the same specification and schemas as `v0.3.0` and corrects its release packaging; use `v0.3.1`. The release before v0.3 is `v0.2.0-phase0`.
 
 **Open ADEP** is an open, vendor-neutral specification and JSON Schema suite for **verifiable decision evidence packages** in high-stakes, AI-assisted workflows, with an initial focus on **healthcare prior authorization (PA)**.
